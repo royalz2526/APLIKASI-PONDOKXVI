@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1930">
+<meta name="theme-color" content="#e0f2fe">
 <title>System Data PP Lirboyo XVI Cabang Mesuji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,11 +12,11 @@
 html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
 body{
   background:
-    radial-gradient(circle at 12% 18%, rgba(59,130,246,.35), transparent 42%),
-    radial-gradient(circle at 88% 12%, rgba(99,102,241,.28), transparent 40%),
-    radial-gradient(circle at 75% 85%, rgba(14,165,233,.25), transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(16,185,129,.14), transparent 42%),
-    linear-gradient(135deg,#081427 0%,#0f2344 50%,#0b1930 100%);
+    radial-gradient(circle at 12% 18%, rgba(186,230,253,.95), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(221,214,254,.9), transparent 40%),
+    radial-gradient(circle at 75% 85%, rgba(167,243,208,.75), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(254,215,170,.55), transparent 42%),
+    linear-gradient(135deg,#f0f9ff 0%,#f5f3ff 50%,#ecfdf5 100%);
   background-attachment:fixed;
   min-height:100vh;
 }
@@ -26,229 +26,221 @@ button{cursor:pointer}
 .hidden{display:none!important}
 
 :root{
-  --navy:#e2e8f0;
-  --brand:#3b82f6;
-  --brand-2:#60a5fa;
-  --text:#f1f5f9;
-  --muted:#94a3b8;
-  --glass-bg:rgba(255,255,255,.08);
-  --glass-bg-strong:rgba(15,32,62,.62);
-  --glass-border:rgba(255,255,255,.16);
-  --glass-border-soft:rgba(255,255,255,.10);
+  --navy:#0f2447;
+  --brand:#2563eb;
+  --brand-2:#3b82f6;
+  --text:#0f172a;
+  --muted:#475569;
+  --glass-bg:rgba(255,255,255,.58);
+  --glass-bg-strong:rgba(255,255,255,.78);
+  --glass-border:rgba(255,255,255,.85);
+  --glass-border-soft:rgba(15,36,71,.08);
   --radius:20px;
-  --shadow:0 12px 36px rgba(2,8,23,.38);
+  --shadow:0 12px 32px rgba(15,36,71,.08);
 }
 
 /* LOGIN SPLIT SCREEN */
 .login-wrap{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
 .login-split{
   display:grid;grid-template-columns:1.05fr .95fr;width:100%;max-width:920px;
-  background:rgba(255,255,255,.08);
+  background:rgba(255,255,255,.62);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
   border:1px solid var(--glass-border);
   border-radius:28px;overflow:hidden;
-  box-shadow:0 28px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22);
+  box-shadow:0 24px 60px rgba(15,36,71,.12), inset 0 1px 0 rgba(255,255,255,.9);
   margin:auto;
 }
 .login-left{padding:40px 42px 32px;display:flex;flex-direction:column;justify-content:center}
 .login-right{
-  background:linear-gradient(160deg,rgba(59,130,246,.22) 0%,rgba(11,29,61,.55) 100%);
-  border-left:1px solid var(--glass-border-soft);
-  color:#fff;padding:40px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
+  background:linear-gradient(160deg,rgba(59,130,246,.14) 0%,rgba(167,243,208,.28) 100%);
+  border-left:1px solid rgba(255,255,255,.7);
+  color:var(--navy);padding:40px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
 }
 .login-brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
-.login-brand h1{margin:0;font-size:18px;line-height:1.2;color:#fff;font-weight:800}
-.login-brand span{font-size:12px;color:#cbd5e1;font-weight:600}
-.login-left h2{margin:0 0 6px;font-size:26px;color:#fff;font-weight:800;letter-spacing:-.02em}
-.login-left p{color:#cbd5e1;font-size:13.5px;line-height:1.55;margin:0 0 22px}
-.login-foot{text-align:center;color:#94a3b8;font-size:11px;margin-top:20px;letter-spacing:.06em}
+.login-brand h1{margin:0;font-size:18px;line-height:1.2;color:var(--navy);font-weight:800}
+.login-brand span{font-size:12px;color:var(--muted);font-weight:600}
+.login-left h2{margin:0 0 6px;font-size:26px;color:var(--navy);font-weight:800;letter-spacing:-.02em}
+.login-left p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 22px}
+.login-foot{text-align:center;color:#64748b;font-size:11px;margin-top:20px;letter-spacing:.06em}
 .login-clock-box{
   width:100%;max-width:300px;
-  background:rgba(255,255,255,.09);
+  background:rgba(255,255,255,.65);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.9);
   border-radius:20px;padding:20px 22px;margin:0 0 20px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+  box-shadow:0 8px 24px rgba(15,36,71,.06);
 }
-.login-clock-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;font-weight:700}
-.login-clock-time{font-size:36px;font-weight:800;letter-spacing:.04em;margin:6px 0;font-variant-numeric:tabular-nums;color:#fff}
-.login-clock-date{font-size:12px;color:#dbeafe}
-.login-right-title{font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.login-right-sub{font-size:11.5px;color:#93c5fd;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.login-clock-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#2563eb;font-weight:700}
+.login-clock-time{font-size:36px;font-weight:800;letter-spacing:.04em;margin:6px 0;font-variant-numeric:tabular-nums;color:var(--navy)}
+.login-clock-date{font-size:12px;color:#334155}
+.login-right-title{font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.login-right-sub{font-size:11.5px;color:#2563eb;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;font-weight:700}
 
-.logo{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,rgba(59,130,246,.85),rgba(30,58,138,.85));border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 18px rgba(59,130,246,.32)}
-.logo-img{height:48px;width:auto;flex:0 0 auto;border-radius:12px;object-fit:contain;background:rgba(255,255,255,.12);padding:3px;border:1px solid rgba(255,255,255,.2)}
+.logo{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 6px 18px rgba(37,99,235,.28)}
+.logo-img{height:48px;width:auto;flex:0 0 auto;border-radius:12px;object-fit:contain;background:rgba(255,255,255,.7);padding:3px;border:1px solid #fff}
 .pw-wrap{position:relative}
 .pw-wrap input{padding-right:92px}
-.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.1);color:#93c5fd;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(37,99,235,.1);color:#1d4ed8;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px}
 
 .field{margin-bottom:14px}
-label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#cbd5e1}
+label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#334155}
 input,select,textarea{
   width:100%;padding:11px 13px;
-  border:1px solid rgba(255,255,255,.18);
+  border:1px solid rgba(15,36,71,.12);
   border-radius:12px;
-  background:rgba(255,255,255,.07);
-  outline:none;color:#fff;font-size:14.5px;
+  background:rgba(255,255,255,.72);
+  outline:none;color:var(--text);font-size:14.5px;
   transition:border-color .2s,box-shadow .2s,background .2s;
 }
 input::placeholder,textarea::placeholder{color:#94a3b8}
-select option{background:#0f2344;color:#fff}
 input:focus,select:focus,textarea:focus{
   border-color:var(--brand-2);
-  background:rgba(255,255,255,.11);
-  box-shadow:0 0 0 4px rgba(59,130,246,.22);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(59,130,246,.16);
 }
-input[readonly]{background:rgba(255,255,255,.04);color:#94a3b8}
+input[readonly]{background:rgba(241,245,249,.8);color:#64748b}
 
-.btn{padding:10px 16px;border:1px solid rgba(255,255,255,.18);border-radius:12px;font-weight:700;font-size:13.5px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .15s,background .2s,box-shadow .2s}
+.btn{padding:10px 16px;border:1px solid transparent;border-radius:12px;font-weight:700;font-size:13.5px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .15s,background .2s,box-shadow .2s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:linear-gradient(135deg,rgba(59,130,246,.9),rgba(29,78,216,.9));color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.32)}
-.primary:hover{background:linear-gradient(135deg,#60a5fa,#2563eb)}
-.crimson{background:linear-gradient(135deg,rgba(239,68,68,.92),rgba(153,27,27,.92));color:#fff;box-shadow:0 8px 22px rgba(185,28,28,.36)}
-.secondary{background:rgba(255,255,255,.1);color:#e2e8f0}
-.secondary:hover{background:rgba(255,255,255,.16)}
-.danger{background:rgba(239,68,68,.2);color:#fca5a5;border-color:rgba(239,68,68,.3)}
-.indigo{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff}
+.primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.24)}
+.primary:hover{background:linear-gradient(135deg,#2563eb,#1e40af)}
+.crimson{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 8px 20px rgba(185,28,28,.24)}
+.secondary{background:rgba(255,255,255,.78);color:#1d4ed8;border-color:rgba(37,99,235,.18)}
+.secondary:hover{background:#fff}
+.danger{background:rgba(254,226,226,.85);color:#b91c1c;border-color:rgba(220,38,38,.2)}
 .full{width:100%;padding:13px}
 
 /* SHELL APP */
 #app{min-height:100vh;min-height:100dvh;width:100%;position:relative;overflow-x:hidden}
 .sidebar{
-  width:252px;color:#fff;position:fixed;inset:14px auto 14px 14px;
+  width:256px;color:var(--navy);position:fixed;inset:14px auto 14px 14px;
   padding:18px 12px;display:flex;flex-direction:column;
-  background:rgba(15,32,62,.52);
+  background:rgba(255,255,255,.64);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
   border:1px solid var(--glass-border);
   border-radius:24px;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
   z-index:40;
 }
-.brand-block{display:flex;align-items:center;gap:11px;padding:6px 8px 18px;border-bottom:1px solid var(--glass-border-soft);margin-bottom:12px}
-.brand{font-size:15px;font-weight:800;line-height:1.2}
-.brand-sub{font-size:11px;color:#93c5fd;font-weight:600;margin-top:2px}
-.nav-list{display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto}
-.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 13px;background:transparent;border:1px solid transparent;border-radius:13px;color:#cbd5e1;font-size:13.5px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
-.nav-btn .ic{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9}
-.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
-.nav-btn.active{background:rgba(59,130,246,.26);color:#fff;border-color:rgba(147,197,253,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.logout{margin-top:12px;color:#fca5a5;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.24)}
+.brand-block{display:flex;align-items:center;gap:11px;padding:6px 8px 16px;border-bottom:1px solid var(--glass-border-soft);margin-bottom:10px}
+.brand{font-size:15px;font-weight:800;line-height:1.2;color:var(--navy)}
+.brand-sub{font-size:11px;color:#2563eb;font-weight:700;margin-top:2px}
+.nav-list{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto;padding-right:2px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;background:transparent;border:1px solid transparent;border-radius:13px;color:#334155;font-size:13px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+.nav-btn .ic{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9}
+.nav-btn:hover{background:rgba(255,255,255,.65);color:var(--navy)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(99,102,241,.14));color:#1d4ed8;border-color:rgba(59,130,246,.28);font-weight:700}
+.logout{margin-top:10px;color:#b91c1c;background:rgba(254,226,226,.7);border-color:rgba(220,38,38,.18)}
 
-.main{margin-left:280px;padding:14px 20px 32px 0;min-height:100vh;width:calc(100% - 280px);min-width:0}
+.main{margin-left:284px;padding:14px 20px 32px 0;min-height:100vh;width:calc(100% - 284px);min-width:0}
 .topbar{
   display:flex;justify-content:space-between;align-items:center;gap:14px;
-  background:rgba(255,255,255,.08);
+  background:var(--glass-bg);
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   border:1px solid var(--glass-border);
-  color:#fff;padding:14px 20px;border-radius:22px;margin-bottom:18px;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.18);
+  color:var(--navy);padding:14px 20px;border-radius:22px;margin-bottom:18px;
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
   flex-wrap:wrap;
 }
-.topbar-left h2{margin:0;color:#fff;font-size:21px;font-weight:800}
-.topbar-sub{font-size:11.5px;color:#bfdbfe;margin-top:2px;display:flex;align-items:center;gap:6px}
-.dot-live{width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;box-shadow:0 0 8px #34d399}
+.topbar-left h2{margin:0;color:var(--navy);font-size:21px;font-weight:800}
+.topbar-sub{font-size:11.5px;color:#475569;margin-top:2px;display:flex;align-items:center;gap:6px}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 8px #10b981}
 .topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.clock-pill{background:rgba(255,255,255,.08);border:1px solid var(--glass-border-soft);border-radius:14px;padding:6px 12px;text-align:right;line-height:1.25}
-.clock-pill .ct{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-.clock-pill .cd{font-size:10.5px;color:#dbeafe}
-.user-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 12px 5px 6px;border-radius:999px}
-.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#0f2344;background:linear-gradient(135deg,#e2e8f0,#93c5fd)}
-.user-info{font-size:12.5px;line-height:1.2;font-weight:700}
-.user-info strong{display:block;font-size:10px;color:#fde68a;letter-spacing:.06em}
+.clock-pill{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:6px 12px;text-align:right;line-height:1.25}
+.clock-pill .ct{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
+.clock-pill .cd{font-size:10.5px;color:#475569}
+.user-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border:1px solid #fff;padding:5px 12px 5px 6px;border-radius:999px}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#3b82f6,#6366f1)}
+.user-info{font-size:12.5px;line-height:1.2;font-weight:700;color:var(--navy)}
+.user-info strong{display:block;font-size:10px;color:#2563eb;letter-spacing:.06em}
 
 .content-card{
   background:var(--glass-bg);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   padding:20px;border-radius:var(--radius);
   border:1px solid var(--glass-border);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.14);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
   margin-bottom:18px;width:100%;
 }
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
 .stat{
-  color:#fff;padding:18px 20px;border-radius:var(--radius);
+  color:var(--navy);padding:18px 20px;border-radius:var(--radius);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,.2);
-  background:linear-gradient(135deg,rgba(59,130,246,.34) 0%,rgba(29,78,216,.18) 100%);
-  box-shadow:0 10px 26px rgba(2,8,23,.28), inset 0 1px 0 rgba(255,255,255,.24);
+  border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(135deg,rgba(219,234,254,.78) 0%,rgba(255,255,255,.65) 100%);
+  box-shadow:0 8px 24px rgba(15,36,71,.06), inset 0 1px 0 #fff;
 }
-.stat:nth-child(4n+2){background:linear-gradient(135deg,rgba(99,102,241,.32) 0%,rgba(30,58,138,.2) 100%)}
-.stat:nth-child(4n+3){background:linear-gradient(135deg,rgba(239,68,68,.30) 0%,rgba(127,29,29,.2) 100%)}
-.stat:nth-child(4n){background:linear-gradient(135deg,rgba(16,185,129,.30) 0%,rgba(6,95,70,.2) 100%)}
-.stat small{color:rgba(255,255,255,.82);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.stat strong{display:block;font-size:22px;margin-top:8px;font-weight:800;word-break:break-word}
+.stat:nth-child(4n+2){background:linear-gradient(135deg,rgba(224,231,255,.8) 0%,rgba(255,255,255,.65) 100%)}
+.stat:nth-child(4n+3){background:linear-gradient(135deg,rgba(254,226,226,.78) 0%,rgba(255,255,255,.65) 100%)}
+.stat:nth-child(4n){background:linear-gradient(135deg,rgba(209,250,229,.8) 0%,rgba(255,255,255,.65) 100%)}
+.stat small{color:#475569;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.stat strong{display:block;font-size:22px;margin-top:8px;font-weight:800;word-break:break-word;color:var(--navy)}
 
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.section-head h3,.content-card h3{margin:0 0 12px;font-size:16px;font-weight:800;color:#fff}
+.section-head h3,.content-card h3{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--navy)}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.toolbar input,.toolbar select{max-width:230px}
+.toolbar input,.toolbar select{max-width:220px}
 
-.table-wrap{overflow-x:auto;border-radius:14px;-webkit-overflow-scrolling:touch;width:100%;border:1px solid var(--glass-border-soft)}
+.table-wrap{overflow-x:auto;border-radius:14px;-webkit-overflow-scrolling:touch;width:100%;border:1px solid var(--glass-border-soft);background:rgba(255,255,255,.5)}
 .table-wrap table{min-width:100%;width:max-content;border-collapse:collapse;white-space:nowrap;font-size:13px}
-th,td{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;color:#e2e8f0}
-th{background:rgba(255,255,255,.08);color:#bfdbfe;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-tbody tr:hover{background:rgba(255,255,255,.06)}
-.status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
-.status.off{background:rgba(239,68,68,.22);color:#fca5a5;border-color:rgba(239,68,68,.35)}
-.status.warn{background:rgba(245,158,11,.22);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+th,td{padding:11px 13px;border-bottom:1px solid rgba(15,36,71,.06);text-align:left;color:#1e293b}
+th{background:rgba(241,245,249,.8);color:#334155;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+tbody tr:hover{background:rgba(255,255,255,.65)}
+.status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#15803d}
+.status.off{background:#fee2e2;color:#b91c1c}
+.status.warn{background:#fef3c7;color:#b45309}
 
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.notice{padding:12px 15px;background:rgba(59,130,246,.16);border-left:4px solid var(--brand-2);border-radius:12px;font-size:13px;margin-bottom:14px;color:#dbeafe;line-height:1.5}
-.error{background:rgba(239,68,68,.18);border-left-color:#f87171;color:#fecaca}
-.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:34px;color:#94a3b8}
+.notice{padding:12px 15px;background:rgba(219,234,254,.75);border-left:4px solid var(--brand);border-radius:12px;font-size:13px;margin-bottom:14px;color:#1e3a8a;line-height:1.5}
+.error{background:rgba(254,226,226,.85);border-left-color:#ef4444;color:#b91c1c}
+.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:34px;color:#64748b}
 .pager{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
-.pager button{padding:7px 12px;font-size:12px;border:1px solid var(--glass-border-soft);border-radius:10px;background:rgba(255,255,255,.08);color:#e2e8f0;font-weight:700}
+.pager button{padding:7px 12px;font-size:12px;border:1px solid var(--glass-border-soft);border-radius:10px;background:rgba(255,255,255,.75);color:#1d4ed8;font-weight:700}
 .pager button:disabled{opacity:.4;cursor:not-allowed}
-.pager button.cur{background:var(--brand);color:#fff;border-color:rgba(147,197,253,.4)}
+.pager button.cur{background:var(--brand);color:#fff;border-color:var(--brand)}
 
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px;scrollbar-width:none}
-.tab{flex:0 0 auto;border:1px solid var(--glass-border-soft);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.06);color:#cbd5e1;white-space:nowrap}
-.tab.active{background:rgba(59,130,246,.32);color:#fff;border-color:rgba(147,197,253,.45)}
+.tab{flex:0 0 auto;border:1px solid rgba(15,36,71,.1);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.6);color:#475569;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:transparent}
 
 .bar-chart{display:flex;align-items:flex-end;gap:8px;height:210px;padding:12px 4px 26px;overflow-x:auto}
 .bar-col{flex:1;min-width:44px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative}
-.bar-fill{width:76%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#60a5fa,rgba(37,99,235,.55));min-height:2px;box-shadow:0 0 14px rgba(59,130,246,.35)}
-.bar-lbl{font-size:10px;color:#cbd5e1;font-weight:700;margin-top:6px;white-space:nowrap}
+.bar-fill{width:76%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#3b82f6,#93c5fd);min-height:2px}
+.bar-lbl{font-size:10px;color:#475569;font-weight:700;margin-top:6px;white-space:nowrap}
 
-.modal-back{position:fixed;inset:0;background:rgba(2,8,23,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.modal-back{position:fixed;inset:0;background:rgba(15,23,42,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
 .modal{
-  background:rgba(15,32,62,.82);
+  background:rgba(255,255,255,.88);
   backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border:1px solid var(--glass-border);
-  border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.5);
+  border:1px solid #fff;
+  border-radius:24px;box-shadow:0 24px 60px rgba(15,36,71,.18);
   width:100%;max-width:min(560px,calc(100vw - 24px));margin:auto 0;overflow:hidden;
 }
 .modal.lg{max-width:min(780px,calc(100vw - 24px))}
 .modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--glass-border-soft)}
-.modal-title{font-size:15px;font-weight:800;color:#fff}
-.modal-x{border:0;background:rgba(255,255,255,.1);width:32px;height:32px;border-radius:10px;font-size:16px;color:#cbd5e1}
+.modal-title{font-size:15px;font-weight:800;color:var(--navy)}
+.modal-x{border:0;background:#f1f5f9;width:32px;height:32px;border-radius:10px;font-size:16px;color:#475569}
 .modal-body{padding:18px 20px;max-height:70vh;overflow-y:auto}
-.modal-foot{display:flex;justify-content:flex-end;gap:9px;padding:13px 20px;border-top:1px solid var(--glass-border-soft);background:rgba(255,255,255,.04)}
+.modal-foot{display:flex;justify-content:flex-end;gap:9px;padding:13px 20px;border-top:1px solid var(--glass-border-soft);background:rgba(248,250,252,.7)}
 
 #toastWrap{position:fixed;bottom:20px;right:20px;z-index:120;display:flex;flex-direction:column;gap:8px}
-.toast{
-  background:rgba(15,32,62,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--glass-border);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:600;
-  box-shadow:0 10px 28px rgba(0,0,0,.35);
-}
-.toast.ok{border-color:rgba(16,185,129,.45);background:rgba(6,78,59,.85)}
-.toast.err{border-color:rgba(239,68,68,.45);background:rgba(127,29,29,.88)}
-.toast.warn{border-color:rgba(245,158,11,.45);background:rgba(120,53,15,.88)}
+.toast{background:var(--navy);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(15,36,71,.2)}
+.toast.ok{background:#059669}.toast.err{background:#b91c1c}.toast.warn{background:#b45309}
 
 @media(max-width:860px){
   .login-split{grid-template-columns:1fr;max-width:440px}
-  .login-left{padding:28px 24px 22px}.login-right{padding:24px 20px;border-left:0;border-top:1px solid var(--glass-border-soft)}
+  .login-left{padding:28px 24px 22px}.login-right{padding:24px 20px;border-left:0;border-top:1px solid rgba(255,255,255,.7)}
   .sidebar{
     width:auto;position:fixed;inset:auto 10px 10px 10px;top:auto;
     padding:6px 8px calc(6px + env(safe-area-inset-bottom));
     flex-direction:row;align-items:center;border-radius:20px;
-    background:rgba(15,32,62,.72);
+    background:rgba(255,255,255,.84);
   }
   .brand-block,.logout{display:none}
   .nav-list{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%}
-  .nav-btn{flex:0 0 auto;flex-direction:column;gap:3px;padding:7px 12px;font-size:10.5px;border-radius:12px;white-space:nowrap}
+  .nav-btn{flex:0 0 auto;flex-direction:column;gap:3px;padding:7px 11px;font-size:10.5px;border-radius:12px;white-space:nowrap}
   .nav-btn .ic{width:19px;height:19px}
   .main{margin-left:0;width:100%;padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
   .topbar{padding:12px 14px;border-radius:16px;margin-bottom:14px}
@@ -277,7 +269,7 @@ tbody tr:hover{background:rgba(255,255,255,.06)}
         <div><h1>Ponpes Lirboyo XVI</h1><span>Cabang Mesuji Lampung</span></div>
       </div>
       <h2>Assalamu'alaikum</h2>
-      <p>Masuk dengan akun pengurus untuk mengakses Sistem Informasi Terpadu Pondok Pesantren.</p>
+      <p>Masuk dengan akun pengurus, guru, atau walisantri untuk mengakses Sistem Informasi Terpadu.</p>
       <form id="loginForm" autocomplete="off">
         <div class="field"><label>Username</label><input id="username" required autocomplete="username" placeholder="Masukkan username"></div>
         <div class="field"><label>Password</label><div class="pw-wrap"><input id="password" type="password" required autocomplete="current-password" placeholder="Masukkan password"><button type="button" class="eye" onclick="var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Lihat':'Sembunyikan'">Lihat</button></div></div>
@@ -331,15 +323,14 @@ tbody tr:hover{background:rgba(255,255,255,.06)}
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx84UEuI3S7OoSbKf_kcYUtgwCztYtl3s3Ty7bFnp4ZX_F_kZWRi-FTHMFscDd-XW-Z/exec';
-// Isi dengan URL raw GitHub jika logo sudah di-upload, contoh:
-// 'https://raw.githubusercontent.com/USERNAME/REPO/main/logo.png'
 const LOGO_URL = '';
 
 const $ = s => document.querySelector(s);
-const app = { token: null, user: null, menu: [], page: 'dashboard', tahunAjaranAktif: '1447/1448', tahapAktif: '1', tarifMakan: 320000 };
+const app = { token: null, user: null, menu: [], page: 'dashboard', tahunAjaranAktif: '1447/1448', tahapAktif: '1', tarifMakan: 320000, logoUrl: '' };
 
 function applyLogo(url) {
   if (!url) return;
+  app.logoUrl = url;
   $('#loginLogo').src = url; $('#loginLogo').style.display = ''; $('#loginBadge').style.display = 'none';
   $('#brandLogo').src = url; $('#brandLogo').style.display = ''; $('#brandBadge').style.display = 'none';
 }
@@ -362,13 +353,9 @@ async function api(fn) {
 }
 
 function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-  });
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
-
 function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
-
 function toast(msg, type) {
   const t = document.createElement('div');
   t.className = 'toast ' + (type || 'ok');
@@ -376,14 +363,11 @@ function toast(msg, type) {
   $('#toastWrap').appendChild(t);
   setTimeout(() => t.remove(), 3500);
 }
-
 function showModal(html, opts) {
   opts = opts || {};
   $('#modalRoot').innerHTML = '<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal ' + (opts.lg ? 'lg' : '') + '">' + html + '</div></div>';
 }
-
 function closeModal() { $('#modalRoot').innerHTML = ''; }
-
 function statCard(label, nilai) { return '<div class="stat"><small>' + esc(label) + '</small><strong>' + nilai + '</strong></div>'; }
 
 function renderPager(el, d, onPage) {
@@ -400,33 +384,58 @@ function renderPager(el, d, onPage) {
 const MENU_DEF = [
   ['dashboard', 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', 'Dashboard'],
   ['santri', 'M9 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6', 'Santri'],
-  ['absensi', 'M5 4h14v17H5zM9 13l2 2 4-4', 'Absensi'],
+  ['guru', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 3.6-7 8-7s8 3 8 7', 'Guru'],
+  ['mapel', 'M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z', 'Mapel'],
+  ['absensi', 'M5 4h14v17H5zM9 13l2 2 4-4', 'Absen Santri'],
+  ['absen_guru', 'M5 4h14v17H5zM9 10h6M9 14l2 2 4-4', 'Absen Guru'],
+  ['rekap_absen', 'M3 4h18v18H3zM3 10h18M8 2v4M16 2v4', 'Rekap Absen'],
   ['nilai', 'M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19', 'Nilai'],
+  ['rekap_nilai', 'M4 19h16M7 16V9M12 16V5M17 16v-4', 'Rekap Nilai'],
+  ['pelanggaran', 'M12 3l9 16H3L12 3zm0 6v4m0 3h.01', 'Pelanggaran'],
   ['surat', 'M4 4h16v16H4zM4 8l8 5 8-5', 'Surat'],
   ['keuangan', 'M3 6h18v14H3zM3 10h18', 'Keuangan'],
   ['pengguna', 'M12 3l-7.5 3v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z', 'Pengguna'],
+  ['pengaturan', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.4-3a7.4 7.4 0 0 0-.1-1l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5 2.1 1.6a7.4 7.4 0 0 0 0 2L2.6 14.6l2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5-2.1-1.6a7.4 7.4 0 0 0 .1-1z', 'Pengaturan'],
   ['log', 'M3 12h4l3-8 4 16 3-8h4', 'Log']
 ];
 
+function getAllowedMenu() {
+  const peran = (app.user && app.user.peran || '').toUpperCase();
+  if (peran === 'ADMIN') return MENU_DEF.map(m => m[0]);
+  if (peran === 'GURU') return ['dashboard', 'santri', 'mapel', 'absensi', 'rekap_absen', 'nilai', 'rekap_nilai', 'pelanggaran'];
+  if (peran === 'WALISANTRI') return ['dashboard', 'rekap_absen', 'rekap_nilai', 'pelanggaran', 'keuangan'];
+  return app.menu.length ? app.menu : ['dashboard'];
+}
+
 function buildMenu() {
-  $('#navList').innerHTML = MENU_DEF.filter(it => app.menu.includes(it[0]))
+  const allowed = getAllowedMenu();
+  $('#navList').innerHTML = MENU_DEF.filter(it => allowed.includes(it[0]))
     .map(it => '<button class="nav-btn" data-route="' + it[0] + '"><svg class="ic" viewBox="0 0 24 24"><path d="' + it[1] + '"/></svg><span>' + it[2] + '</span></button>').join('');
   document.querySelectorAll('.nav-btn[data-route]').forEach(b => b.onclick = () => navigate(b.dataset.route));
 }
 
 function navigate(route) {
-  if (!app.menu.includes(route)) route = app.menu[0] || 'dashboard';
+  const allowed = getAllowedMenu();
+  if (!allowed.includes(route)) route = allowed[0] || 'dashboard';
   app.page = route;
   document.querySelectorAll('.nav-btn[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === route));
-  $('#pageTitle').textContent = route.charAt(0).toUpperCase() + route.slice(1);
+  const def = MENU_DEF.find(m => m[0] === route);
+  $('#pageTitle').textContent = def ? def[2] : route;
   const c = $('#pageContent');
   if (route === 'dashboard') renderDashboard(c);
   else if (route === 'santri') renderSantri(c);
+  else if (route === 'guru') renderGuru(c);
+  else if (route === 'mapel') renderMapel(c);
   else if (route === 'absensi') renderAbsensi(c);
+  else if (route === 'absen_guru') renderAbsenGuru(c);
+  else if (route === 'rekap_absen') renderRekapAbsen(c);
   else if (route === 'nilai') renderNilai(c);
+  else if (route === 'rekap_nilai') renderRekapNilai(c);
+  else if (route === 'pelanggaran') renderPelanggaran(c);
   else if (route === 'surat') renderSurat(c);
   else if (route === 'keuangan') renderKeuangan(c);
   else if (route === 'pengguna') renderPengguna(c);
+  else if (route === 'pengaturan') renderPengaturan(c);
   else if (route === 'log') renderLog(c);
 }
 
@@ -436,16 +445,14 @@ function setSession(s) {
   sessionStorage.setItem('lbx_peran', s.peran);
   sessionStorage.setItem('lbx_menu', JSON.stringify(s.menu || []));
 }
-
 function loadSession() {
   const t = sessionStorage.getItem('lbx_token');
   if (!t) return false;
   app.token = t;
   app.user = { nama: sessionStorage.getItem('lbx_nama'), peran: sessionStorage.getItem('lbx_peran') };
   try { app.menu = JSON.parse(sessionStorage.getItem('lbx_menu') || '[]'); } catch (e) { app.menu = []; }
-  return app.menu.length > 0;
+  return true;
 }
-
 function masukAplikasi() {
   $('#loginPage').classList.add('hidden');
   $('#app').classList.remove('hidden');
@@ -453,9 +460,8 @@ function masukAplikasi() {
   $('#userRole').textContent = app.user.peran;
   $('#userAvatar').textContent = (app.user.nama || '?').charAt(0).toUpperCase();
   buildMenu();
-  navigate(app.menu[0] || 'dashboard');
+  navigate('dashboard');
 }
-
 function keluar() {
   const t = app.token;
   app.token = null; sessionStorage.clear();
@@ -512,7 +518,6 @@ async function renderSantri(c) {
   $('#sTambah').onclick = () => bukaFormSantri({});
   loadSantri();
 }
-
 function bukaFormSantri(r) {
   showModal(
     '<div class="modal-head"><div class="modal-title">' + (r.NIS ? 'Edit Santri' : 'Tambah Santri') + '</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
@@ -539,7 +544,6 @@ function bukaFormSantri(r) {
     } catch (err) { toast(err.message, 'err'); }
   };
 }
-
 async function loadSantri() {
   try {
     const d = await api('ambilSantri', app.token, santriState);
@@ -554,10 +558,76 @@ async function loadSantri() {
       if (row) b.onclick = () => bukaFormSantri(row);
     });
     renderPager($('#sPager'), d, p => { santriState.page = p; loadSantri(); });
-  } catch (err) {
-    $('#sTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
-    toast(err.message, 'err');
+  } catch (err) { $('#sTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+}
+
+async function renderGuru(c) {
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="gTambah">＋ Tambah Guru</button></div><div id="gTable"><div class="empty">Memuat data guru...</div></div></div>';
+  $('#gTambah').onclick = () => bukaFormGuru({});
+  const load = async () => {
+    try {
+      const d = await api('ambilGuru', app.token);
+      let h = '<div class="table-wrap"><table><thead><tr><th>NIP/ID</th><th>Nama</th><th>Mapel</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => {
+        h += '<tr><td>' + esc(r.ID_GURU) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.MAPEL || '-') + '</td><td>' + esc(r.TELEPON || '-') + '</td><td><span class="status">' + esc(r.STATUS || 'AKTIF') + '</span></td><td><button class="btn secondary" data-eg="' + esc(r.ID_GURU) + '">Edit</button></td></tr>';
+      });
+      $('#gTable').innerHTML = h + '</tbody></table></div>';
+      $('#gTable').querySelectorAll('[data-eg]').forEach(b => {
+        const row = (d.rows || []).find(x => String(x.ID_GURU) === b.dataset.eg);
+        if (row) b.onclick = () => bukaFormGuru(row);
+      });
+    } catch (err) { $('#gTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  function bukaFormGuru(r) {
+    showModal(
+      '<div class="modal-head"><div class="modal-title">' + (r.ID_GURU ? 'Edit Guru' : 'Tambah Guru') + '</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
+      '<div class="modal-body"><div class="form-grid">' +
+        '<div class="field"><label>ID Guru</label><input id="gId" value="' + esc(r.ID_GURU || '') + '" ' + (r.ID_GURU ? 'readonly' : 'placeholder="Otomatis bila kosong"') + '></div>' +
+        '<div class="field"><label>Nama Guru</label><input id="gNama" value="' + esc(r.NAMA || '') + '"></div>' +
+        '<div class="field"><label>Mapel Pengampu</label><input id="gMapel" value="' + esc(r.MAPEL || '') + '"></div>' +
+        '<div class="field"><label>Telepon</label><input id="gTelp" value="' + esc(r.TELEPON || '') + '"></div>' +
+      '</div></div>' +
+      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="gSimpan">Simpan</button></div>'
+    );
+    $('#gSimpan').onclick = async () => {
+      try {
+        await api('simpanGuru', app.token, { ID_GURU: $('#gId').value.trim(), NAMA: $('#gNama').value.trim(), MAPEL: $('#gMapel').value.trim(), TELEPON: $('#gTelp').value.trim(), STATUS: r.STATUS || 'AKTIF' });
+        closeModal(); toast('Data guru tersimpan'); load();
+      } catch (err) { toast(err.message, 'err'); }
+    };
   }
+  load();
+}
+
+async function renderMapel(c) {
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="mTambah">＋ Input Mata Pelajaran</button></div><div id="mTable"><div class="empty">Memuat mata pelajaran...</div></div></div>';
+  const load = async () => {
+    try {
+      const d = await api('ambilMapel', app.token);
+      let h = '<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama Mapel</th><th>Kelas</th><th>Kitab / Keterangan</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.KODE_MAPEL) + '</td><td><strong>' + esc(r.NAMA_MAPEL) + '</strong></td><td>' + esc(r.KELAS || '-') + '</td><td>' + esc(r.KETERANGAN || '-') + '</td></tr>');
+      $('#mTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) { $('#mTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  $('#mTambah').onclick = () => {
+    showModal(
+      '<div class="modal-head"><div class="modal-title">Input Mata Pelajaran</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
+      '<div class="modal-body"><div class="form-grid">' +
+        '<div class="field"><label>Kode Mapel</label><input id="mKode" placeholder="Contoh: FIQ-1"></div>' +
+        '<div class="field"><label>Nama Mapel</label><input id="mNama" placeholder="Contoh: Fiqih"></div>' +
+        '<div class="field"><label>Kelas</label><input id="mKelas" placeholder="Contoh: 1 Ula"></div>' +
+        '<div class="field"><label>Kitab / Ket</label><input id="mKet" placeholder="Contoh: Fathul Qorib"></div>' +
+      '</div></div>' +
+      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="mSimpan">Simpan</button></div>'
+    );
+    $('#mSimpan').onclick = async () => {
+      try {
+        await api('simpanMapel', app.token, { KODE_MAPEL: $('#mKode').value.trim(), NAMA_MAPEL: $('#mNama').value.trim(), KELAS: $('#mKelas').value.trim(), KETERANGAN: $('#mKet').value.trim() });
+        closeModal(); toast('Mapel tersimpan'); load();
+      } catch (err) { toast(err.message, 'err'); }
+    };
+  };
+  load();
 }
 
 async function renderAbsensi(c) {
@@ -573,21 +643,57 @@ async function renderAbsensi(c) {
           '<td><input class="aKet" value="' + esc(r.ket || '') + '"></td></tr>';
       });
       $('#aTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) {
-      $('#aTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
-      toast(err.message, 'err');
-    }
+    } catch (err) { $('#aTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
   };
   $('#aTgl').onchange = load;
   $('#aSimpan').onclick = async () => {
     try {
-      const recs = [...document.querySelectorAll('#aTable tbody tr')].map(tr => ({
-        nis: tr.dataset.nis, nama: tr.dataset.nama, status: tr.querySelector('.aSt').value, ket: tr.querySelector('.aKet').value
-      }));
+      const recs = [...document.querySelectorAll('#aTable tbody tr')].map(tr => ({ nis: tr.dataset.nis, nama: tr.dataset.nama, status: tr.querySelector('.aSt').value, ket: tr.querySelector('.aKet').value }));
       await api('simpanAbsensi', app.token, $('#aTgl').value, recs);
       toast('Absensi tersimpan');
     } catch (err) { toast(err.message, 'err'); }
   };
+  load();
+}
+
+async function renderAbsenGuru(c) {
+  const today = new Date().toISOString().slice(0, 10);
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><input type="date" id="agTgl" value="' + today + '"><button class="btn primary" id="agSimpan">Simpan Absen Guru</button></div><div id="agTable"><div class="empty">Memuat daftar guru...</div></div></div>';
+  const load = async () => {
+    try {
+      const d = await api('ambilAbsensiGuru', app.token, { tanggal: $('#agTgl').value });
+      let h = '<div class="table-wrap"><table><thead><tr><th>ID Guru</th><th>Nama</th><th>Mapel</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => {
+        h += '<tr data-id="' + esc(r.id) + '" data-nama="' + esc(r.nama) + '"><td>' + esc(r.id) + '</td><td>' + esc(r.nama) + '</td><td>' + esc(r.mapel || '-') + '</td>' +
+          '<td><select class="agSt"><option value="">-</option><option value="H"' + (r.status === 'H' ? ' selected' : '') + '>H</option><option value="S"' + (r.status === 'S' ? ' selected' : '') + '>S</option><option value="I"' + (r.status === 'I' ? ' selected' : '') + '>I</option><option value="A"' + (r.status === 'A' ? ' selected' : '') + '>A</option></select></td>' +
+          '<td><input class="agKet" value="' + esc(r.ket || '') + '"></td></tr>';
+      });
+      $('#agTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) { $('#agTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  $('#agTgl').onchange = load;
+  $('#agSimpan').onclick = async () => {
+    try {
+      const recs = [...document.querySelectorAll('#agTable tbody tr')].map(tr => ({ id: tr.dataset.id, nama: tr.dataset.nama, status: tr.querySelector('.agSt').value, ket: tr.querySelector('.agKet').value }));
+      await api('simpanAbsensiGuru', app.token, $('#agTgl').value, recs);
+      toast('Absen guru tersimpan');
+    } catch (err) { toast(err.message, 'err'); }
+  };
+  load();
+}
+
+async function renderRekapAbsen(c) {
+  const ym = new Date().toISOString().slice(0, 7);
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><input type="month" id="raBulan" value="' + ym + '"><button class="btn primary" id="raLoad">Tampilkan</button></div><div id="raTable"></div></div>';
+  const load = async () => {
+    try {
+      const d = await api('ambilRekapAbsenBulanan', app.token, { bulan: $('#raBulan').value });
+      let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpha</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.nis) + '</td><td><strong>' + esc(r.nama) + '</strong></td><td>' + esc(r.kelas) + '</td><td>' + (r.H || 0) + '</td><td>' + (r.S || 0) + '</td><td>' + (r.I || 0) + '</td><td>' + (r.A || 0) + '</td></tr>');
+      $('#raTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) { $('#raTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  $('#raLoad').onclick = load;
   load();
 }
 
@@ -598,7 +704,54 @@ async function renderNilai(c) {
     let h = '<div class="content-card"><h3>Daftar Nilai</h3><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Mapel</th><th>Jenis</th><th>Nilai</th></tr></thead><tbody>';
     (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.KODE_MAPEL) + '</td><td>' + esc(r.JENIS) + '</td><td><strong>' + esc(r.NILAI) + '</strong></td></tr>');
     c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
+}
+
+async function renderRekapNilai(c) {
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><select id="rnSem"><option value="1">Semester 1</option><option value="2">Semester 2</option></select><input id="rnTh" value="' + esc(app.tahunAjaranAktif) + '" placeholder="Tahun Ajaran"><button class="btn primary" id="rnLoad">Tampilkan</button></div><div id="rnTable"></div></div>';
+  const load = async () => {
+    try {
+      const d = await api('ambilRekapNilaiSemester', app.token, { semester: $('#rnSem').value, tahunAjaran: $('#rnTh').value.trim() });
+      let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Jumlah Mapel</th><th>Total Nilai</th><th>Rata-rata</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.nis) + '</td><td><strong>' + esc(r.nama) + '</strong></td><td>' + esc(r.kelas) + '</td><td>' + (r.jumlahMapel || 0) + '</td><td>' + (r.total || 0) + '</td><td><strong>' + (r.rata || 0) + '</strong></td></tr>');
+      $('#rnTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) { $('#rnTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  $('#rnLoad').onclick = load;
+  load();
+}
+
+async function renderPelanggaran(c) {
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="pTambah">＋ Catat Pelanggaran</button></div><div id="pTable"><div class="empty">Memuat data pelanggaran...</div></div></div>';
+  const load = async () => {
+    try {
+      const d = await api('ambilPelanggaran', app.token);
+      let h = '<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Pelanggaran</th><th>Poin</th><th>Tindakan</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.NIS) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.JENIS) + '</td><td><span class="status warn">' + esc(r.POIN || 0) + '</span></td><td>' + esc(r.TINDAKAN || '-') + '</td></tr>');
+      $('#pTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) { $('#pTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  $('#pTambah').onclick = () => {
+    showModal(
+      '<div class="modal-head"><div class="modal-title">Catat Pelanggaran</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
+      '<div class="modal-body"><div class="form-grid">' +
+        '<div class="field"><label>Tanggal</label><input type="date" id="pTgl" value="' + new Date().toISOString().slice(0,10) + '"></div>' +
+        '<div class="field"><label>NIS</label><input id="pNis" placeholder="NIS Santri"></div>' +
+        '<div class="field"><label>Nama Santri</label><input id="pNama" placeholder="Nama Santri"></div>' +
+        '<div class="field"><label>Poin</label><input type="number" id="pPoin" value="5"></div>' +
+        '<div class="field" style="grid-column:1/-1"><label>Jenis Pelanggaran</label><input id="pJenis" placeholder="Contoh: Terlambat jamaah"></div>' +
+        '<div class="field" style="grid-column:1/-1"><label>Tindakan / Sanksi</label><input id="pTindak" placeholder="Contoh: Teguran &amp; kebersihan"></div>' +
+      '</div></div>' +
+      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="pSimpan">Simpan</button></div>'
+    );
+    $('#pSimpan').onclick = async () => {
+      try {
+        await api('simpanPelanggaran', app.token, { TANGGAL: $('#pTgl').value, NIS: $('#pNis').value.trim(), NAMA: $('#pNama').value.trim(), JENIS: $('#pJenis').value.trim(), POIN: Number($('#pPoin').value || 0), TINDAKAN: $('#pTindak').value.trim() });
+        closeModal(); toast('Pelanggaran tercatat'); load();
+      } catch (err) { toast(err.message, 'err'); }
+    };
+  };
+  load();
 }
 
 async function renderSurat(c) {
@@ -608,7 +761,7 @@ async function renderSurat(c) {
     let h = '<div class="content-card"><h3>Arsip Surat</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Perihal</th><th>Pihak</th></tr></thead><tbody>';
     (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.NOMOR) + '</td><td>' + esc(r.PERIHAL) + '</td><td>' + esc(r.PIHAK) + '</td></tr>');
     c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
 }
 
 let keuanganTab = 'tagihan';
@@ -643,20 +796,9 @@ async function renderKeuangan(c) {
         $('#btGo').onclick = async () => {
           try {
             const btn = $('#btGo'); btn.disabled = true; btn.textContent = 'Memproses...';
-            const res = await api('buatTagihan', app.token, {
-              target: 'SEMUA',
-              jenis: $('#btJenis').value,
-              tahap: $('#btTahap').value,
-              bulanHijri: $('#btBulan').value,
-              tahunAjaran: $('#btTh').value
-            });
-            closeModal();
-            toast('Dibuat: ' + res.dibuat + ', dilewati: ' + res.dilewati);
-            renderKeuangan(c);
-          } catch (err) {
-            toast(err.message, 'err');
-            if ($('#btGo')) { $('#btGo').disabled = false; $('#btGo').textContent = 'Generate'; }
-          }
+            const res = await api('buatTagihan', app.token, { target: 'SEMUA', jenis: $('#btJenis').value, tahap: $('#btTahap').value, bulanHijri: $('#btBulan').value, tahunAjaran: $('#btTh').value });
+            closeModal(); toast('Dibuat: ' + res.dibuat + ', dilewati: ' + res.dilewati); renderKeuangan(c);
+          } catch (err) { toast(err.message, 'err'); if ($('#btGo')) { $('#btGo').disabled = false; $('#btGo').textContent = 'Generate'; } }
         };
       };
       kb.querySelectorAll('[data-bayar]').forEach(b => b.onclick = async () => {
@@ -684,20 +826,65 @@ async function renderKeuangan(c) {
       (d.tabelSubpos || []).forEach(r => h += '<tr><td>' + esc(r.kas) + '</td><td>' + esc(r.subpos) + '</td><td>' + rp(r.saldoAwal) + '</td><td>' + rp(r.pemasukan) + '</td><td>' + rp(r.pengeluaran) + '</td><td><strong>' + rp(r.saldoAkhir) + '</strong></td></tr>');
       kb.innerHTML = h + '</tbody></table></div>';
     }
-  } catch (err) {
-    kb.innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
-    toast(err.message, 'err');
-  }
+  } catch (err) { kb.innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
 }
 
 async function renderPengguna(c) {
-  c.innerHTML = '<div class="content-card empty">Memuat pengguna...</div>';
-  try {
-    const d = await api('ambilPengguna', app.token);
-    let h = '<div class="content-card"><h3>Daftar Pengguna</h3><div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.USERNAME) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.PERAN) + '</td><td><span class="status">' + esc(r.STATUS) + '</span></td></tr>');
-    c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
+  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="uTambah">＋ Tambah Akun (Admin / Guru / Walisantri)</button></div><div id="uTable"><div class="empty">Memuat pengguna...</div></div></div>';
+  const load = async () => {
+    try {
+      const d = await api('ambilPengguna', app.token);
+      let h = '<div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.USERNAME) + '</td><td>' + esc(r.NAMA) + '</td><td><strong>' + esc(r.PERAN) + '</strong></td><td><span class="status">' + esc(r.STATUS) + '</span></td></tr>');
+      $('#uTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) { $('#uTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
+  };
+  $('#uTambah').onclick = () => {
+    showModal(
+      '<div class="modal-head"><div class="modal-title">Tambah Akun Pengguna</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
+      '<div class="modal-body"><div class="form-grid">' +
+        '<div class="field"><label>Username</label><input id="uUser" placeholder="username"></div>' +
+        '<div class="field"><label>Password</label><input id="uPass" type="password" placeholder="password"></div>' +
+        '<div class="field"><label>Nama Lengkap</label><input id="uNama" placeholder="Nama"></div>' +
+        '<div class="field"><label>Peran</label><select id="uPeran"><option value="ADMIN">ADMIN</option><option value="GURU">GURU</option><option value="WALISANTRI">WALISANTRI</option></select></div>' +
+        '<div class="field" style="grid-column:1/-1"><label>NIS Santri (khusus Walisantri)</label><input id="uNis" placeholder="Kosongkan jika bukan walisantri"></div>' +
+      '</div></div>' +
+      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="uSimpan">Simpan</button></div>'
+    );
+    $('#uSimpan').onclick = async () => {
+      try {
+        await api('simpanPengguna', app.token, { USERNAME: $('#uUser').value.trim(), PASSWORD: $('#uPass').value, NAMA: $('#uNama').value.trim(), PERAN: $('#uPeran').value, NIS_REF: $('#uNis').value.trim(), STATUS: 'AKTIF' });
+        closeModal(); toast('Akun berhasil dibuat'); load();
+      } catch (err) { toast(err.message, 'err'); }
+    };
+  };
+  load();
+}
+
+async function renderPengaturan(c) {
+  c.innerHTML =
+    '<div class="content-card"><h3>Pengaturan Aplikasi</h3><div class="form-grid">' +
+      '<div class="field"><label>Tahun Ajaran Aktif</label><input id="setTa" value="' + esc(app.tahunAjaranAktif) + '"></div>' +
+      '<div class="field"><label>Tahap Aktif</label><select id="setTahap"><option value="1"' + (app.tahapAktif === '1' ? ' selected' : '') + '>1</option><option value="2"' + (app.tahapAktif === '2' ? ' selected' : '') + '>2</option><option value="3"' + (app.tahapAktif === '3' ? ' selected' : '') + '>3</option></select></div>' +
+      '<div class="field"><label>Tarif Uang Makan (Rp)</label><input type="number" id="setMakan" value="' + esc(app.tarifMakan) + '"></div>' +
+      '<div class="field"><label>URL Logo (GitHub Raw)</label><input id="setLogo" value="' + esc(app.logoUrl || LOGO_URL) + '" placeholder="https://raw.githubusercontent.com/..."></div>' +
+    '</div><div class="form-actions"><button class="btn primary" id="setSimpan">Simpan Pengaturan</button></div></div>';
+  $('#setSimpan').onclick = async () => {
+    const payload = {
+      tahunAjaranAktif: $('#setTa').value.trim(),
+      tahapAktif: $('#setTahap').value,
+      tarifMakan: Number($('#setMakan').value || 0),
+      logoUrl: $('#setLogo').value.trim()
+    };
+    try {
+      await api('simpanPengaturan', app.token, payload);
+      app.tahunAjaranAktif = payload.tahunAjaranAktif;
+      app.tahapAktif = payload.tahapAktif;
+      app.tarifMakan = payload.tarifMakan;
+      if (payload.logoUrl) applyLogo(payload.logoUrl);
+      toast('Pengaturan tersimpan');
+    } catch (err) { toast(err.message, 'err'); }
+  };
 }
 
 async function renderLog(c) {
@@ -707,7 +894,7 @@ async function renderLog(c) {
     let h = '<div class="content-card"><h3>Log Aktivitas</h3><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>';
     (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TIMESTAMP) + '</td><td>' + esc(r.USER) + '</td><td>' + esc(r.AKSI) + '</td><td>' + esc(r.DETAIL) + '</td></tr>');
     c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
 }
 
 function startLiveClock() {
