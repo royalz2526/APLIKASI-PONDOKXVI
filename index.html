@@ -41,7 +41,7 @@ button{cursor:pointer}
 .login-right-sub{font-size:11.5px;color:#93c5fd;letter-spacing:.12em;text-transform:uppercase}
 
 .logo{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--navy))}
-.logo-img{height:48px;width:auto;flex:0 0 auto}
+.logo-img{height:48px;width:auto;flex:0 0 auto;border-radius:10px;object-fit:contain}
 .pw-wrap{position:relative}
 .pw-wrap input{padding-right:84px}
 .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--brand);font-size:12px;font-weight:700;padding:6px 8px;border-radius:8px}
@@ -193,7 +193,7 @@ tbody tr:hover{background:#f8fafc}
         <div class="login-clock-date" id="loginClockDate">Memuat tanggal...</div>
       </div>
       <div class="login-right-title">LIRBOYO XVI</div>
-      <div class="login-right-sub">TERPADU & REAL-TIME</div>
+      <div class="login-right-sub">TERPADU &amp; REAL-TIME</div>
     </div>
   </div>
 </div>
@@ -231,9 +231,18 @@ tbody tr:hover{background:#f8fafc}
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx84UEuI3S7OoSbKf_kcYUtgwCztYtl3s3Ty7bFnp4ZX_F_kZWRi-FTHMFscDd-XW-Z/exec';
+// Isi dengan URL raw GitHub jika logo sudah di-upload, contoh:
+// 'https://raw.githubusercontent.com/USERNAME/REPO/main/logo.png'
+const LOGO_URL = '';
 
 const $ = s => document.querySelector(s);
 const app = { token: null, user: null, menu: [], page: 'dashboard', tahunAjaranAktif: '1447/1448', tahapAktif: '1', tarifMakan: 320000 };
+
+function applyLogo(url) {
+  if (!url) return;
+  $('#loginLogo').src = url; $('#loginLogo').style.display = ''; $('#loginBadge').style.display = 'none';
+  $('#brandLogo').src = url; $('#brandLogo').style.display = ''; $('#brandBadge').style.display = 'none';
+}
 
 async function api(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
@@ -252,8 +261,14 @@ async function api(fn) {
   return data;
 }
 
-function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"').replace(/'/g,'''); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+  });
+}
+
 function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+
 function toast(msg, type) {
   const t = document.createElement('div');
   t.className = 'toast ' + (type || 'ok');
@@ -261,11 +276,14 @@ function toast(msg, type) {
   $('#toastWrap').appendChild(t);
   setTimeout(() => t.remove(), 3500);
 }
+
 function showModal(html, opts) {
   opts = opts || {};
   $('#modalRoot').innerHTML = '<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal ' + (opts.lg ? 'lg' : '') + '">' + html + '</div></div>';
 }
+
 function closeModal() { $('#modalRoot').innerHTML = ''; }
+
 function statCard(label, nilai) { return '<div class="stat"><small>' + esc(label) + '</small><strong>' + nilai + '</strong></div>'; }
 
 function renderPager(el, d, onPage) {
@@ -318,6 +336,7 @@ function setSession(s) {
   sessionStorage.setItem('lbx_peran', s.peran);
   sessionStorage.setItem('lbx_menu', JSON.stringify(s.menu || []));
 }
+
 function loadSession() {
   const t = sessionStorage.getItem('lbx_token');
   if (!t) return false;
@@ -326,6 +345,7 @@ function loadSession() {
   try { app.menu = JSON.parse(sessionStorage.getItem('lbx_menu') || '[]'); } catch (e) { app.menu = []; }
   return app.menu.length > 0;
 }
+
 function masukAplikasi() {
   $('#loginPage').classList.add('hidden');
   $('#app').classList.remove('hidden');
@@ -335,6 +355,7 @@ function masukAplikasi() {
   buildMenu();
   navigate(app.menu[0] || 'dashboard');
 }
+
 function keluar() {
   const t = app.token;
   app.token = null; sessionStorage.clear();
@@ -391,6 +412,7 @@ async function renderSantri(c) {
   $('#sTambah').onclick = () => bukaFormSantri({});
   loadSantri();
 }
+
 function bukaFormSantri(r) {
   showModal(
     '<div class="modal-head"><div class="modal-title">' + (r.NIS ? 'Edit Santri' : 'Tambah Santri') + '</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
@@ -417,57 +439,76 @@ function bukaFormSantri(r) {
     } catch (err) { toast(err.message, 'err'); }
   };
 }
+
 async function loadSantri() {
-  const d = await api('ambilSantri', app.token, santriState);
-  let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Kamar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
-  (d.rows || []).forEach(r => {
-    h += '<tr><td>' + esc(r.NIS) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.KELAS) + '</td><td>' + esc(r.KAMAR || '-') + '</td><td><span class="status ' + (r.STATUS === 'AKTIF' ? '' : 'off') + '">' + esc(r.STATUS) + '</span></td>' +
-      '<td><button class="btn secondary" data-edit="' + esc(r.NIS) + '">Edit</button></td></tr>';
-  });
-  $('#sTable').innerHTML = h + '</tbody></table></div>';
-  $('#sTable').querySelectorAll('[data-edit]').forEach(b => {
-    const row = (d.rows || []).find(x => String(x.NIS) === b.dataset.edit);
-    if (row) b.onclick = () => bukaFormSantri(row);
-  });
-  renderPager($('#sPager'), d, p => { santriState.page = p; loadSantri(); });
+  try {
+    const d = await api('ambilSantri', app.token, santriState);
+    let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Kamar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+    (d.rows || []).forEach(r => {
+      h += '<tr><td>' + esc(r.NIS) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.KELAS) + '</td><td>' + esc(r.KAMAR || '-') + '</td><td><span class="status ' + (r.STATUS === 'AKTIF' ? '' : 'off') + '">' + esc(r.STATUS) + '</span></td>' +
+        '<td><button class="btn secondary" data-edit="' + esc(r.NIS) + '">Edit</button></td></tr>';
+    });
+    $('#sTable').innerHTML = h + '</tbody></table></div>';
+    $('#sTable').querySelectorAll('[data-edit]').forEach(b => {
+      const row = (d.rows || []).find(x => String(x.NIS) === b.dataset.edit);
+      if (row) b.onclick = () => bukaFormSantri(row);
+    });
+    renderPager($('#sPager'), d, p => { santriState.page = p; loadSantri(); });
+  } catch (err) {
+    $('#sTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+    toast(err.message, 'err');
+  }
 }
 
 async function renderAbsensi(c) {
   const today = new Date().toISOString().slice(0, 10);
   c.innerHTML = '<div class="content-card"><div class="toolbar"><input type="date" id="aTgl" value="' + today + '"><button class="btn primary" id="aSimpan">Simpan Absensi</button></div><div id="aTable"></div></div>';
   const load = async () => {
-    const d = await api('ambilAbsensiHarian', app.token, { tanggal: $('#aTgl').value });
-    let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => {
-      h += '<tr data-nis="' + esc(r.nis) + '" data-nama="' + esc(r.nama) + '"><td>' + esc(r.nis) + '</td><td>' + esc(r.nama) + '</td><td>' + esc(r.kelas) + '</td>' +
-        '<td><select class="aSt"><option value="">-</option><option value="H"' + (r.status === 'H' ? ' selected' : '') + '>H</option><option value="S"' + (r.status === 'S' ? ' selected' : '') + '>S</option><option value="I"' + (r.status === 'I' ? ' selected' : '') + '>I</option><option value="A"' + (r.status === 'A' ? ' selected' : '') + '>A</option></select></td>' +
-        '<td><input class="aKet" value="' + esc(r.ket || '') + '"></td></tr>';
-    });
-    $('#aTable').innerHTML = h + '</tbody></table></div>';
+    try {
+      const d = await api('ambilAbsensiHarian', app.token, { tanggal: $('#aTgl').value });
+      let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => {
+        h += '<tr data-nis="' + esc(r.nis) + '" data-nama="' + esc(r.nama) + '"><td>' + esc(r.nis) + '</td><td>' + esc(r.nama) + '</td><td>' + esc(r.kelas) + '</td>' +
+          '<td><select class="aSt"><option value="">-</option><option value="H"' + (r.status === 'H' ? ' selected' : '') + '>H</option><option value="S"' + (r.status === 'S' ? ' selected' : '') + '>S</option><option value="I"' + (r.status === 'I' ? ' selected' : '') + '>I</option><option value="A"' + (r.status === 'A' ? ' selected' : '') + '>A</option></select></td>' +
+          '<td><input class="aKet" value="' + esc(r.ket || '') + '"></td></tr>';
+      });
+      $('#aTable').innerHTML = h + '</tbody></table></div>';
+    } catch (err) {
+      $('#aTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+      toast(err.message, 'err');
+    }
   };
   $('#aTgl').onchange = load;
   $('#aSimpan').onclick = async () => {
-    const recs = [...document.querySelectorAll('#aTable tbody tr')].map(tr => ({
-      nis: tr.dataset.nis, nama: tr.dataset.nama, status: tr.querySelector('.aSt').value, ket: tr.querySelector('.aKet').value
-    }));
-    await api('simpanAbsensi', app.token, $('#aTgl').value, recs);
-    toast('Absensi tersimpan');
+    try {
+      const recs = [...document.querySelectorAll('#aTable tbody tr')].map(tr => ({
+        nis: tr.dataset.nis, nama: tr.dataset.nama, status: tr.querySelector('.aSt').value, ket: tr.querySelector('.aKet').value
+      }));
+      await api('simpanAbsensi', app.token, $('#aTgl').value, recs);
+      toast('Absensi tersimpan');
+    } catch (err) { toast(err.message, 'err'); }
   };
   load();
 }
 
 async function renderNilai(c) {
-  const d = await api('ambilNilai', app.token, { page: 1, perPage: 20 });
-  let h = '<div class="content-card"><h3>Daftar Nilai</h3><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Mapel</th><th>Jenis</th><th>Nilai</th></tr></thead><tbody>';
-  (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.KODE_MAPEL) + '</td><td>' + esc(r.JENIS) + '</td><td><strong>' + esc(r.NILAI) + '</strong></td></tr>');
-  c.innerHTML = h + '</tbody></table></div></div>';
+  c.innerHTML = '<div class="content-card empty">Memuat nilai...</div>';
+  try {
+    const d = await api('ambilNilai', app.token, { page: 1, perPage: 20 });
+    let h = '<div class="content-card"><h3>Daftar Nilai</h3><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Mapel</th><th>Jenis</th><th>Nilai</th></tr></thead><tbody>';
+    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.KODE_MAPEL) + '</td><td>' + esc(r.JENIS) + '</td><td><strong>' + esc(r.NILAI) + '</strong></td></tr>');
+    c.innerHTML = h + '</tbody></table></div></div>';
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
 }
 
 async function renderSurat(c) {
-  const d = await api('ambilSurat', app.token, '');
-  let h = '<div class="content-card"><h3>Arsip Surat</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Perihal</th><th>Pihak</th></tr></thead><tbody>';
-  (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.NOMOR) + '</td><td>' + esc(r.PERIHAL) + '</td><td>' + esc(r.PIHAK) + '</td></tr>');
-  c.innerHTML = h + '</tbody></table></div></div>';
+  c.innerHTML = '<div class="content-card empty">Memuat arsip surat...</div>';
+  try {
+    const d = await api('ambilSurat', app.token, '');
+    let h = '<div class="content-card"><h3>Arsip Surat</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Perihal</th><th>Pihak</th></tr></thead><tbody>';
+    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.NOMOR) + '</td><td>' + esc(r.PERIHAL) + '</td><td>' + esc(r.PIHAK) + '</td></tr>');
+    c.innerHTML = h + '</tbody></table></div></div>';
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
 }
 
 let keuanganTab = 'tagihan';
@@ -476,70 +517,97 @@ async function renderKeuangan(c) {
   if (!tagState.tahunAjaran) tagState.tahunAjaran = app.tahunAjaranAktif;
   c.innerHTML = '<div class="content-card"><div class="tabs">' +
     ['tagihan', 'pembayaran', 'pengeluaran', 'laporan'].map(t => '<button class="tab ' + (keuanganTab === t ? 'active' : '') + '" data-kt="' + t + '">' + t.toUpperCase() + '</button>').join('') +
-    '</div><div id="kBody"></div></div>';
+    '</div><div id="kBody"><div class="empty">Memuat data...</div></div></div>';
   c.querySelectorAll('[data-kt]').forEach(b => b.onclick = () => { keuanganTab = b.dataset.kt; renderKeuangan(c); });
   const kb = $('#kBody');
-  if (keuanganTab === 'tagihan') {
-    const d = await api('ambilTagihan', app.token, tagState);
-    let h = '<div class="toolbar"><input id="tSearch" placeholder="Cari NIS / Nama..." value="' + esc(tagState.search) + '"><button class="btn primary" id="tBuat">＋ Buat Tagihan</button></div>' +
-      '<div class="table-wrap"><table><thead><tr><th>ID</th><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Tagihan</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => {
-      h += '<tr><td>' + esc(r.ID_TAGIHAN) + '</td><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.PERIODE) + '</td><td>' + rp(r.JUMLAH) + '</td><td><strong>' + rp(r.SISA) + '</strong></td>' +
-        '<td>' + (r.SISA > 0 ? '<button class="btn primary" data-bayar="' + esc(r.ID_TAGIHAN) + '" data-sisa="' + r.SISA + '">Bayar</button>' : '<span class="status">LUNAS</span>') + '</td></tr>';
-    });
-    kb.innerHTML = h + '</tbody></table></div><div id="tPager"></div>';
-    $('#tSearch').oninput = e => { tagState.search = e.target.value; tagState.page = 1; renderKeuangan(c); };
-    $('#tBuat').onclick = () => showModal(
-      '<div class="modal-head"><div class="modal-title">Buat Tagihan Massal</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-      '<div class="modal-body"><div class="field"><label>Jenis</label><select id="btJenis"><option value="SYAHRIYYAH">SYAHRIYYAH</option><option value="MAKAN">MAKAN</option></select></div>' +
-      '<div class="field"><label>Tahap (untuk Syahriyyah)</label><select id="btTahap"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>' +
-      '<div class="field"><label>Bulan Hijriah (untuk Makan)</label><input id="btBulan" value="Syawal"></div>' +
-      '<div class="field"><label>Tahun Ajaran</label><input id="btTh" value="' + esc(tagState.tahunAjaran) + '"></div></div>' +
-      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="btGo">Generate</button></div>'
-    );
-    document.addEventListener('click', async ev => {
-      if (ev.target && ev.target.id === 'btGo') {
-        const res = await api('buatTagihan', app.token, { target: 'SEMUA', jenis: $('#btJenis').value, tahap: $('#btTahap').value, bulanHijri: $('#btBulan').value, tahunAjaran: $('#btTh').value });
-        closeModal(); toast('Dibuat: ' + res.dibuat + ', dilewati: ' + res.dilewati); renderKeuangan(c);
-      }
-    }, { once: true });
-    kb.querySelectorAll('[data-bayar]').forEach(b => b.onclick = async () => {
-      const nom = prompt('Nominal pembayaran (Maks ' + b.dataset.sisa + '):', b.dataset.sisa);
-      if (!nom) return;
-      await api('simpanPembayaran', app.token, { idTagihan: b.dataset.bayar, jumlah: Number(nom), metode: 'TUNAI' });
-      toast('Pembayaran tersimpan'); renderKeuangan(c);
-    });
-    renderPager($('#tPager'), d, p => { tagState.page = p; renderKeuangan(c); });
-  } else if (keuanganTab === 'pembayaran') {
-    const d = await api('ambilPembayaran', app.token, { tahunAjaran: tagState.tahunAjaran, page: 1, perPage: 20 });
-    let h = '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Jumlah</th><th>Metode</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.ID_BAYAR) + '</td><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + rp(r.JUMLAH) + '</td><td>' + esc(r.METODE) + '</td></tr>');
-    kb.innerHTML = h + '</tbody></table></div>';
-  } else if (keuanganTab === 'pengeluaran') {
-    const d = await api('ambilPengeluaran', app.token, { tahunAjaran: tagState.tahunAjaran });
-    let h = '<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Item</th><th>Nominal</th><th>Bukti</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.KAS) + '</td><td>' + esc(r.SUBPOS) + '</td><td>' + esc(r.NAMA_ITEM) + '</td><td>' + rp(r.NOMINAL) + '</td><td>' + esc(r.NO_BUKTI) + '</td></tr>');
-    kb.innerHTML = h + '</tbody></table></div>';
-  } else {
-    const d = await api('ambilLaporanKeuangan', app.token, { mode: 'TAHUN', tahunAjaran: tagState.tahunAjaran });
-    let h = '<div class="table-wrap"><table><thead><tr><th>Kas</th><th>Subpos</th><th>Saldo Awal</th><th>Masuk</th><th>Keluar</th><th>Saldo Akhir</th></tr></thead><tbody>';
-    (d.tabelSubpos || []).forEach(r => h += '<tr><td>' + esc(r.kas) + '</td><td>' + esc(r.subpos) + '</td><td>' + rp(r.saldoAwal) + '</td><td>' + rp(r.pemasukan) + '</td><td>' + rp(r.pengeluaran) + '</td><td><strong>' + rp(r.saldoAkhir) + '</strong></td></tr>');
-    kb.innerHTML = h + '</tbody></table></div>';
+  try {
+    if (keuanganTab === 'tagihan') {
+      const d = await api('ambilTagihan', app.token, tagState);
+      let h = '<div class="toolbar"><input id="tSearch" placeholder="Cari NIS / Nama..." value="' + esc(tagState.search) + '"><button class="btn primary" id="tBuat">＋ Buat Tagihan</button></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>ID</th><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Tagihan</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => {
+        h += '<tr><td>' + esc(r.ID_TAGIHAN) + '</td><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.PERIODE) + '</td><td>' + rp(r.JUMLAH) + '</td><td><strong>' + rp(r.SISA) + '</strong></td>' +
+          '<td>' + (r.SISA > 0 ? '<button class="btn primary" data-bayar="' + esc(r.ID_TAGIHAN) + '" data-sisa="' + r.SISA + '">Bayar</button>' : '<span class="status">LUNAS</span>') + '</td></tr>';
+      });
+      kb.innerHTML = h + '</tbody></table></div><div id="tPager"></div>';
+      $('#tSearch').oninput = e => { tagState.search = e.target.value; tagState.page = 1; renderKeuangan(c); };
+      $('#tBuat').onclick = () => {
+        showModal(
+          '<div class="modal-head"><div class="modal-title">Buat Tagihan Massal</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
+          '<div class="modal-body"><div class="field"><label>Jenis</label><select id="btJenis"><option value="SYAHRIYYAH">SYAHRIYYAH</option><option value="MAKAN">MAKAN</option></select></div>' +
+          '<div class="field"><label>Tahap (untuk Syahriyyah)</label><select id="btTahap"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>' +
+          '<div class="field"><label>Bulan Hijriah (untuk Makan)</label><input id="btBulan" value="Syawal"></div>' +
+          '<div class="field"><label>Tahun Ajaran</label><input id="btTh" value="' + esc(tagState.tahunAjaran) + '"></div></div>' +
+          '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="btGo">Generate</button></div>'
+        );
+        $('#btGo').onclick = async () => {
+          try {
+            const btn = $('#btGo'); btn.disabled = true; btn.textContent = 'Memproses...';
+            const res = await api('buatTagihan', app.token, {
+              target: 'SEMUA',
+              jenis: $('#btJenis').value,
+              tahap: $('#btTahap').value,
+              bulanHijri: $('#btBulan').value,
+              tahunAjaran: $('#btTh').value
+            });
+            closeModal();
+            toast('Dibuat: ' + res.dibuat + ', dilewati: ' + res.dilewati);
+            renderKeuangan(c);
+          } catch (err) {
+            toast(err.message, 'err');
+            if ($('#btGo')) { $('#btGo').disabled = false; $('#btGo').textContent = 'Generate'; }
+          }
+        };
+      };
+      kb.querySelectorAll('[data-bayar]').forEach(b => b.onclick = async () => {
+        const nom = prompt('Nominal pembayaran (Maks ' + b.dataset.sisa + '):', b.dataset.sisa);
+        if (!nom) return;
+        try {
+          await api('simpanPembayaran', app.token, { idTagihan: b.dataset.bayar, jumlah: Number(nom), metode: 'TUNAI' });
+          toast('Pembayaran tersimpan'); renderKeuangan(c);
+        } catch (err) { toast(err.message, 'err'); }
+      });
+      renderPager($('#tPager'), d, p => { tagState.page = p; renderKeuangan(c); });
+    } else if (keuanganTab === 'pembayaran') {
+      const d = await api('ambilPembayaran', app.token, { tahunAjaran: tagState.tahunAjaran, page: 1, perPage: 20 });
+      let h = '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Jumlah</th><th>Metode</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.ID_BAYAR) + '</td><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + rp(r.JUMLAH) + '</td><td>' + esc(r.METODE) + '</td></tr>');
+      kb.innerHTML = h + '</tbody></table></div>';
+    } else if (keuanganTab === 'pengeluaran') {
+      const d = await api('ambilPengeluaran', app.token, { tahunAjaran: tagState.tahunAjaran });
+      let h = '<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Item</th><th>Nominal</th><th>Bukti</th></tr></thead><tbody>';
+      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.KAS) + '</td><td>' + esc(r.SUBPOS) + '</td><td>' + esc(r.NAMA_ITEM) + '</td><td>' + rp(r.NOMINAL) + '</td><td>' + esc(r.NO_BUKTI) + '</td></tr>');
+      kb.innerHTML = h + '</tbody></table></div>';
+    } else {
+      const d = await api('ambilLaporanKeuangan', app.token, { mode: 'TAHUN', tahunAjaran: tagState.tahunAjaran });
+      let h = '<div class="table-wrap"><table><thead><tr><th>Kas</th><th>Subpos</th><th>Saldo Awal</th><th>Masuk</th><th>Keluar</th><th>Saldo Akhir</th></tr></thead><tbody>';
+      (d.tabelSubpos || []).forEach(r => h += '<tr><td>' + esc(r.kas) + '</td><td>' + esc(r.subpos) + '</td><td>' + rp(r.saldoAwal) + '</td><td>' + rp(r.pemasukan) + '</td><td>' + rp(r.pengeluaran) + '</td><td><strong>' + rp(r.saldoAkhir) + '</strong></td></tr>');
+      kb.innerHTML = h + '</tbody></table></div>';
+    }
+  } catch (err) {
+    kb.innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+    toast(err.message, 'err');
   }
 }
 
 async function renderPengguna(c) {
-  const d = await api('ambilPengguna', app.token);
-  let h = '<div class="content-card"><h3>Daftar Pengguna</h3><div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th></tr></thead><tbody>';
-  (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.USERNAME) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.PERAN) + '</td><td><span class="status">' + esc(r.STATUS) + '</span></td></tr>');
-  c.innerHTML = h + '</tbody></table></div></div>';
+  c.innerHTML = '<div class="content-card empty">Memuat pengguna...</div>';
+  try {
+    const d = await api('ambilPengguna', app.token);
+    let h = '<div class="content-card"><h3>Daftar Pengguna</h3><div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th></tr></thead><tbody>';
+    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.USERNAME) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.PERAN) + '</td><td><span class="status">' + esc(r.STATUS) + '</span></td></tr>');
+    c.innerHTML = h + '</tbody></table></div></div>';
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
 }
 
 async function renderLog(c) {
-  const d = await api('ambilLog', app.token, { page: 1, perPage: 20 });
-  let h = '<div class="content-card"><h3>Log Aktivitas</h3><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>';
-  (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TIMESTAMP) + '</td><td>' + esc(r.USER) + '</td><td>' + esc(r.AKSI) + '</td><td>' + esc(r.DETAIL) + '</td></tr>');
-  c.innerHTML = h + '</tbody></table></div></div>';
+  c.innerHTML = '<div class="content-card empty">Memuat log...</div>';
+  try {
+    const d = await api('ambilLog', app.token, { page: 1, perPage: 20 });
+    let h = '<div class="content-card"><h3>Log Aktivitas</h3><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>';
+    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TIMESTAMP) + '</td><td>' + esc(r.USER) + '</td><td>' + esc(r.AKSI) + '</td><td>' + esc(r.DETAIL) + '</td></tr>');
+    c.innerHTML = h + '</tbody></table></div></div>';
+  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; toast(err.message, 'err'); }
 }
 
 function startLiveClock() {
@@ -556,16 +624,15 @@ function startLiveClock() {
 }
 startLiveClock();
 
+if (LOGO_URL) applyLogo(LOGO_URL);
+
 (async function init() {
   try {
     const info = await api('getAppInfo');
     app.tahunAjaranAktif = info.tahunAjaranAktif || '1447/1448';
     app.tahapAktif = info.tahapAktif || '1';
     app.tarifMakan = Number(info.tarifMakan || 320000);
-    if (info.logoUrl) {
-      $('#loginLogo').src = info.logoUrl; $('#loginLogo').style.display = ''; $('#loginBadge').style.display = 'none';
-      $('#brandLogo').src = info.logoUrl; $('#brandLogo').style.display = ''; $('#brandBadge').style.display = 'none';
-    }
+    if (!LOGO_URL && info.logoUrl) applyLogo(info.logoUrl);
   } catch (e) {}
   if (loadSession()) masukAplikasi();
 })();
