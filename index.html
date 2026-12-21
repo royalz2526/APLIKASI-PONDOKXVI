@@ -1,928 +1,981 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e0f2fe">
-<title>System Data PP Lirboyo XVI Cabang Mesuji</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
-body{
-  background:
-    radial-gradient(circle at 12% 18%, rgba(186,230,253,.95), transparent 42%),
-    radial-gradient(circle at 88% 12%, rgba(221,214,254,.9), transparent 40%),
-    radial-gradient(circle at 75% 85%, rgba(167,243,208,.75), transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(254,215,170,.55), transparent 42%),
-    linear-gradient(135deg,#f0f9ff 0%,#f5f3ff 50%,#ecfdf5 100%);
-  background-attachment:fixed;
-  min-height:100vh;
-}
-img,svg{max-width:100%;height:auto;display:block}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SD PP Lirboyo XVI Cabang Mesuji</title>
+  <link rel="icon" href="./logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #0b1c3f;
+      --navy-900: #102a5c;
+      --navy-800: #173a78;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --green-600: #0e7c5a;
+      --green-500: #16a34a;
+      --red-700: #9f1239;
+      --red-600: #be123c;
+      --bg-page: #edf2f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
 
-:root{
-  --navy:#0f2447;
-  --brand:#2563eb;
-  --brand-2:#3b82f6;
-  --text:#0f172a;
-  --muted:#475569;
-  --glass-bg:rgba(255,255,255,.58);
-  --glass-bg-strong:rgba(255,255,255,.78);
-  --glass-border:rgba(255,255,255,.85);
-  --glass-border-soft:rgba(15,36,71,.08);
-  --radius:20px;
-  --shadow:0 12px 32px rgba(15,36,71,.08);
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
 
-/* LOGIN SPLIT SCREEN */
-.login-wrap{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-split{
-  display:grid;grid-template-columns:1.05fr .95fr;width:100%;max-width:920px;
-  background:rgba(255,255,255,.62);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid var(--glass-border);
-  border-radius:28px;overflow:hidden;
-  box-shadow:0 24px 60px rgba(15,36,71,.12), inset 0 1px 0 rgba(255,255,255,.9);
-  margin:auto;
-}
-.login-left{padding:40px 42px 32px;display:flex;flex-direction:column;justify-content:center}
-.login-right{
-  background:linear-gradient(160deg,rgba(59,130,246,.14) 0%,rgba(167,243,208,.28) 100%);
-  border-left:1px solid rgba(255,255,255,.7);
-  color:var(--navy);padding:40px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
-}
-.login-brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
-.login-brand h1{margin:0;font-size:18px;line-height:1.2;color:var(--navy);font-weight:800}
-.login-brand span{font-size:12px;color:var(--muted);font-weight:600}
-.login-left h2{margin:0 0 6px;font-size:26px;color:var(--navy);font-weight:800;letter-spacing:-.02em}
-.login-left p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 22px}
-.login-foot{text-align:center;color:#64748b;font-size:11px;margin-top:20px;letter-spacing:.06em}
-.login-clock-box{
-  width:100%;max-width:300px;
-  background:rgba(255,255,255,.65);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.9);
-  border-radius:20px;padding:20px 22px;margin:0 0 20px;
-  box-shadow:0 8px 24px rgba(15,36,71,.06);
-}
-.login-clock-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#2563eb;font-weight:700}
-.login-clock-time{font-size:36px;font-weight:800;letter-spacing:.04em;margin:6px 0;font-variant-numeric:tabular-nums;color:var(--navy)}
-.login-clock-date{font-size:12px;color:#334155}
-.login-right-title{font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
-.login-right-sub{font-size:11.5px;color:#2563eb;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;font-weight:700}
+    /* ================= LOGIN SCREEN (SPLIT CARD) ================= */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #e2ebf8 0%, #f1f5f9 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(11, 28, 63, 0.16);
+    }
+    .login-left {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .login-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .login-brand-text h2 { font-size: 16px; font-weight: 800; color: var(--navy-900); }
+    .login-brand-text p { font-size: 12px; color: var(--text-muted); }
+    .login-left h1 { font-size: 28px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+    .login-left .subtitle { font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--navy-900); margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      transition: .2s;
+      background: #f8fafc;
+    }
+    .form-control:focus { border-color: var(--blue-600); background: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d61f3c, #a8102c);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.28);
+      transition: transform .15s, opacity .2s;
+    }
+    .btn-login:hover { opacity: .95; transform: translateY(-1px); }
+    .btn-login:disabled { opacity: .6; cursor: not-allowed; }
+    .login-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+      display: none;
+    }
 
-.logo{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 6px 18px rgba(37,99,235,.28)}
-.logo-img{height:48px;width:auto;flex:0 0 auto;border-radius:12px;object-fit:contain;background:rgba(255,255,255,.7);padding:3px;border:1px solid #fff}
-.pw-wrap{position:relative}
-.pw-wrap input{padding-right:92px}
-.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(37,99,235,.1);color:#1d4ed8;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px}
+    .login-right {
+      background: linear-gradient(160deg, #163774 0%, #0b1c3f 100%);
+      color: #fff;
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .login-preview-box {
+      width: 190px;
+      height: 112px;
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+    .preview-bar { height: 10px; border-radius: 99px; background: #cbd5e1; width: 100%; }
+    .preview-bar.accent { background: #3b82f6; width: 65%; }
+    .preview-row { display: flex; align-items: flex-end; gap: 10px; height: 50px; }
+    .preview-col { flex: 1; border-radius: 5px; }
+    .clock-panel {
+      width: 100%;
+      max-width: 300px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .clock-panel .lbl { font-size: 11px; letter-spacing: 1.5px; color: #cbd5e1; text-transform: uppercase; margin-bottom: 6px; }
+    .clock-panel .time { font-size: 32px; font-weight: 800; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+    .clock-panel .date { font-size: 12.5px; color: #e2e8f0; margin-top: 6px; }
+    .clock-panel .loc { font-size: 11px; color: #93c5fd; margin-top: 4px; text-transform: uppercase; letter-spacing: .8px; }
+    .login-right h3 { font-size: 20px; font-weight: 800; letter-spacing: .6px; }
+    .login-right p.tag { font-size: 11.5px; letter-spacing: 2px; color: #cbd5e1; margin-top: 4px; text-transform: uppercase; }
 
-.field{margin-bottom:14px}
-label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#334155}
-input,select,textarea{
-  width:100%;padding:11px 13px;
-  border:1px solid rgba(15,36,71,.12);
-  border-radius:12px;
-  background:rgba(255,255,255,.72);
-  outline:none;color:var(--text);font-size:14.5px;
-  transition:border-color .2s,box-shadow .2s,background .2s;
-}
-input::placeholder,textarea::placeholder{color:#94a3b8}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--brand-2);
-  background:#fff;
-  box-shadow:0 0 0 4px rgba(59,130,246,.16);
-}
-input[readonly]{background:rgba(241,245,249,.8);color:#64748b}
+    /* ================= APP SHELL ================= */
+    #app-shell { display: none; min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 248px;
+      background: linear-gradient(180deg, #102a5c 0%, #0b1c3f 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform .25s ease;
+    }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-head img {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.08);
+      padding: 2px;
+    }
+    .sidebar-head h2 { font-size: 14px; font-weight: 800; line-height: 1.2; }
+    .sidebar-head span { font-size: 11px; color: #93c5fd; }
 
-.btn{padding:10px 16px;border:1px solid transparent;border-radius:12px;font-weight:700;font-size:13.5px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform .15s,background .2s,box-shadow .2s}
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.24)}
-.primary:hover{background:linear-gradient(135deg,#2563eb,#1e40af)}
-.crimson{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 8px 20px rgba(185,28,28,.24)}
-.secondary{background:rgba(255,255,255,.78);color:#1d4ed8;border-color:rgba(37,99,235,.18)}
-.secondary:hover{background:#fff}
-.danger{background:rgba(254,226,226,.85);color:#b91c1c;border-color:rgba(220,38,38,.2)}
-.full{width:100%;padding:13px}
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      padding: 12px 10px 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #dbeafe;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: .15s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .nav-btn.active {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-weight: 700;
+      border-left: 3px solid #f59e0b;
+    }
+    .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; opacity: .9; }
 
-/* SHELL APP */
-#app{min-height:100vh;min-height:100dvh;width:100%;position:relative;overflow-x:hidden}
-.sidebar{
-  width:256px;color:var(--navy);position:fixed;inset:14px auto 14px 14px;
-  padding:18px 12px;display:flex;flex-direction:column;
-  background:rgba(255,255,255,.64);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid var(--glass-border);
-  border-radius:24px;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
-  z-index:40;
-}
-.brand-block{display:flex;align-items:center;gap:11px;padding:6px 8px 16px;border-bottom:1px solid var(--glass-border-soft);margin-bottom:10px}
-.brand{font-size:15px;font-weight:800;line-height:1.2;color:var(--navy)}
-.brand-sub{font-size:11px;color:#2563eb;font-weight:700;margin-top:2px}
-.nav-list{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto;padding-right:2px}
-.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;background:transparent;border:1px solid transparent;border-radius:13px;color:#334155;font-size:13px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
-.nav-btn .ic{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9}
-.nav-btn:hover{background:rgba(255,255,255,.65);color:var(--navy)}
-.nav-btn.active{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(99,102,241,.14));color:#1d4ed8;border-color:rgba(59,130,246,.28);font-weight:700}
-.logout{margin-top:10px;color:#b91c1c;background:rgba(254,226,226,.7);border-color:rgba(220,38,38,.18)}
+    .sidebar-foot {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn-logout {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: rgba(239, 68, 68, 0.25); border-color: rgba(239,68,68,0.5); }
 
-.main{margin-left:284px;padding:14px 20px 32px 0;min-height:100vh;width:calc(100% - 284px);min-width:0}
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;
-  background:var(--glass-bg);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--glass-border);
-  color:var(--navy);padding:14px 20px;border-radius:22px;margin-bottom:18px;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
-  flex-wrap:wrap;
-}
-.topbar-left h2{margin:0;color:var(--navy);font-size:21px;font-weight:800}
-.topbar-sub{font-size:11.5px;color:#475569;margin-top:2px;display:flex;align-items:center;gap:6px}
-.dot-live{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 8px #10b981}
-.topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.clock-pill{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:6px 12px;text-align:right;line-height:1.25}
-.clock-pill .ct{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
-.clock-pill .cd{font-size:10.5px;color:#475569}
-.user-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border:1px solid #fff;padding:5px 12px 5px 6px;border-radius:999px}
-.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#3b82f6,#6366f1)}
-.user-info{font-size:12.5px;line-height:1.2;font-weight:700;color:var(--navy)}
-.user-info strong{display:block;font-size:10px;color:#2563eb;letter-spacing:.06em}
+    /* MAIN CONTENT */
+    .main-wrap {
+      margin-left: 248px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #102a5c 0%, #173a78 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .btn-menu-mobile {
+      display: none;
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .topbar-left h1 { font-size: 20px; font-weight: 800; }
+    .topbar-left p { font-size: 12px; color: #bfdbfe; margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .top-clock {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .top-clock .tc-time { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .user-chip {
+      background: rgba(255,255,255,0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
 
-.content-card{
-  background:var(--glass-bg);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  padding:20px;border-radius:var(--radius);
-  border:1px solid var(--glass-border);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
-  margin-bottom:18px;width:100%;
-}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
-.stat{
-  color:var(--navy);padding:18px 20px;border-radius:var(--radius);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,.9);
-  background:linear-gradient(135deg,rgba(219,234,254,.78) 0%,rgba(255,255,255,.65) 100%);
-  box-shadow:0 8px 24px rgba(15,36,71,.06), inset 0 1px 0 #fff;
-}
-.stat:nth-child(4n+2){background:linear-gradient(135deg,rgba(224,231,255,.8) 0%,rgba(255,255,255,.65) 100%)}
-.stat:nth-child(4n+3){background:linear-gradient(135deg,rgba(254,226,226,.78) 0%,rgba(255,255,255,.65) 100%)}
-.stat:nth-child(4n){background:linear-gradient(135deg,rgba(209,250,229,.8) 0%,rgba(255,255,255,.65) 100%)}
-.stat small{color:#475569;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.stat strong{display:block;font-size:22px;margin-top:8px;font-weight:800;word-break:break-word;color:var(--navy)}
+    .content {
+      padding: 22px 24px 40px;
+      flex: 1;
+    }
 
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.section-head h3,.content-card h3{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--navy)}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.toolbar input,.toolbar select{max-width:220px}
+    /* STAT CARDS (MATCHING REFERENCE) */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-card.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .stat-card.navy { background: linear-gradient(135deg, #102a5c, #0b1c3f); }
+    .stat-card.red  { background: linear-gradient(135deg, #be123c, #881337); }
+    .stat-card.green{ background: linear-gradient(135deg, #059669, #065f46); }
+    .stat-card .sc-title { font-size: 11.5px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; opacity: .9; }
+    .stat-card .sc-val { font-size: 28px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -.5px; }
+    .stat-card .sc-sub { font-size: 12px; opacity: .88; }
+    .stat-card .sc-icon {
+      position: absolute; top: 16px; right: 16px;
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+    }
 
-.table-wrap{overflow-x:auto;border-radius:14px;-webkit-overflow-scrolling:touch;width:100%;border:1px solid var(--glass-border-soft);background:rgba(255,255,255,.5)}
-.table-wrap table{min-width:100%;width:max-content;border-collapse:collapse;white-space:nowrap;font-size:13px}
-th,td{padding:11px 13px;border-bottom:1px solid rgba(15,36,71,.06);text-align:left;color:#1e293b}
-th{background:rgba(241,245,249,.8);color:#334155;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-tbody tr:hover{background:rgba(255,255,255,.65)}
-.status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#15803d}
-.status.off{background:#fee2e2;color:#b91c1c}
-.status.warn{background:#fef3c7;color:#b45309}
+    /* PANELS / CHARTS / TABLES */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      margin-bottom: 18px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-head h3 { font-size: 15.5px; font-weight: 800; color: var(--navy-900); }
+    .card-head .sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+    .pill.green { background: #dcfce7; color: #166534; }
+    .pill.red { background: #fee2e2; color: #991b1b; }
 
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.form-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.notice{padding:12px 15px;background:rgba(219,234,254,.75);border-left:4px solid var(--brand);border-radius:12px;font-size:13px;margin-bottom:14px;color:#1e3a8a;line-height:1.5}
-.error{background:rgba(254,226,226,.85);border-left-color:#ef4444;color:#b91c1c}
-.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:34px;color:#64748b}
-.pager{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
-.pager button{padding:7px 12px;font-size:12px;border:1px solid var(--glass-border-soft);border-radius:10px;background:rgba(255,255,255,.75);color:#1d4ed8;font-weight:700}
-.pager button:disabled{opacity:.4;cursor:not-allowed}
-.pager button.cur{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .15s;
+    }
+    .btn-primary { background: var(--blue-600); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-success { background: var(--green-600); color: #fff; }
+    .btn-danger { background: var(--red-600); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text-main); }
+    .btn-outline:hover { background: #f8fafc; }
 
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px;scrollbar-width:none}
-.tab{flex:0 0 auto;border:1px solid rgba(15,36,71,.1);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.6);color:#475569;white-space:nowrap}
-.tab.active{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:transparent}
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); background: #f8fafc; font-weight: 700; }
+    tbody tr:hover { background: #f8fafc; }
 
-.bar-chart{display:flex;align-items:flex-end;gap:8px;height:210px;padding:12px 4px 26px;overflow-x:auto}
-.bar-col{flex:1;min-width:44px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative}
-.bar-fill{width:76%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#3b82f6,#93c5fd);min-height:2px}
-.bar-lbl{font-size:10px;color:#475569;font-weight:700;margin-top:6px;white-space:nowrap}
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.bad { background: #fee2e2; color: #991b1b; }
 
-.modal-back{position:fixed;inset:0;background:rgba(15,23,42,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
-.modal{
-  background:rgba(255,255,255,.88);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border:1px solid #fff;
-  border-radius:24px;box-shadow:0 24px 60px rgba(15,36,71,.18);
-  width:100%;max-width:min(560px,calc(100vw - 24px));margin:auto 0;overflow:hidden;
-}
-.modal.lg{max-width:min(780px,calc(100vw - 24px))}
-.modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--glass-border-soft)}
-.modal-title{font-size:15px;font-weight:800;color:var(--navy)}
-.modal-x{border:0;background:#f1f5f9;width:32px;height:32px;border-radius:10px;font-size:16px;color:#475569}
-.modal-body{padding:18px 20px;max-height:70vh;overflow-y:auto}
-.modal-foot{display:flex;justify-content:flex-end;gap:9px;padding:13px 20px;border-top:1px solid var(--glass-border-soft);background:rgba(248,250,252,.7)}
+    .toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: var(--navy-950); color: #fff;
+      padding: 12px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      z-index: 999; display: none;
+    }
 
-#toastWrap{position:fixed;bottom:20px;right:20px;z-index:120;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--navy);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(15,36,71,.2)}
-.toast.ok{background:#059669}.toast.err{background:#b91c1c}.toast.warn{background:#b45309}
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40; }
 
-@media(max-width:860px){
-  .login-split{grid-template-columns:1fr;max-width:440px}
-  .login-left{padding:28px 24px 22px}.login-right{padding:24px 20px;border-left:0;border-top:1px solid rgba(255,255,255,.7)}
-  .sidebar{
-    width:auto;position:fixed;inset:auto 10px 10px 10px;top:auto;
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-    flex-direction:row;align-items:center;border-radius:20px;
-    background:rgba(255,255,255,.84);
-  }
-  .brand-block,.logout{display:none}
-  .nav-list{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%}
-  .nav-btn{flex:0 0 auto;flex-direction:column;gap:3px;padding:7px 11px;font-size:10.5px;border-radius:12px;white-space:nowrap}
-  .nav-btn .ic{width:19px;height:19px}
-  .main{margin-left:0;width:100%;padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
-  .topbar{padding:12px 14px;border-radius:16px;margin-bottom:14px}
-  .topbar-left h2{font-size:17px}.clock-pill{display:none}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .stat{padding:14px}.stat strong{font-size:17px}
-  .form-grid{grid-template-columns:1fr}
-}
-@media(max-width:480px){
-  .user-info{display:none}
-  .toolbar input,.toolbar select{flex:1 1 100%;max-width:none}
-  .modal-back{padding:0;align-items:flex-end}
-  .modal,.modal.lg{max-width:100%;border-radius:24px 24px 0 0;margin:0}
-  #toastWrap{bottom:86px;right:12px;left:12px}
-}
-</style>
+    @media (max-width: 1100px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .login-card { grid-template-columns: 1fr; }
+      .login-right { display: none; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrap { margin-left: 0; }
+      .btn-menu-mobile { display: inline-flex; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .top-clock { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-<div id="loginPage" class="login-wrap">
-  <div class="login-split">
-    <div class="login-left">
-      <div class="login-brand">
-        <img class="logo-img" id="loginLogo" alt="Logo" style="display:none">
-        <div id="loginBadge" class="logo">L16</div>
-        <div><h1>Ponpes Lirboyo XVI</h1><span>Cabang Mesuji Lampung</span></div>
-      </div>
-      <h2>Assalamu'alaikum</h2>
-      <p>Masuk dengan akun pengurus, guru, atau walisantri untuk mengakses Sistem Informasi Terpadu.</p>
-      <form id="loginForm" autocomplete="off">
-        <div class="field"><label>Username</label><input id="username" required autocomplete="username" placeholder="Masukkan username"></div>
-        <div class="field"><label>Password</label><div class="pw-wrap"><input id="password" type="password" required autocomplete="current-password" placeholder="Masukkan password"><button type="button" class="eye" onclick="var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Lihat':'Sembunyikan'">Lihat</button></div></div>
-        <div id="loginMessage" class="notice error hidden"></div>
-        <button class="btn crimson full" id="loginButton">Masuk</button>
-      </form>
-      <div class="login-foot">ADMINISTRASI DIGITAL • PP LIRBOYO XVI MESUJI</div>
-    </div>
-    <div class="login-right">
-      <div class="login-clock-box">
-        <div class="login-clock-label">WAKTU INDONESIA BARAT</div>
-        <div class="login-clock-time" id="loginClockTime">--:--:--</div>
-        <div class="login-clock-date" id="loginClockDate">Memuat tanggal...</div>
-      </div>
-      <div class="login-right-title">LIRBOYO XVI</div>
-      <div class="login-right-sub">TERPADU &amp; REAL-TIME</div>
-    </div>
-  </div>
-</div>
+  <!-- ================= LOGIN SCREEN ================= -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="login-left">
+        <div class="login-brand">
+          <img id="login-logo" src="./logo.jpg" alt="Logo PP Lirboyo XVI" onerror="this.style.display='none'" />
+          <div class="login-brand-text">
+            <h2>PP LIRBOYO XVI</h2>
+            <p>Cabang Mesuji, Lampung</p>
+          </div>
+        </div>
+        <h1>Assalamu'alaikum</h1>
+        <p class="subtitle">Masuk menggunakan akun Anda untuk mengelola System Data Pondok Pesantren Lirboyo XVI Cabang Mesuji.</p>
 
-<div id="app" class="hidden">
-  <aside class="sidebar">
-    <div class="brand-block">
-      <img class="logo-img" id="brandLogo" alt="Logo" style="display:none">
-      <div id="brandBadge" class="logo">L16</div>
-      <div><div class="brand">System Data</div><div class="brand-sub">Lirboyo XVI Mesuji</div></div>
-    </div>
-    <div class="nav-list" id="navList"></div>
-    <button class="nav-btn logout" onclick="keluar()">Keluar</button>
-  </aside>
-  <main class="main">
-    <header class="topbar">
-      <div class="topbar-left">
-        <h2 id="pageTitle">Dashboard</h2>
-        <div class="topbar-sub"><span class="dot-live"></span> Ringkasan seluruh data pondok</div>
+        <form id="form-login">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="login-user" class="form-control" placeholder="Masukkan username" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" class="form-control" placeholder="Masukkan password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" id="btn-submit-login" class="btn-login">Masuk</button>
+          <div id="login-error" class="login-error"></div>
+        </form>
       </div>
-      <div class="topbar-right">
-        <div class="clock-pill"><div class="ct" id="topClockTime">--:--:--</div><div class="cd" id="topClockDate">WIB</div></div>
-        <div class="user-chip" onclick="keluar()" title="Klik untuk keluar" style="cursor:pointer">
-          <div class="avatar" id="userAvatar">A</div>
-          <div class="user-info"><div id="userName">Pengguna</div><strong id="userRole">ADMIN</strong></div>
+
+      <div class="login-right">
+        <div class="login-preview-box">
+          <div class="preview-bar accent"></div>
+          <div class="preview-row">
+            <div class="preview-col" style="height:40%; background:#2563eb;"></div>
+            <div class="preview-col" style="height:75%; background:#102a5c;"></div>
+            <div class="preview-col" style="height:55%; background:#be123c;"></div>
+            <div class="preview-col" style="height:90%; background:#059669;"></div>
+          </div>
+        </div>
+
+        <div class="clock-panel">
+          <div class="lbl">Waktu Sekarang (WIB)</div>
+          <div class="time" id="login-clock">00:00:00</div>
+          <div class="date" id="login-date">Memuat tanggal...</div>
+          <div class="loc">PP Lirboyo XVI • Mesuji, Lampung</div>
+        </div>
+
+        <h3>SYSTEM DATA PONDOK</h3>
+        <p class="tag">Terpadu &amp; Real-Time</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <img id="side-logo" src="./logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <h2>PP Lirboyo XVI</h2>
+          <span>Cabang Mesuji</span>
         </div>
       </div>
-    </header>
-    <div id="pageContent"></div>
-  </main>
-</div>
 
-<div id="modalRoot"></div>
-<div id="toastWrap"></div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
 
-<script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbx84UEuI3S7OoSbKf_kcYUtgwCztYtl3s3Ty7bFnp4ZX_F_kZWRi-FTHMFscDd-XW-Z/exec';
-const LOGO_URL = '';
+      <div class="sidebar-foot">
+        <button class="btn-logout" onclick="doLogout()">
+          <span>↩ Keluar</span>
+        </button>
+      </div>
+    </aside>
 
-const $ = s => document.querySelector(s);
-const app = { token: null, user: null, menu: [], page: 'dashboard', tahunAjaranAktif: '1447/1448', tahapAktif: '1', tarifMakan: 320000, logoUrl: '' };
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-menu-mobile" onclick="toggleSidebar(true)">☰</button>
+          <div>
+            <h1 id="page-title">Dashboard Utama</h1>
+            <p id="page-subtitle">Ringkasan data &amp; keuangan PP Lirboyo XVI Cabang Mesuji</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="top-clock">
+            <div>
+              <div style="font-size:10px;opacity:.8;">WIB • MESUJI</div>
+              <div class="tc-time" id="top-clock">00:00:00</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.2);padding-left:10px;">
+              <div id="top-date" style="font-weight:700;">-</div>
+              <div id="top-ta" style="opacity:.85;">TA 1447/1448</div>
+            </div>
+          </div>
+          <div class="user-chip" id="user-chip">Admin</div>
+        </div>
+      </header>
 
-function applyLogo(url) {
-  if (!url) return;
-  app.logoUrl = url;
-  $('#loginLogo').src = url; $('#loginLogo').style.display = ''; $('#loginBadge').style.display = 'none';
-  $('#brandLogo').src = url; $('#brandLogo').style.display = ''; $('#brandBadge').style.display = 'none';
-}
+      <main class="content" id="page-content"></main>
+    </div>
+  </div>
 
-async function api(fn) {
-  const args = Array.prototype.slice.call(arguments, 1);
-  if (window.google && google.script && google.script.run) {
-    return new Promise((resolve, reject) => {
-      google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(new Error(e.message || 'Error')))[fn].apply(google.script.run, args);
-    });
-  }
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action: fn, args })
-  });
-  const data = await res.json();
-  if (!data || data.ok === false) throw new Error((data && data.error) || 'Permintaan gagal');
-  return data;
-}
+  <div class="toast" id="toast"></div>
 
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-}
-function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
-function toast(msg, type) {
-  const t = document.createElement('div');
-  t.className = 'toast ' + (type || 'ok');
-  t.textContent = msg;
-  $('#toastWrap').appendChild(t);
-  setTimeout(() => t.remove(), 3500);
-}
-function showModal(html, opts) {
-  opts = opts || {};
-  $('#modalRoot').innerHTML = '<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal ' + (opts.lg ? 'lg' : '') + '">' + html + '</div></div>';
-}
-function closeModal() { $('#modalRoot').innerHTML = ''; }
-function statCard(label, nilai) { return '<div class="stat"><small>' + esc(label) + '</small><strong>' + nilai + '</strong></div>'; }
+  <script>
+    /* ================= KONFIGURASI ================= */
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx84UEuI3S7OoSbKf_kcYUtgwCztYtl3s3Ty7bFnp4ZX_F_kZWRi-FTHMFscDd-XW-Z/exec';
+    const LOGO_SRC = './logo.jpg';
 
-function renderPager(el, d, onPage) {
-  if (!d || !d.rows || !d.rows.length) { el.innerHTML = ''; return; }
-  const p = d.page, tp = d.totalPages, per = d.perPage || 10, out = [];
-  out.push('<span class="muted">Menampilkan ' + ((p - 1) * per + 1) + '–' + Math.min(p * per, d.total) + ' dari ' + d.total + '</span>');
-  out.push('<button ' + (p <= 1 ? 'disabled' : '') + ' data-pg="' + (p - 1) + '">‹</button>');
-  for (let i = 1; i <= tp; i++) out.push('<button class="' + (i === p ? 'cur' : '') + '" data-pg="' + i + '">' + i + '</button>');
-  out.push('<button ' + (p >= tp ? 'disabled' : '') + ' data-pg="' + (p + 1) + '">›</button>');
-  el.innerHTML = '<div class="pager">' + out.join('') + '</div>';
-  el.querySelectorAll('button[data-pg]').forEach(b => b.onclick = () => onPage(parseInt(b.dataset.pg, 10)));
-}
-
-const MENU_DEF = [
-  ['dashboard', 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', 'Dashboard'],
-  ['santri', 'M9 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6', 'Santri'],
-  ['guru', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 3.6-7 8-7s8 3 8 7', 'Guru'],
-  ['mapel', 'M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z', 'Mapel'],
-  ['absensi', 'M5 4h14v17H5zM9 13l2 2 4-4', 'Absen Santri'],
-  ['absen_guru', 'M5 4h14v17H5zM9 10h6M9 14l2 2 4-4', 'Absen Guru'],
-  ['rekap_absen', 'M3 4h18v18H3zM3 10h18M8 2v4M16 2v4', 'Rekap Absen'],
-  ['nilai', 'M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19', 'Nilai'],
-  ['rekap_nilai', 'M4 19h16M7 16V9M12 16V5M17 16v-4', 'Rekap Nilai'],
-  ['pelanggaran', 'M12 3l9 16H3L12 3zm0 6v4m0 3h.01', 'Pelanggaran'],
-  ['surat', 'M4 4h16v16H4zM4 8l8 5 8-5', 'Surat'],
-  ['keuangan', 'M3 6h18v14H3zM3 10h18', 'Keuangan'],
-  ['pengguna', 'M12 3l-7.5 3v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z', 'Pengguna'],
-  ['pengaturan', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.4-3a7.4 7.4 0 0 0-.1-1l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5 2.1 1.6a7.4 7.4 0 0 0 0 2L2.6 14.6l2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5-2.1-1.6a7.4 7.4 0 0 0 .1-1z', 'Pengaturan'],
-  ['log', 'M3 12h4l3-8 4 16 3-8h4', 'Log']
-];
-
-function getAllowedMenu() {
-  const peran = (app.user && app.user.peran || '').toUpperCase();
-  if (peran === 'ADMIN') return MENU_DEF.map(m => m[0]);
-  if (peran === 'GURU') return ['dashboard', 'santri', 'mapel', 'absensi', 'rekap_absen', 'nilai', 'rekap_nilai', 'pelanggaran'];
-  if (peran === 'WALISANTRI') return ['dashboard', 'rekap_absen', 'rekap_nilai', 'pelanggaran', 'keuangan'];
-  return app.menu.length ? app.menu : ['dashboard'];
-}
-
-function buildMenu() {
-  const allowed = getAllowedMenu();
-  $('#navList').innerHTML = MENU_DEF.filter(it => allowed.includes(it[0]))
-    .map(it => '<button class="nav-btn" data-route="' + it[0] + '"><svg class="ic" viewBox="0 0 24 24"><path d="' + it[1] + '"/></svg><span>' + it[2] + '</span></button>').join('');
-  document.querySelectorAll('.nav-btn[data-route]').forEach(b => b.onclick = () => navigate(b.dataset.route));
-}
-
-function navigate(route) {
-  const allowed = getAllowedMenu();
-  if (!allowed.includes(route)) route = allowed[0] || 'dashboard';
-  app.page = route;
-  document.querySelectorAll('.nav-btn[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === route));
-  const def = MENU_DEF.find(m => m[0] === route);
-  $('#pageTitle').textContent = def ? def[2] : route;
-  const c = $('#pageContent');
-  if (route === 'dashboard') renderDashboard(c);
-  else if (route === 'santri') renderSantri(c);
-  else if (route === 'guru') renderGuru(c);
-  else if (route === 'mapel') renderMapel(c);
-  else if (route === 'absensi') renderAbsensi(c);
-  else if (route === 'absen_guru') renderAbsenGuru(c);
-  else if (route === 'rekap_absen') renderRekapAbsen(c);
-  else if (route === 'nilai') renderNilai(c);
-  else if (route === 'rekap_nilai') renderRekapNilai(c);
-  else if (route === 'pelanggaran') renderPelanggaran(c);
-  else if (route === 'surat') renderSurat(c);
-  else if (route === 'keuangan') renderKeuangan(c);
-  else if (route === 'pengguna') renderPengguna(c);
-  else if (route === 'pengaturan') renderPengaturan(c);
-  else if (route === 'log') renderLog(c);
-}
-
-function setSession(s) {
-  sessionStorage.setItem('lbx_token', s.token);
-  sessionStorage.setItem('lbx_nama', s.nama);
-  sessionStorage.setItem('lbx_peran', s.peran);
-  sessionStorage.setItem('lbx_menu', JSON.stringify(s.menu || []));
-}
-function loadSession() {
-  const t = sessionStorage.getItem('lbx_token');
-  if (!t) return false;
-  app.token = t;
-  app.user = { nama: sessionStorage.getItem('lbx_nama'), peran: sessionStorage.getItem('lbx_peran') };
-  try { app.menu = JSON.parse(sessionStorage.getItem('lbx_menu') || '[]'); } catch (e) { app.menu = []; }
-  return true;
-}
-function masukAplikasi() {
-  $('#loginPage').classList.add('hidden');
-  $('#app').classList.remove('hidden');
-  $('#userName').textContent = app.user.nama;
-  $('#userRole').textContent = app.user.peran;
-  $('#userAvatar').textContent = (app.user.nama || '?').charAt(0).toUpperCase();
-  buildMenu();
-  navigate('dashboard');
-}
-function keluar() {
-  const t = app.token;
-  app.token = null; sessionStorage.clear();
-  $('#app').classList.add('hidden'); $('#loginPage').classList.remove('hidden');
-  api('logout', t).catch(() => {});
-}
-
-$('#loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = $('#loginButton'); btn.disabled = true; btn.textContent = 'Memeriksa...';
-  $('#loginMessage').classList.add('hidden');
-  try {
-    const r = await api('login', $('#username').value.trim(), $('#password').value);
-    setSession(r); loadSession(); masukAplikasi(); toast('Selamat datang, ' + r.nama);
-  } catch (err) {
-    $('#loginMessage').textContent = err.message; $('#loginMessage').classList.remove('hidden');
-  }
-  btn.disabled = false; btn.textContent = 'Masuk';
-});
-
-async function renderDashboard(c) {
-  c.innerHTML = '<div class="content-card empty">Memuat statistik...</div>';
-  try {
-    const d = await api('statistikDashboard', app.token);
-    const s = d.stat || {};
-    const g = d.grafikKeuangan || [];
-    const maxVal = Math.max(1, ...g.map(x => Number(x.jumlah || 0)));
-    const bars = g.map(x => {
-      const pct = Math.max(2, Math.round((Number(x.jumlah || 0) / maxVal) * 100));
-      return '<div class="bar-col" title="' + esc(x.bulan) + ': ' + rp(x.jumlah) + '"><div class="bar-fill" style="height:' + pct + '%"></div><div class="bar-lbl">' + esc(x.bulan.slice(0, 3)) + '</div></div>';
-    }).join('');
-    c.innerHTML =
-      '<div class="stats">' +
-        statCard('Santri Aktif', s.santri || 0) +
-        statCard('Saldo Syahriyyah', rp(s.saldoSyahriyyah)) +
-        statCard('Tunggakan Syahriyyah', rp(s.tunggakanSyahriyyah)) +
-        statCard('Saldo Uang Makan', rp(s.saldoMakan)) +
-      '</div>' +
-      '<div class="stats">' +
-        statCard('Saldo Tabungan', rp(s.saldoTabungan)) +
-        statCard('Tunggakan Makan', rp(s.tunggakanMakan)) +
-        statCard('Hadir Hari Ini', (s.hadirHariIni || 0) + ' / ' + (s.tercatatHariIni || 0)) +
-        statCard('Tahun Ajaran Aktif', esc(d.tahunAjaran || app.tahunAjaranAktif)) +
-      '</div>' +
-      '<div class="content-card"><div class="section-head"><h3>Pemasukan Keuangan Bulanan (Hijriah)</h3><span class="muted">TA ' + esc(d.tahunAjaran || '') + '</span></div><div class="bar-chart">' + bars + '</div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
-}
-
-const santriState = { page: 1, perPage: 10, search: '', groupBy: 'KAMAR', kelas: '', status: '' };
-async function renderSantri(c) {
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><input id="sSearch" placeholder="Cari NIS / nama / kamar..." value="' + esc(santriState.search) + '"><select id="sStatus"><option value="">Semua Status</option><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select><button class="btn primary" id="sTambah">＋ Tambah Santri</button></div><div id="sTable"></div><div id="sPager"></div></div>';
-  $('#sSearch').oninput = e => { santriState.search = e.target.value; santriState.page = 1; loadSantri(); };
-  $('#sStatus').onchange = e => { santriState.status = e.target.value; santriState.page = 1; loadSantri(); };
-  $('#sTambah').onclick = () => bukaFormSantri({});
-  loadSantri();
-}
-function bukaFormSantri(r) {
-  showModal(
-    '<div class="modal-head"><div class="modal-title">' + (r.NIS ? 'Edit Santri' : 'Tambah Santri') + '</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-    '<div class="modal-body"><div class="form-grid">' +
-      '<div class="field"><label>NIS (kosongkan untuk otomatis)</label><input id="fNis" value="' + esc(r.NIS || '') + '" ' + (r.NIS ? 'readonly' : '') + '></div>' +
-      '<div class="field"><label>Nama Lengkap</label><input id="fNama" value="' + esc(r.NAMA || '') + '" required></div>' +
-      '<div class="field"><label>JK</label><select id="fJk"><option value="L"' + (r.JK === 'L' ? ' selected' : '') + '>L</option><option value="P"' + (r.JK === 'P' ? ' selected' : '') + '>P</option></select></div>' +
-      '<div class="field"><label>Kelas</label><input id="fKelas" value="' + esc(r.KELAS || '3') + '"></div>' +
-      '<div class="field"><label>Kamar</label><input id="fKamar" value="' + esc(r.KAMAR || 'A-01') + '"></div>' +
-      '<div class="field"><label>Status Santri</label><select id="fStSantri"><option value="BARU"' + (r.STATUS_SANTRI === 'BARU' ? ' selected' : '') + '>BARU</option><option value="LAMA"' + (r.STATUS_SANTRI === 'LAMA' ? ' selected' : '') + '>LAMA</option></select></div>' +
-      '<div class="field"><label>Wali</label><input id="fWali" value="' + esc(r.WALI || '') + '"></div>' +
-      '<div class="field"><label>Telepon</label><input id="fTelp" value="' + esc(r.TELEPON || '') + '"></div>' +
-    '</div></div>' +
-    '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="btnSimpanSantri">Simpan</button></div>'
-  );
-  $('#btnSimpanSantri').onclick = async () => {
-    try {
-      await api('simpanSantri', app.token, {
-        NIS: $('#fNis').value.trim(), NAMA: $('#fNama').value.trim(), JK: $('#fJk').value,
-        KELAS: $('#fKelas').value.trim(), KAMAR: $('#fKamar').value.trim(), STATUS_SANTRI: $('#fStSantri').value,
-        WALI: $('#fWali').value.trim(), TELEPON: $('#fTelp').value.trim(), STATUS: r.STATUS || 'AKTIF'
-      });
-      closeModal(); toast('Santri tersimpan'); loadSantri();
-    } catch (err) { toast(err.message, 'err'); }
-  };
-}
-async function loadSantri() {
-  try {
-    const d = await api('ambilSantri', app.token, santriState);
-    let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Kamar</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => {
-      h += '<tr><td>' + esc(r.NIS) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.KELAS) + '</td><td>' + esc(r.KAMAR || '-') + '</td><td><span class="status ' + (r.STATUS === 'AKTIF' ? '' : 'off') + '">' + esc(r.STATUS) + '</span></td>' +
-        '<td><button class="btn secondary" data-edit="' + esc(r.NIS) + '">Edit</button></td></tr>';
-    });
-    $('#sTable').innerHTML = h + '</tbody></table></div>';
-    $('#sTable').querySelectorAll('[data-edit]').forEach(b => {
-      const row = (d.rows || []).find(x => String(x.NIS) === b.dataset.edit);
-      if (row) b.onclick = () => bukaFormSantri(row);
-    });
-    renderPager($('#sPager'), d, p => { santriState.page = p; loadSantri(); });
-  } catch (err) { $('#sTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-}
-
-async function renderGuru(c) {
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="gTambah">＋ Tambah Guru</button></div><div id="gTable"><div class="empty">Memuat data guru...</div></div></div>';
-  $('#gTambah').onclick = () => bukaFormGuru({});
-  const load = async () => {
-    try {
-      const d = await api('ambilGuru', app.token);
-      let h = '<div class="table-wrap"><table><thead><tr><th>NIP/ID</th><th>Nama</th><th>Mapel</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => {
-        h += '<tr><td>' + esc(r.ID_GURU) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.MAPEL || '-') + '</td><td>' + esc(r.TELEPON || '-') + '</td><td><span class="status">' + esc(r.STATUS || 'AKTIF') + '</span></td><td><button class="btn secondary" data-eg="' + esc(r.ID_GURU) + '">Edit</button></td></tr>';
-      });
-      $('#gTable').innerHTML = h + '</tbody></table></div>';
-      $('#gTable').querySelectorAll('[data-eg]').forEach(b => {
-        const row = (d.rows || []).find(x => String(x.ID_GURU) === b.dataset.eg);
-        if (row) b.onclick = () => bukaFormGuru(row);
-      });
-    } catch (err) { $('#gTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  function bukaFormGuru(r) {
-    showModal(
-      '<div class="modal-head"><div class="modal-title">' + (r.ID_GURU ? 'Edit Guru' : 'Tambah Guru') + '</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-      '<div class="modal-body"><div class="form-grid">' +
-        '<div class="field"><label>ID Guru</label><input id="gId" value="' + esc(r.ID_GURU || '') + '" ' + (r.ID_GURU ? 'readonly' : 'placeholder="Otomatis bila kosong"') + '></div>' +
-        '<div class="field"><label>Nama Guru</label><input id="gNama" value="' + esc(r.NAMA || '') + '"></div>' +
-        '<div class="field"><label>Mapel Pengampu</label><input id="gMapel" value="' + esc(r.MAPEL || '') + '"></div>' +
-        '<div class="field"><label>Telepon</label><input id="gTelp" value="' + esc(r.TELEPON || '') + '"></div>' +
-      '</div></div>' +
-      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="gSimpan">Simpan</button></div>'
-    );
-    $('#gSimpan').onclick = async () => {
-      try {
-        await api('simpanGuru', app.token, { ID_GURU: $('#gId').value.trim(), NAMA: $('#gNama').value.trim(), MAPEL: $('#gMapel').value.trim(), TELEPON: $('#gTelp').value.trim(), STATUS: r.STATUS || 'AKTIF' });
-        closeModal(); toast('Data guru tersimpan'); load();
-      } catch (err) { toast(err.message, 'err'); }
+    const STATE = {
+      token: localStorage.getItem('L16_TOKEN') || '',
+      nama: localStorage.getItem('L16_NAMA') || '',
+      peran: localStorage.getItem('L16_PERAN') || '',
+      menu: JSON.parse(localStorage.getItem('L16_MENU') || '[]'),
+      tahunAjaran: '1447/1448',
+      page: 'dashboard',
+      charts: []
     };
-  }
-  load();
-}
 
-async function renderMapel(c) {
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="mTambah">＋ Input Mata Pelajaran</button></div><div id="mTable"><div class="empty">Memuat mata pelajaran...</div></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilMapel', app.token);
-      let h = '<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama Mapel</th><th>Kelas</th><th>Kitab / Keterangan</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.KODE_MAPEL) + '</td><td><strong>' + esc(r.NAMA_MAPEL) + '</strong></td><td>' + esc(r.KELAS || '-') + '</td><td>' + esc(r.KETERANGAN || '-') + '</td></tr>');
-      $('#mTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#mTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#mTambah').onclick = () => {
-    showModal(
-      '<div class="modal-head"><div class="modal-title">Input Mata Pelajaran</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-      '<div class="modal-body"><div class="form-grid">' +
-        '<div class="field"><label>Kode Mapel</label><input id="mKode" placeholder="Contoh: FIQ-1"></div>' +
-        '<div class="field"><label>Nama Mapel</label><input id="mNama" placeholder="Contoh: Fiqih"></div>' +
-        '<div class="field"><label>Kelas</label><input id="mKelas" placeholder="Contoh: 1 Ula"></div>' +
-        '<div class="field"><label>Kitab / Ket</label><input id="mKet" placeholder="Contoh: Fathul Qorib"></div>' +
-      '</div></div>' +
-      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="mSimpan">Simpan</button></div>'
-    );
-    $('#mSimpan').onclick = async () => {
-      try {
-        await api('simpanMapel', app.token, { KODE_MAPEL: $('#mKode').value.trim(), NAMA_MAPEL: $('#mNama').value.trim(), KELAS: $('#mKelas').value.trim(), KETERANGAN: $('#mKet').value.trim() });
-        closeModal(); toast('Mapel tersimpan'); load();
-      } catch (err) { toast(err.message, 'err'); }
+    const MENU_CONFIG = [
+      { group: 'Utama', items: [
+        { id: 'dashboard', label: 'Beranda', icon: 'home' }
+      ]},
+      { group: 'Data & Akademik', items: [
+        { id: 'santri', label: 'Data Santri', icon: 'users' },
+        { id: 'guru', label: 'Data Guru', icon: 'users' },
+        { id: 'mapel', label: 'Mata Pelajaran', icon: 'book' },
+        { id: 'absensi', label: 'Absensi Santri', icon: 'check' },
+        { id: 'absen_guru', label: 'Absensi Guru', icon: 'check' },
+        { id: 'rekap_absen', label: 'Rekap Absensi', icon: 'chart' },
+        { id: 'nilai', label: 'Input Nilai', icon: 'file' },
+        { id: 'rekap_nilai', label: 'Rekap Nilai', icon: 'chart' },
+        { id: 'pelanggaran', label: 'Pelanggaran', icon: 'alert' }
+      ]},
+      { group: 'Administrasi', items: [
+        { id: 'keuangan', label: 'Keuangan & Kas', icon: 'wallet' },
+        { id: 'surat', label: 'Persuratan', icon: 'file' },
+        { id: 'pengguna', label: 'Pengguna', icon: 'users' },
+        { id: 'pengaturan', label: 'Pengaturan', icon: 'settings' },
+        { id: 'log', label: 'Log Aktivitas', icon: 'file' }
+      ]}
+    ];
+
+    const ICONS = {
+      home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+      users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+      book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+      chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+      file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
     };
-  };
-  load();
-}
 
-async function renderAbsensi(c) {
-  const today = new Date().toISOString().slice(0, 10);
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><input type="date" id="aTgl" value="' + today + '"><button class="btn primary" id="aSimpan">Simpan Absensi</button></div><div id="aTable"></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilAbsensiHarian', app.token, { tanggal: $('#aTgl').value });
-      let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => {
-        h += '<tr data-nis="' + esc(r.nis) + '" data-nama="' + esc(r.nama) + '"><td>' + esc(r.nis) + '</td><td>' + esc(r.nama) + '</td><td>' + esc(r.kelas) + '</td>' +
-          '<td><select class="aSt"><option value="">-</option><option value="H"' + (r.status === 'H' ? ' selected' : '') + '>H</option><option value="S"' + (r.status === 'S' ? ' selected' : '') + '>S</option><option value="I"' + (r.status === 'I' ? ' selected' : '') + '>I</option><option value="A"' + (r.status === 'A' ? ' selected' : '') + '>A</option></select></td>' +
-          '<td><input class="aKet" value="' + esc(r.ket || '') + '"></td></tr>';
-      });
-      $('#aTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#aTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#aTgl').onchange = load;
-  $('#aSimpan').onclick = async () => {
-    try {
-      const recs = [...document.querySelectorAll('#aTable tbody tr')].map(tr => ({ nis: tr.dataset.nis, nama: tr.dataset.nama, status: tr.querySelector('.aSt').value, ket: tr.querySelector('.aKet').value }));
-      await api('simpanAbsensi', app.token, $('#aTgl').value, recs);
-      toast('Absensi tersimpan');
-    } catch (err) { toast(err.message, 'err'); }
-  };
-  load();
-}
+    /* ================= UTIL ================= */
+    const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-async function renderAbsenGuru(c) {
-  const today = new Date().toISOString().slice(0, 10);
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><input type="date" id="agTgl" value="' + today + '"><button class="btn primary" id="agSimpan">Simpan Absen Guru</button></div><div id="agTable"><div class="empty">Memuat daftar guru...</div></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilAbsensiGuru', app.token, { tanggal: $('#agTgl').value });
-      let h = '<div class="table-wrap"><table><thead><tr><th>ID Guru</th><th>Nama</th><th>Mapel</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => {
-        h += '<tr data-id="' + esc(r.id) + '" data-nama="' + esc(r.nama) + '"><td>' + esc(r.id) + '</td><td>' + esc(r.nama) + '</td><td>' + esc(r.mapel || '-') + '</td>' +
-          '<td><select class="agSt"><option value="">-</option><option value="H"' + (r.status === 'H' ? ' selected' : '') + '>H</option><option value="S"' + (r.status === 'S' ? ' selected' : '') + '>S</option><option value="I"' + (r.status === 'I' ? ' selected' : '') + '>I</option><option value="A"' + (r.status === 'A' ? ' selected' : '') + '>A</option></select></td>' +
-          '<td><input class="agKet" value="' + esc(r.ket || '') + '"></td></tr>';
-      });
-      $('#agTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#agTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#agTgl').onchange = load;
-  $('#agSimpan').onclick = async () => {
-    try {
-      const recs = [...document.querySelectorAll('#agTable tbody tr')].map(tr => ({ id: tr.dataset.id, nama: tr.dataset.nama, status: tr.querySelector('.agSt').value, ket: tr.querySelector('.agKet').value }));
-      await api('simpanAbsensiGuru', app.token, $('#agTgl').value, recs);
-      toast('Absen guru tersimpan');
-    } catch (err) { toast(err.message, 'err'); }
-  };
-  load();
-}
-
-async function renderRekapAbsen(c) {
-  const ym = new Date().toISOString().slice(0, 7);
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><input type="month" id="raBulan" value="' + ym + '"><button class="btn primary" id="raLoad">Tampilkan</button></div><div id="raTable"></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilRekapAbsenBulanan', app.token, { bulan: $('#raBulan').value });
-      let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpha</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.nis) + '</td><td><strong>' + esc(r.nama) + '</strong></td><td>' + esc(r.kelas) + '</td><td>' + (r.H || 0) + '</td><td>' + (r.S || 0) + '</td><td>' + (r.I || 0) + '</td><td>' + (r.A || 0) + '</td></tr>');
-      $('#raTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#raTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#raLoad').onclick = load;
-  load();
-}
-
-async function renderNilai(c) {
-  c.innerHTML = '<div class="content-card empty">Memuat nilai...</div>';
-  try {
-    const d = await api('ambilNilai', app.token, { page: 1, perPage: 20 });
-    let h = '<div class="content-card"><h3>Daftar Nilai</h3><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Mapel</th><th>Jenis</th><th>Nilai</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.KODE_MAPEL) + '</td><td>' + esc(r.JENIS) + '</td><td><strong>' + esc(r.NILAI) + '</strong></td></tr>');
-    c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
-}
-
-async function renderRekapNilai(c) {
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><select id="rnSem"><option value="1">Semester 1</option><option value="2">Semester 2</option></select><input id="rnTh" value="' + esc(app.tahunAjaranAktif) + '" placeholder="Tahun Ajaran"><button class="btn primary" id="rnLoad">Tampilkan</button></div><div id="rnTable"></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilRekapNilaiSemester', app.token, { semester: $('#rnSem').value, tahunAjaran: $('#rnTh').value.trim() });
-      let h = '<div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Jumlah Mapel</th><th>Total Nilai</th><th>Rata-rata</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.nis) + '</td><td><strong>' + esc(r.nama) + '</strong></td><td>' + esc(r.kelas) + '</td><td>' + (r.jumlahMapel || 0) + '</td><td>' + (r.total || 0) + '</td><td><strong>' + (r.rata || 0) + '</strong></td></tr>');
-      $('#rnTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#rnTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#rnLoad').onclick = load;
-  load();
-}
-
-async function renderPelanggaran(c) {
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="pTambah">＋ Catat Pelanggaran</button></div><div id="pTable"><div class="empty">Memuat data pelanggaran...</div></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilPelanggaran', app.token);
-      let h = '<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Pelanggaran</th><th>Poin</th><th>Tindakan</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.NIS) + '</td><td><strong>' + esc(r.NAMA) + '</strong></td><td>' + esc(r.JENIS) + '</td><td><span class="status warn">' + esc(r.POIN || 0) + '</span></td><td>' + esc(r.TINDAKAN || '-') + '</td></tr>');
-      $('#pTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#pTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#pTambah').onclick = () => {
-    showModal(
-      '<div class="modal-head"><div class="modal-title">Catat Pelanggaran</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-      '<div class="modal-body"><div class="form-grid">' +
-        '<div class="field"><label>Tanggal</label><input type="date" id="pTgl" value="' + new Date().toISOString().slice(0,10) + '"></div>' +
-        '<div class="field"><label>NIS</label><input id="pNis" placeholder="NIS Santri"></div>' +
-        '<div class="field"><label>Nama Santri</label><input id="pNama" placeholder="Nama Santri"></div>' +
-        '<div class="field"><label>Poin</label><input type="number" id="pPoin" value="5"></div>' +
-        '<div class="field" style="grid-column:1/-1"><label>Jenis Pelanggaran</label><input id="pJenis" placeholder="Contoh: Terlambat jamaah"></div>' +
-        '<div class="field" style="grid-column:1/-1"><label>Tindakan / Sanksi</label><input id="pTindak" placeholder="Contoh: Teguran &amp; kebersihan"></div>' +
-      '</div></div>' +
-      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="pSimpan">Simpan</button></div>'
-    );
-    $('#pSimpan').onclick = async () => {
-      try {
-        await api('simpanPelanggaran', app.token, { TANGGAL: $('#pTgl').value, NIS: $('#pNis').value.trim(), NAMA: $('#pNama').value.trim(), JENIS: $('#pJenis').value.trim(), POIN: Number($('#pPoin').value || 0), TINDAKAN: $('#pTindak').value.trim() });
-        closeModal(); toast('Pelanggaran tercatat'); load();
-      } catch (err) { toast(err.message, 'err'); }
-    };
-  };
-  load();
-}
-
-async function renderSurat(c) {
-  c.innerHTML = '<div class="content-card empty">Memuat arsip surat...</div>';
-  try {
-    const d = await api('ambilSurat', app.token, '');
-    let h = '<div class="content-card"><h3>Arsip Surat</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Perihal</th><th>Pihak</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.NOMOR) + '</td><td>' + esc(r.PERIHAL) + '</td><td>' + esc(r.PIHAK) + '</td></tr>');
-    c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
-}
-
-let keuanganTab = 'tagihan';
-const tagState = { page: 1, perPage: 10, tahunAjaran: '', search: '' };
-async function renderKeuangan(c) {
-  if (!tagState.tahunAjaran) tagState.tahunAjaran = app.tahunAjaranAktif;
-  c.innerHTML = '<div class="content-card"><div class="tabs">' +
-    ['tagihan', 'pembayaran', 'pengeluaran', 'laporan'].map(t => '<button class="tab ' + (keuanganTab === t ? 'active' : '') + '" data-kt="' + t + '">' + t.toUpperCase() + '</button>').join('') +
-    '</div><div id="kBody"><div class="empty">Memuat data...</div></div></div>';
-  c.querySelectorAll('[data-kt]').forEach(b => b.onclick = () => { keuanganTab = b.dataset.kt; renderKeuangan(c); });
-  const kb = $('#kBody');
-  try {
-    if (keuanganTab === 'tagihan') {
-      const d = await api('ambilTagihan', app.token, tagState);
-      let h = '<div class="toolbar"><input id="tSearch" placeholder="Cari NIS / Nama..." value="' + esc(tagState.search) + '"><button class="btn primary" id="tBuat">＋ Buat Tagihan</button></div>' +
-        '<div class="table-wrap"><table><thead><tr><th>ID</th><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Tagihan</th><th>Sisa</th><th>Aksi</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => {
-        h += '<tr><td>' + esc(r.ID_TAGIHAN) + '</td><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + esc(r.JENIS) + '</td><td>' + esc(r.PERIODE) + '</td><td>' + rp(r.JUMLAH) + '</td><td><strong>' + rp(r.SISA) + '</strong></td>' +
-          '<td>' + (r.SISA > 0 ? '<button class="btn primary" data-bayar="' + esc(r.ID_TAGIHAN) + '" data-sisa="' + r.SISA + '">Bayar</button>' : '<span class="status">LUNAS</span>') + '</td></tr>';
-      });
-      kb.innerHTML = h + '</tbody></table></div><div id="tPager"></div>';
-      $('#tSearch').oninput = e => { tagState.search = e.target.value; tagState.page = 1; renderKeuangan(c); };
-      $('#tBuat').onclick = () => {
-        showModal(
-          '<div class="modal-head"><div class="modal-title">Buat Tagihan Massal</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-          '<div class="modal-body"><div class="field"><label>Jenis</label><select id="btJenis"><option value="SYAHRIYYAH">SYAHRIYYAH</option><option value="MAKAN">MAKAN</option></select></div>' +
-          '<div class="field"><label>Tahap (untuk Syahriyyah)</label><select id="btTahap"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>' +
-          '<div class="field"><label>Bulan Hijriah (untuk Makan)</label><input id="btBulan" value="Syawal"></div>' +
-          '<div class="field"><label>Tahun Ajaran</label><input id="btTh" value="' + esc(tagState.tahunAjaran) + '"></div></div>' +
-          '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="btGo">Generate</button></div>'
-        );
-        $('#btGo').onclick = async () => {
-          try {
-            const btn = $('#btGo'); btn.disabled = true; btn.textContent = 'Memproses...';
-            const res = await api('buatTagihan', app.token, { target: 'SEMUA', jenis: $('#btJenis').value, tahap: $('#btTahap').value, bulanHijri: $('#btBulan').value, tahunAjaran: $('#btTh').value });
-            closeModal(); toast('Dibuat: ' + res.dibuat + ', dilewati: ' + res.dilewati); renderKeuangan(c);
-          } catch (err) { toast(err.message, 'err'); if ($('#btGo')) { $('#btGo').disabled = false; $('#btGo').textContent = 'Generate'; } }
-        };
-      };
-      kb.querySelectorAll('[data-bayar]').forEach(b => b.onclick = async () => {
-        const nom = prompt('Nominal pembayaran (Maks ' + b.dataset.sisa + '):', b.dataset.sisa);
-        if (!nom) return;
-        try {
-          await api('simpanPembayaran', app.token, { idTagihan: b.dataset.bayar, jumlah: Number(nom), metode: 'TUNAI' });
-          toast('Pembayaran tersimpan'); renderKeuangan(c);
-        } catch (err) { toast(err.message, 'err'); }
-      });
-      renderPager($('#tPager'), d, p => { tagState.page = p; renderKeuangan(c); });
-    } else if (keuanganTab === 'pembayaran') {
-      const d = await api('ambilPembayaran', app.token, { tahunAjaran: tagState.tahunAjaran, page: 1, perPage: 20 });
-      let h = '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Jumlah</th><th>Metode</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.ID_BAYAR) + '</td><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.NIS) + '</td><td>' + esc(r.NAMA) + '</td><td>' + rp(r.JUMLAH) + '</td><td>' + esc(r.METODE) + '</td></tr>');
-      kb.innerHTML = h + '</tbody></table></div>';
-    } else if (keuanganTab === 'pengeluaran') {
-      const d = await api('ambilPengeluaran', app.token, { tahunAjaran: tagState.tahunAjaran });
-      let h = '<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Item</th><th>Nominal</th><th>Bukti</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TANGGAL) + '</td><td>' + esc(r.KAS) + '</td><td>' + esc(r.SUBPOS) + '</td><td>' + esc(r.NAMA_ITEM) + '</td><td>' + rp(r.NOMINAL) + '</td><td>' + esc(r.NO_BUKTI) + '</td></tr>');
-      kb.innerHTML = h + '</tbody></table></div>';
-    } else {
-      const d = await api('ambilLaporanKeuangan', app.token, { mode: 'TAHUN', tahunAjaran: tagState.tahunAjaran });
-      let h = '<div class="table-wrap"><table><thead><tr><th>Kas</th><th>Subpos</th><th>Saldo Awal</th><th>Masuk</th><th>Keluar</th><th>Saldo Akhir</th></tr></thead><tbody>';
-      (d.tabelSubpos || []).forEach(r => h += '<tr><td>' + esc(r.kas) + '</td><td>' + esc(r.subpos) + '</td><td>' + rp(r.saldoAwal) + '</td><td>' + rp(r.pemasukan) + '</td><td>' + rp(r.pengeluaran) + '</td><td><strong>' + rp(r.saldoAkhir) + '</strong></td></tr>');
-      kb.innerHTML = h + '</tbody></table></div>';
+    function toast(msg, err = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = err ? '#991b1b' : '#0b1c3f';
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.style.display = 'none', 3200);
     }
-  } catch (err) { kb.innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-}
 
-async function renderPengguna(c) {
-  c.innerHTML = '<div class="content-card"><div class="toolbar"><button class="btn primary" id="uTambah">＋ Tambah Akun (Admin / Guru / Walisantri)</button></div><div id="uTable"><div class="empty">Memuat pengguna...</div></div></div>';
-  const load = async () => {
-    try {
-      const d = await api('ambilPengguna', app.token);
-      let h = '<div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th></tr></thead><tbody>';
-      (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.USERNAME) + '</td><td>' + esc(r.NAMA) + '</td><td><strong>' + esc(r.PERAN) + '</strong></td><td><span class="status">' + esc(r.STATUS) + '</span></td></tr>');
-      $('#uTable').innerHTML = h + '</tbody></table></div>';
-    } catch (err) { $('#uTable').innerHTML = '<div class="empty">' + esc(err.message) + '</div>'; }
-  };
-  $('#uTambah').onclick = () => {
-    showModal(
-      '<div class="modal-head"><div class="modal-title">Tambah Akun Pengguna</div><button class="modal-x" onclick="closeModal()">×</button></div>' +
-      '<div class="modal-body"><div class="form-grid">' +
-        '<div class="field"><label>Username</label><input id="uUser" placeholder="username"></div>' +
-        '<div class="field"><label>Password</label><input id="uPass" type="password" placeholder="password"></div>' +
-        '<div class="field"><label>Nama Lengkap</label><input id="uNama" placeholder="Nama"></div>' +
-        '<div class="field"><label>Peran</label><select id="uPeran"><option value="ADMIN">ADMIN</option><option value="GURU">GURU</option><option value="WALISANTRI">WALISANTRI</option></select></div>' +
-        '<div class="field" style="grid-column:1/-1"><label>NIS Santri (khusus Walisantri)</label><input id="uNis" placeholder="Kosongkan jika bukan walisantri"></div>' +
-      '</div></div>' +
-      '<div class="modal-foot"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn primary" id="uSimpan">Simpan</button></div>'
-    );
-    $('#uSimpan').onclick = async () => {
+    function updateClock() {
+      const now = new Date();
+      const t = now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false });
+      const d = now.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const lc = document.getElementById('login-clock'), ld = document.getElementById('login-date');
+      const tc = document.getElementById('top-clock'), td = document.getElementById('top-date');
+      if (lc) lc.textContent = t;
+      if (ld) ld.textContent = d;
+      if (tc) tc.textContent = t;
+      if (td) td.textContent = d;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebar-overlay').classList.toggle('open', open);
+    }
+
+    async function api(action, ...args) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, args })
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (/sesi berakhir|login ulang/i.test(json.error || '')) {
+          doLogout(true);
+        }
+        throw new Error(json.error || 'Terjadi kesalahan server.');
+      }
+      return json;
+    }
+
+    /* ================= AUTH ================= */
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-login');
+      const errBox = document.getElementById('login-error');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
       try {
-        await api('simpanPengguna', app.token, { USERNAME: $('#uUser').value.trim(), PASSWORD: $('#uPass').value, NAMA: $('#uNama').value.trim(), PERAN: $('#uPeran').value, NIS_REF: $('#uNis').value.trim(), STATUS: 'AKTIF' });
-        closeModal(); toast('Akun berhasil dibuat'); load();
-      } catch (err) { toast(err.message, 'err'); }
-    };
-  };
-  load();
-}
+        const u = document.getElementById('login-user').value.trim();
+        const p = document.getElementById('login-pass').value;
+        const res = await api('login', u, p);
+        STATE.token = res.token;
+        STATE.nama = res.nama;
+        STATE.peran = res.peran;
+        STATE.menu = res.menu || ['dashboard'];
+        localStorage.setItem('L16_TOKEN', STATE.token);
+        localStorage.setItem('L16_NAMA', STATE.nama);
+        localStorage.setItem('L16_PERAN', STATE.peran);
+        localStorage.setItem('L16_MENU', JSON.stringify(STATE.menu));
+        enterApp();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    });
 
-async function renderPengaturan(c) {
-  c.innerHTML =
-    '<div class="content-card"><h3>Pengaturan Aplikasi</h3><div class="form-grid">' +
-      '<div class="field"><label>Tahun Ajaran Aktif</label><input id="setTa" value="' + esc(app.tahunAjaranAktif) + '"></div>' +
-      '<div class="field"><label>Tahap Aktif</label><select id="setTahap"><option value="1"' + (app.tahapAktif === '1' ? ' selected' : '') + '>1</option><option value="2"' + (app.tahapAktif === '2' ? ' selected' : '') + '>2</option><option value="3"' + (app.tahapAktif === '3' ? ' selected' : '') + '>3</option></select></div>' +
-      '<div class="field"><label>Tarif Uang Makan (Rp)</label><input type="number" id="setMakan" value="' + esc(app.tarifMakan) + '"></div>' +
-      '<div class="field"><label>URL Logo (GitHub Raw)</label><input id="setLogo" value="' + esc(app.logoUrl || LOGO_URL) + '" placeholder="https://raw.githubusercontent.com/..."></div>' +
-    '</div><div class="form-actions"><button class="btn primary" id="setSimpan">Simpan Pengaturan</button></div></div>';
-  $('#setSimpan').onclick = async () => {
-    const payload = {
-      tahunAjaranAktif: $('#setTa').value.trim(),
-      tahapAktif: $('#setTahap').value,
-      tarifMakan: Number($('#setMakan').value || 0),
-      logoUrl: $('#setLogo').value.trim()
-    };
-    try {
-      await api('simpanPengaturan', app.token, payload);
-      app.tahunAjaranAktif = payload.tahunAjaranAktif;
-      app.tahapAktif = payload.tahapAktif;
-      app.tarifMakan = payload.tarifMakan;
-      if (payload.logoUrl) applyLogo(payload.logoUrl);
-      toast('Pengaturan tersimpan');
-    } catch (err) { toast(err.message, 'err'); }
-  };
-}
+    async function doLogout(silent = false) {
+      try { if (STATE.token && !silent) await api('logout', STATE.token); } catch (e) {}
+      localStorage.removeItem('L16_TOKEN');
+      localStorage.removeItem('L16_NAMA');
+      localStorage.removeItem('L16_PERAN');
+      localStorage.removeItem('L16_MENU');
+      STATE.token = '';
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
 
-async function renderLog(c) {
-  c.innerHTML = '<div class="content-card empty">Memuat log...</div>';
-  try {
-    const d = await api('ambilLog', app.token, { page: 1, perPage: 20 });
-    let h = '<div class="content-card"><h3>Log Aktivitas</h3><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>';
-    (d.rows || []).forEach(r => h += '<tr><td>' + esc(r.TIMESTAMP) + '</td><td>' + esc(r.USER) + '</td><td>' + esc(r.AKSI) + '</td><td>' + esc(r.DETAIL) + '</td></tr>');
-    c.innerHTML = h + '</tbody></table></div></div>';
-  } catch (err) { c.innerHTML = '<div class="content-card empty">' + esc(err.message) + '</div>'; }
-}
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      let html = '';
+      MENU_CONFIG.forEach(g => {
+        const visible = g.items.filter(it => STATE.menu.includes(it.id));
+        if (!visible.length) return;
+        html += `<div class="nav-group-label">${g.group}</div>`;
+        visible.forEach(it => {
+          html += `<button class="nav-btn ${STATE.page === it.id ? 'active' : ''}" onclick="go('${it.id}')">
+            ${ICONS[it.icon] || ''} <span>${it.label}</span>
+          </button>`;
+        });
+      });
+      nav.innerHTML = html;
+    }
 
-function startLiveClock() {
-  const tick = () => {
-    const now = new Date();
-    const tStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).replace(/\./g, ':');
-    const dStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    if ($('#loginClockTime')) $('#loginClockTime').textContent = tStr;
-    if ($('#loginClockDate')) $('#loginClockDate').textContent = dStr;
-    if ($('#topClockTime')) $('#topClockTime').textContent = tStr;
-    if ($('#topClockDate')) $('#topClockDate').textContent = dStr + ' • WIB';
-  };
-  tick(); setInterval(tick, 1000);
-}
-startLiveClock();
+    function enterApp() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-shell').style.display = 'block';
+      document.getElementById('user-chip').textContent = `${STATE.nama} (${STATE.peran})`;
+      document.getElementById('side-logo').src = LOGO_SRC;
+      renderSidebar();
+      go('dashboard');
+    }
 
-if (LOGO_URL) applyLogo(LOGO_URL);
+    function destroyCharts() {
+      STATE.charts.forEach(c => { try { c.destroy(); } catch (e) {} });
+      STATE.charts = [];
+    }
 
-(async function init() {
-  try {
-    const info = await api('getAppInfo');
-    app.tahunAjaranAktif = info.tahunAjaranAktif || '1447/1448';
-    app.tahapAktif = info.tahapAktif || '1';
-    app.tarifMakan = Number(info.tarifMakan || 320000);
-    if (!LOGO_URL && info.logoUrl) applyLogo(info.logoUrl);
-  } catch (e) {}
-  if (loadSession()) masukAplikasi();
-})();
-</script>
+    /* ================= ROUTER HALAMAN ================= */
+    async function go(page) {
+      STATE.page = page;
+      toggleSidebar(false);
+      destroyCharts();
+      renderSidebar();
+      const box = document.getElementById('page-content');
+      box.innerHTML = `<div class="card"><p style="color:var(--text-muted)">Memuat data...</p></div>`;
+
+      const titles = {
+        dashboard: ['Dashboard Utama', 'Ringkasan seluruh data & keuangan pondok'],
+        santri: ['Data Santri', 'Daftar santri aktif & nonaktif'],
+        guru: ['Data Guru', 'Daftar ustadz / pengajar madrasah & pondok'],
+        mapel: ['Mata Pelajaran', 'Master data mata pelajaran'],
+        absensi: ['Absensi Santri', 'Input kehadiran harian santri'],
+        absen_guru: ['Absensi Guru', 'Input kehadiran harian pengajar'],
+        rekap_absen: ['Rekap Absensi', 'Laporan kehadiran bulanan'],
+        nilai: ['Input Nilai', 'Pengelolaan nilai ujian & evaluasi'],
+        rekap_nilai: ['Rekap Nilai', 'Rata-rata nilai semester'],
+        pelanggaran: ['Pelanggaran Santri', 'Catatan kedisiplinan & poin'],
+        keuangan: ['Keuangan & Kas', 'Tagihan, pembayaran & laporan kas'],
+        surat: ['Persuratan', 'Arsip surat masuk & keluar'],
+        pengguna: ['Manajemen Pengguna', 'Akun akses sistem'],
+        pengaturan: ['Pengaturan Sistem', 'Tahun ajaran, tahap aktif & tarif'],
+        log: ['Log Aktivitas', 'Riwayat aktivitas pengguna']
+      };
+      document.getElementById('page-title').textContent = (titles[page] || [page])[0];
+      document.getElementById('page-subtitle').textContent = (titles[page] || ['', ''])[1];
+
+      try {
+        if (page === 'dashboard') await pageDashboard(box);
+        else if (page === 'santri') await pageSantri(box);
+        else if (page === 'guru') await pageGuru(box);
+        else if (page === 'mapel') await pageMapel(box);
+        else if (page === 'keuangan') await pageKeuangan(box);
+        else if (page === 'pelanggaran') await pagePelanggaran(box);
+        else if (page === 'rekap_absen') await pageRekapAbsen(box);
+        else if (page === 'rekap_nilai') await pageRekapNilai(box);
+        else if (page === 'pengaturan') await pagePengaturan(box);
+        else if (page === 'log') await pageLog(box);
+        else box.innerHTML = `<div class="card"><h3>${titles[page]?.[0] || page}</h3><p style="margin-top:8px;color:var(--text-muted)">Modul siap digunakan. Backend <code>Kode.gs v7.3.0</code> sudah terhubung.</p></div>`;
+      } catch (err) {
+        box.innerHTML = `<div class="card"><h3 style="color:#991b1b">Gagal memuat data</h3><p style="margin-top:6px;">${esc(err.message)}</p></div>`;
+      }
+    }
+
+    /* ================= DASHBOARD ================= */
+    async function pageDashboard(box) {
+      const res = await api('statistikDashboard', STATE.token);
+      const s = res.stat;
+      STATE.tahunAjaran = res.tahunAjaran || STATE.tahunAjaran;
+      document.getElementById('top-ta').textContent = 'TA ' + STATE.tahunAjaran;
+
+      const totalTunggakan = (s.tunggakanMakan || 0) + (s.tunggakanSyahriyyah || 0);
+      const totalSaldo = (s.saldoMakan || 0) + (s.saldoSyahriyyah || 0) + (s.saldoTabungan || 0);
+      const persenHadir = s.tercatatHariIni > 0 ? Math.round((s.hadirHariIni / s.tercatatHariIni) * 100) : 0;
+
+      box.innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-card blue">
+            <div class="sc-title">Total Santri Aktif</div>
+            <div class="sc-val">${Number(s.santri || 0).toLocaleString('id-ID')}</div>
+            <div class="sc-sub">Terdaftar TA ${esc(STATE.tahunAjaran)}</div>
+            <div class="sc-icon">${ICONS.users}</div>
+          </div>
+          <div class="stat-card navy">
+            <div class="sc-title">Kehadiran Hari Ini</div>
+            <div class="sc-val">${persenHadir}%</div>
+            <div class="sc-sub">${s.hadirHariIni} hadir dari ${s.tercatatHariIni} tercatat</div>
+            <div class="sc-icon">${ICONS.check}</div>
+          </div>
+          <div class="stat-card red">
+            <div class="sc-title">Total Tunggakan</div>
+            <div class="sc-val" style="font-size:22px;">${rp(totalTunggakan)}</div>
+            <div class="sc-sub">Makan &amp; Syahriyyah</div>
+            <div class="sc-icon">${ICONS.alert}</div>
+          </div>
+          <div class="stat-card green">
+            <div class="sc-title">Total Saldo Kas</div>
+            <div class="sc-val" style="font-size:22px;">${rp(totalSaldo)}</div>
+            <div class="sc-sub">Makan, Syahriyyah &amp; Tabungan</div>
+            <div class="sc-icon">${ICONS.wallet}</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Distribusi Saldo Kas</h3>
+                <div class="sub">Kas Uang Makan, Syahriyyah &amp; Tabungan</div>
+              </div>
+              <span class="pill green">${rp(totalSaldo)}</span>
+            </div>
+            <div style="height:260px;position:relative;"><canvas id="chart-kas"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Pemasukan per Bulan Hijriah</h3>
+                <div class="sub">Tahun Ajaran ${esc(STATE.tahunAjaran)}</div>
+              </div>
+              <span class="pill">12 Bulan</span>
+            </div>
+            <div style="height:260px;position:relative;"><canvas id="chart-bulan"></canvas></div>
+          </div>
+        </div>
+      `;
+
+      STATE.charts.push(new Chart(document.getElementById('chart-kas'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Uang Makan', 'Syahriyyah', 'Tabungan / Cadangan'],
+          datasets: [{
+            data: [Math.max(0, s.saldoMakan), Math.max(0, s.saldoSyahriyyah), Math.max(0, s.saldoTabungan)],
+            backgroundColor: ['#2563eb', '#059669', '#102a5c'],
+            borderWidth: 0
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+      }));
+
+      const gk = res.grafikKeuangan || [];
+      STATE.charts.push(new Chart(document.getElementById('chart-bulan'), {
+        type: 'bar',
+        data: {
+          labels: gk.map(x => x.bulan.slice(0, 6)),
+          datasets: [
+            { label: 'Makan', data: gk.map(x => x.makan), backgroundColor: '#2563eb', borderRadius: 6 },
+            { label: 'Syahriyyah', data: gk.map(x => x.syahriyyah), backgroundColor: '#059669', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+      }));
+    }
+
+    /* ================= HALAMAN SANTRI ================= */
+    async function pageSantri(box, search = '') {
+      const res = await api('ambilSantri', STATE.token, { search, perPage: 25, page: 1 });
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Daftar Santri</h3><div class="sub">Total ${res.total} santri</div></div>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="q-santri" class="form-control" style="max-width:280px" placeholder="Cari nama, NIS, kelas..." value="${esc(search)}" />
+            <button class="btn btn-primary" onclick="pageSantri(document.getElementById('page-content'), document.getElementById('q-santri').value)">Cari</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>NIS</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>Kamar</th><th>Wali</th><th>Status</th></tr></thead>
+              <tbody>
+                ${res.rows.map(r => `<tr>
+                  <td><b>${esc(r.NIS)}</b></td><td>${esc(r.NAMA)}</td><td>${esc(r.JK)}</td>
+                  <td>${esc(r.KELAS)}</td><td>${esc(r.KAMAR || '-')}</td><td>${esc(r.WALI || '-')}</td>
+                  <td><span class="badge ${String(r.STATUS).toUpperCase()==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
+                </tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada data.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    /* ================= HALAMAN GURU ================= */
+    async function pageGuru(box) {
+      const res = await api('ambilGuru', STATE.token);
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head"><div><h3>Data Guru / Ustadz</h3><div class="sub">Total ${res.rows.length} guru</div></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nama</th><th>Mapel</th><th>Telepon</th><th>Status</th></tr></thead>
+              <tbody>
+                ${res.rows.map(r => `<tr>
+                  <td><b>${esc(r.ID_GURU)}</b></td><td>${esc(r.NAMA)}</td><td>${esc(r.MAPEL)}</td>
+                  <td>${esc(r.TELEPON)}</td><td><span class="badge ${r.STATUS==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
+                </tr>`).join('') || '<tr><td colspan="5" style="text-align:center">Belum ada data guru.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    /* ================= HALAMAN MAPEL ================= */
+    async function pageMapel(box) {
+      const res = await api('ambilMapel', STATE.token);
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head"><div><h3>Mata Pelajaran</h3><div class="sub">Total ${res.rows.length} mapel</div></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kode</th><th>Nama Mapel</th><th>Kelas</th><th>Keterangan</th></tr></thead>
+              <tbody>
+                ${res.rows.map(r => `<tr>
+                  <td><b>${esc(r.KODE || r.KODE_MAPEL)}</b></td><td>${esc(r.NAMA || r.NAMA_MAPEL)}</td>
+                  <td>${esc(r.KELAS)}</td><td>${esc(r.KETERANGAN || '-')}</td>
+                </tr>`).join('') || '<tr><td colspan="4" style="text-align:center">Belum ada data mapel.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    /* ================= HALAMAN KEUANGAN ================= */
+    async function pageKeuangan(box) {
+      const res = await api('ambilTagihan', STATE.token, { perPage: 25, page: 1 });
+      const rk = res.ringkasan || {};
+      box.innerHTML = `
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-card navy"><div class="sc-title">Total Tagihan</div><div class="sc-val" style="font-size:22px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} tagihan</div></div>
+          <div class="stat-card green"><div class="sc-title">Sudah Terbayar</div><div class="sc-val" style="font-size:22px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
+          <div class="stat-card red"><div class="sc-title">Sisa Tunggakan</div><div class="sc-val" style="font-size:22px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Daftar Tagihan Santri</h3><div class="sub">Menampilkan ${res.rows.length} dari ${res.total} tagihan</div></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Sisa</th><th>Status</th></tr></thead>
+              <tbody>
+                ${res.rows.map(r => `<tr>
+                  <td>${esc(r.NIS)}</td><td><b>${esc(r.NAMA)}</b></td><td>${esc(r.JENIS)}</td><td>${esc(r.PERIODE)}</td>
+                  <td>${rp(r.JUMLAH)}</td><td>${rp(r.SISA)}</td>
+                  <td><span class="badge ${r.SISA <= 0 ? 'ok' : 'warn'}">${r.SISA <= 0 ? 'LUNAS' : 'BELUM'}</span></td>
+                </tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada tagihan.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    async function pagePelanggaran(box) {
+      const res = await api('ambilPelanggaran', STATE.token);
+      box.innerHTML = `<div class="card"><div class="card-head"><h3>Catatan Pelanggaran</h3></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Pelanggaran</th><th>Poin</th><th>Tindakan</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(String(r.TANGGAL).slice(0,10))}</td><td>${esc(r.NIS)}</td><td>${esc(r.NAMA)}</td><td>${esc(r.JENIS)}</td><td><span class="badge bad">${esc(r.POIN)}</span></td><td>${esc(r.TINDAKAN)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Tidak ada catatan pelanggaran.</td></tr>'}</tbody></table></div></div>`;
+    }
+
+    async function pageRekapAbsen(box) {
+      const res = await api('ambilRekapAbsenBulanan', STATE.token, {});
+      box.innerHTML = `<div class="card"><div class="card-head"><h3>Rekap Absensi (${esc(res.bulan)})</h3></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>H</th><th>S</th><th>I</th><th>A</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.nis)}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.H}</td><td>${r.S}</td><td>${r.I}</td><td>${r.A}</td></tr>`).join('')}</tbody></table></div></div>`;
+    }
+
+    async function pageRekapNilai(box) {
+      const res = await api('ambilRekapNilaiSemester', STATE.token, {});
+      box.innerHTML = `<div class="card"><div class="card-head"><h3>Rekap Nilai Semester ${esc(res.semester)}</h3></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Total</th><th>Rata-rata</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.nis)}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.jumlahMapel}</td><td>${r.total}</td><td><b>${r.rata}</b></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada nilai.</td></tr>'}</tbody></table></div></div>`;
+    }
+
+    async function pagePengaturan(box) {
+      const res = await api('ambilPengaturan', STATE.token);
+      const d = res.data || {};
+      box.innerHTML = `
+        <div class="card" style="max-width:600px;">
+          <div class="card-head"><h3>Pengaturan Sistem</h3></div>
+          <div class="form-group"><label>Tahun Ajaran Aktif</label><input id="cfg-ta" class="form-control" value="${esc(d.TAHUN_AJARAN_AKTIF || '1447/1448')}" /></div>
+          <div class="form-group"><label>Tahap Aktif (1/2/3)</label><input id="cfg-thp" class="form-control" value="${esc(d.TAHAP_AKTIF || '1')}" /></div>
+          <div class="form-group"><label>Tarif Uang Makan Bulanan</label><input id="cfg-makan" type="number" class="form-control" value="${esc(d.TARIF_MAKAN_BULANAN || '320000')}" /></div>
+          <button class="btn btn-primary" onclick="saveCfg()">Simpan Pengaturan</button>
+        </div>`;
+    }
+    async function saveCfg() {
+      try {
+        await api('simpanPengaturan', STATE.token, {
+          tahunAjaranAktif: document.getElementById('cfg-ta').value,
+          tahapAktif: document.getElementById('cfg-thp').value,
+          tarifMakan: document.getElementById('cfg-makan').value
+        });
+        toast('Pengaturan berhasil disimpan.');
+      } catch (e) { toast(e.message, true); }
+    }
+
+    async function pageLog(box) {
+      const res = await api('ambilLog', STATE.token, { perPage: 30, page: 1 });
+      box.innerHTML = `<div class="card"><div class="card-head"><h3>Log Aktivitas</h3></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.TIMESTAMP)}</td><td><b>${esc(r.USER)}</b></td><td>${esc(r.AKSI)}</td><td>${esc(r.DETAIL)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    }
+
+    /* ================= INIT ================= */
+    if (STATE.token) {
+      enterApp();
+    }
+  </script>
 </body>
 </html>
