@@ -302,7 +302,7 @@
       flex: 1;
     }
 
-    /* STAT CARDS (MATCHING REFERENCE) */
+    /* STAT CARDS */
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -721,7 +721,7 @@
         keuangan: ['Keuangan & Kas', 'Tagihan, pembayaran & laporan kas'],
         surat: ['Persuratan', 'Arsip surat masuk & keluar'],
         pengguna: ['Manajemen Pengguna', 'Akun akses sistem'],
-        pengaturan: ['Pengaturan Sistem', 'Tahun ajaran, tahap aktif & tarif'],
+        pengaturan: ['Pengaturan Sistem', 'Identitas lembaga, tahun ajaran, tahap aktif & tarif'],
         log: ['Log Aktivitas', 'Riwayat aktivitas pengguna']
       };
       document.getElementById('page-title').textContent = (titles[page] || [page])[0];
@@ -736,6 +736,8 @@
         else if (page === 'pelanggaran') await pagePelanggaran(box);
         else if (page === 'rekap_absen') await pageRekapAbsen(box);
         else if (page === 'rekap_nilai') await pageRekapNilai(box);
+        else if (page === 'surat') await pageSurat(box);
+        else if (page === 'pengguna') await pagePengguna(box);
         else if (page === 'pengaturan') await pagePengaturan(box);
         else if (page === 'log') await pageLog(box);
         else box.innerHTML = `<div class="card"><h3>${titles[page]?.[0] || page}</h3><p style="margin-top:8px;color:var(--text-muted)">Modul siap digunakan. Backend <code>Kode.gs v7.3.0</code> sudah terhubung.</p></div>`;
@@ -882,24 +884,76 @@
         </div>`;
     }
 
-    /* ================= HALAMAN MAPEL ================= */
+    /* ================= HALAMAN MATA PELAJARAN (DENGAN INPUT & HAPUS) ================= */
     async function pageMapel(box) {
       const res = await api('ambilMapel', STATE.token);
       box.innerHTML = `
         <div class="card">
-          <div class="card-head"><div><h3>Mata Pelajaran</h3><div class="sub">Total ${res.rows.length} mapel</div></div></div>
+          <div class="card-head">
+            <div><h3>Tambah / Edit Mata Pelajaran</h3><div class="sub">Masukkan kode yang sama untuk memperbarui data</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+            <div class="form-group" style="margin:0"><label>Kode Mapel *</label><input id="mp-kode" class="form-control" placeholder="cth: FIQ01" /></div>
+            <div class="form-group" style="margin:0"><label>Nama Mapel *</label><input id="mp-nama" class="form-control" placeholder="cth: Fiqih" /></div>
+            <div class="form-group" style="margin:0"><label>Kelas</label><input id="mp-kelas" class="form-control" placeholder="cth: 3,4 atau 5" /></div>
+            <div class="form-group" style="margin:0"><label>Keterangan</label><input id="mp-ket" class="form-control" placeholder="Opsional" /></div>
+            <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="saveMapel()">Simpan Mapel</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>Daftar Mata Pelajaran</h3><div class="sub">Total ${res.rows.length} mapel</div></div></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Kode</th><th>Nama Mapel</th><th>Kelas</th><th>Keterangan</th></tr></thead>
+              <thead><tr><th>Kode</th><th>Nama Mapel</th><th>Kelas</th><th>Keterangan</th><th>Aksi</th></tr></thead>
               <tbody>
-                ${res.rows.map(r => `<tr>
-                  <td><b>${esc(r.KODE || r.KODE_MAPEL)}</b></td><td>${esc(r.NAMA || r.NAMA_MAPEL)}</td>
-                  <td>${esc(r.KELAS)}</td><td>${esc(r.KETERANGAN || '-')}</td>
-                </tr>`).join('') || '<tr><td colspan="4" style="text-align:center">Belum ada data mapel.</td></tr>'}
+                ${res.rows.map(r => {
+                  const kd = r.KODE || r.KODE_MAPEL || '';
+                  const nm = r.NAMA || r.NAMA_MAPEL || '';
+                  return `<tr>
+                    <td><b>${esc(kd)}</b></td>
+                    <td>${esc(nm)}</td>
+                    <td>${esc(r.KELAS || '-')}</td>
+                    <td>${esc(r.KETERANGAN || '-')}</td>
+                    <td>
+                      <button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormMapel('${esc(kd)}','${esc(nm)}','${esc(r.KELAS || '')}','${esc(r.KETERANGAN || '')}')">Edit</button>
+                      <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delMapel('${esc(kd)}')">Hapus</button>
+                    </td>
+                  </tr>`;
+                }).join('') || '<tr><td colspan="5" style="text-align:center">Belum ada data mapel.</td></tr>'}
               </tbody>
             </table>
           </div>
         </div>`;
+    }
+    function isiFormMapel(kode, nama, kelas, ket) {
+      document.getElementById('mp-kode').value = kode;
+      document.getElementById('mp-nama').value = nama;
+      document.getElementById('mp-kelas').value = kelas;
+      document.getElementById('mp-ket').value = ket;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function saveMapel() {
+      const KODE = document.getElementById('mp-kode').value.trim();
+      const NAMA = document.getElementById('mp-nama').value.trim();
+      if (!KODE || !NAMA) return toast('Kode dan nama mapel wajib diisi.', true);
+      try {
+        await api('simpanMapel', STATE.token, {
+          KODE, NAMA,
+          KELAS: document.getElementById('mp-kelas').value.trim(),
+          KETERANGAN: document.getElementById('mp-ket').value.trim()
+        });
+        toast('Mata pelajaran disimpan.');
+        pageMapel(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
+    async function delMapel(kode) {
+      if (!confirm('Hapus mata pelajaran ' + kode + '?')) return;
+      try {
+        await api('hapusMapel', STATE.token, kode);
+        toast('Mata pelajaran dihapus.');
+        pageMapel(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
     }
 
     /* ================= HALAMAN KEUANGAN ================= */
@@ -944,29 +998,222 @@
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Rekap Nilai Semester ${esc(res.semester)}</h3></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Total</th><th>Rata-rata</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.nis)}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.jumlahMapel}</td><td>${r.total}</td><td><b>${r.rata}</b></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada nilai.</td></tr>'}</tbody></table></div></div>`;
     }
 
+    /* ================= HALAMAN PERSURATAN ================= */
+    async function pageSurat(box, jenisFilter = '') {
+      const res = await api('ambilSurat', STATE.token, jenisFilter);
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head"><div><h3>Catat Surat Baru</h3><div class="sub">Arsip surat masuk &amp; surat keluar pondok</div></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+            <div class="form-group" style="margin:0"><label>Jenis</label>
+              <select id="srt-jenis" class="form-control"><option value="MASUK">MASUK</option><option value="KELUAR">KELUAR</option></select>
+            </div>
+            <div class="form-group" style="margin:0"><label>Tanggal</label><input id="srt-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" /></div>
+            <div class="form-group" style="margin:0"><label>Nomor Surat *</label><input id="srt-nomor" class="form-control" placeholder="001/PP-L16/..." /></div>
+            <div class="form-group" style="margin:0"><label>Pengirim / Tujuan *</label><input id="srt-pihak" class="form-control" placeholder="Nama instansi / wali" /></div>
+            <div class="form-group" style="margin:0"><label>Perihal *</label><input id="srt-perihal" class="form-control" placeholder="Undangan / Pemberitahuan" /></div>
+            <div class="form-group" style="margin:0"><label>Kode Arsip / Link</label><input id="srt-arsip" class="form-control" placeholder="Map A1 / URL Drive" /></div>
+          </div>
+          <div style="margin-top:12px;"><button class="btn btn-primary" onclick="saveSurat()">Simpan Surat</button></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Arsip Persuratan</h3><div class="sub">Total ${res.rows.length} surat</div></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn ${jenisFilter===''?'btn-primary':'btn-outline'}" onclick="pageSurat(document.getElementById('page-content'),'')">Semua</button>
+              <button class="btn ${jenisFilter==='MASUK'?'btn-primary':'btn-outline'}" onclick="pageSurat(document.getElementById('page-content'),'MASUK')">Masuk</button>
+              <button class="btn ${jenisFilter==='KELUAR'?'btn-primary':'btn-outline'}" onclick="pageSurat(document.getElementById('page-content'),'KELUAR')">Keluar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Perihal</th><th>Pihak</th><th>Arsip</th><th>Oleh</th></tr></thead>
+              <tbody>
+                ${res.rows.map(r => `<tr>
+                  <td>${esc(String(r.TANGGAL).slice(0,10))}</td>
+                  <td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td>
+                  <td><b>${esc(r.NOMOR)}</b></td>
+                  <td>${esc(r.PERIHAL)}</td>
+                  <td>${esc(r.PIHAK)}</td>
+                  <td>${esc(r.ARSIP || '-')}</td>
+                  <td>${esc(r.OLEH || '-')}</td>
+                </tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada arsip surat.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+    async function saveSurat() {
+      const nomor = document.getElementById('srt-nomor').value.trim();
+      const perihal = document.getElementById('srt-perihal').value.trim();
+      const pihak = document.getElementById('srt-pihak').value.trim();
+      if (!nomor || !perihal || !pihak) return toast('Nomor, perihal, dan pihak wajib diisi.', true);
+      try {
+        await api('simpanSurat', STATE.token, {
+          jenis: document.getElementById('srt-jenis').value,
+          tanggal: document.getElementById('srt-tgl').value,
+          nomor, perihal, pihak,
+          arsip: document.getElementById('srt-arsip').value.trim()
+        });
+        toast('Surat berhasil disimpan.');
+        pageSurat(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
+
+    /* ================= HALAMAN PENGGUNA ================= */
+    async function pagePengguna(box) {
+      const res = await api('ambilPengguna', STATE.token);
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head"><div><h3>Tambah / Edit Pengguna</h3><div class="sub">Isi NIS Santri hanya jika peran = WALISANTRI</div></div></div>
+          <input type="hidden" id="usr-id" />
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+            <div class="form-group" style="margin:0"><label>Username *</label><input id="usr-user" class="form-control" placeholder="cth: ustadz1" /></div>
+            <div class="form-group" style="margin:0"><label>Password (min 6) *</label><input id="usr-pass" type="password" class="form-control" placeholder="Untuk akun baru" /></div>
+            <div class="form-group" style="margin:0"><label>Nama Lengkap *</label><input id="usr-nama" class="form-control" placeholder="Nama lengkap" /></div>
+            <div class="form-group" style="margin:0"><label>Peran</label>
+              <select id="usr-peran" class="form-control">
+                <option value="ADMIN">ADMIN</option><option value="SEKRETARIS">SEKRETARIS</option>
+                <option value="BENDAHARA">BENDAHARA</option><option value="GURU">GURU</option>
+                <option value="WALISANTRI">WALISANTRI</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0"><label>Status</label>
+              <select id="usr-status" class="form-control"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select>
+            </div>
+            <div class="form-group" style="margin:0"><label>NIS Santri (Wali)</label><input id="usr-nis" class="form-control" placeholder="Opsional" /></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="savePengguna()">Simpan Pengguna</button>
+            <button class="btn btn-outline" onclick="pagePengguna(document.getElementById('page-content'))">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>Daftar Akun Pengguna</h3><div class="sub">Total ${res.rows.length} akun</div></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th><th>NIS Ref</th><th>Login Terakhir</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${res.rows.map(r => `<tr>
+                  <td><b>${esc(r.USERNAME)}</b></td>
+                  <td>${esc(r.NAMA)}</td>
+                  <td><span class="pill">${esc(r.PERAN)}</span></td>
+                  <td><span class="badge ${r.STATUS==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
+                  <td>${esc(r.NIS_REF || '-')}</td>
+                  <td>${esc(r.TERAKHIR_LOGIN || '-')}</td>
+                  <td>
+                    <button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormUser('${esc(r.ID)}','${esc(r.USERNAME)}','${esc(r.NAMA)}','${esc(r.PERAN)}','${esc(r.STATUS)}','${esc(r.NIS_REF || '')}')">Edit</button>
+                    <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="resetPassUser('${esc(r.ID)}','${esc(r.USERNAME)}')">Reset Pass</button>
+                  </td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+    function isiFormUser(id, user, nama, peran, status, nis) {
+      document.getElementById('usr-id').value = id;
+      document.getElementById('usr-user').value = user;
+      document.getElementById('usr-user').disabled = true;
+      document.getElementById('usr-nama').value = nama;
+      document.getElementById('usr-peran').value = peran;
+      document.getElementById('usr-status').value = status;
+      document.getElementById('usr-nis').value = nis;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function savePengguna() {
+      const ID = document.getElementById('usr-id').value.trim();
+      const USERNAME = document.getElementById('usr-user').value.trim();
+      const PASSWORD = document.getElementById('usr-pass').value;
+      const NAMA = document.getElementById('usr-nama').value.trim();
+      if (!NAMA || (!ID && (!USERNAME || PASSWORD.length < 6))) {
+        return toast('Lengkapi Username, Nama, dan Password (min 6 karakter).', true);
+      }
+      try {
+        await api('simpanPengguna', STATE.token, {
+          ID, USERNAME, PASSWORD, NAMA,
+          PERAN: document.getElementById('usr-peran').value,
+          STATUS: document.getElementById('usr-status').value,
+          NIS_REF: document.getElementById('usr-nis').value.trim()
+        });
+        toast('Data pengguna berhasil disimpan.');
+        pagePengguna(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
+    async function resetPassUser(id, username) {
+      if (!confirm('Reset password untuk akun ' + username + '?')) return;
+      try {
+        const res = await api('resetPasswordPengguna', STATE.token, id);
+        alert('Password baru untuk ' + username + ' adalah:\n\n' + res.passwordBaru + '\n\nSilakan catat dan berikan kepada pengguna.');
+      } catch (e) { toast(e.message, true); }
+    }
+
+    /* ================= HALAMAN PENGATURAN (DIPERLENGKAP) ================= */
     async function pagePengaturan(box) {
       const res = await api('ambilPengaturan', STATE.token);
       const d = res.data || {};
       box.innerHTML = `
-        <div class="card" style="max-width:600px;">
-          <div class="card-head"><h3>Pengaturan Sistem</h3></div>
-          <div class="form-group"><label>Tahun Ajaran Aktif</label><input id="cfg-ta" class="form-control" value="${esc(d.TAHUN_AJARAN_AKTIF || '1447/1448')}" /></div>
-          <div class="form-group"><label>Tahap Aktif (1/2/3)</label><input id="cfg-thp" class="form-control" value="${esc(d.TAHAP_AKTIF || '1')}" /></div>
-          <div class="form-group"><label>Tarif Uang Makan Bulanan</label><input id="cfg-makan" type="number" class="form-control" value="${esc(d.TARIF_MAKAN_BULANAN || '320000')}" /></div>
-          <button class="btn btn-primary" onclick="saveCfg()">Simpan Pengaturan</button>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div><h3>Identitas Lembaga</h3><div class="sub">Tampil pada header, laporan &amp; kuitansi</div></div></div>
+            <div class="form-group"><label>Nama Resmi Lembaga</label><input id="cfg-nama" class="form-control" value="${esc(d.NAMA_LEMBAGA || 'Pondok Pesantren Lirboyo XVI Cabang Mesuji')}" /></div>
+            <div class="form-group"><label>URL Logo (GitHub Raw / Kosongkan untuk lokal)</label><input id="cfg-logo" class="form-control" value="${esc(d.LOGO_URL || '')}" placeholder="https://raw.githubusercontent.com/..." /></div>
+            <div class="form-group"><label>Alamat Singkat Lembaga</label><input id="cfg-alamat" class="form-control" value="${esc(d.ALAMAT_LEMBAGA || '')}" placeholder="Mesuji, Lampung" /></div>
+            <div class="form-group"><label>Nomor Telepon / WA Admin</label><input id="cfg-telp" class="form-control" value="${esc(d.TELEPON_LEMBAGA || '')}" placeholder="08xxxxxxxxxx" /></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>Akademik &amp; Keuangan</h3><div class="sub">Parameter aktif perhitungan tagihan</div></div></div>
+            <div class="form-group"><label>Tahun Ajaran Aktif (Hijriah)</label><input id="cfg-ta" class="form-control" value="${esc(d.TAHUN_AJARAN_AKTIF || '1447/1448')}" /></div>
+            <div class="form-group"><label>Tahap Aktif Berjalan</label>
+              <select id="cfg-thp" class="form-control">
+                <option value="1" ${String(d.TAHAP_AKTIF)==='1'?'selected':''}>Tahap 1 (Syawal - Muharram)</option>
+                <option value="2" ${String(d.TAHAP_AKTIF)==='2'?'selected':''}>Tahap 2 (Safar - Jumadil Awal)</option>
+                <option value="3" ${String(d.TAHAP_AKTIF)==='3'?'selected':''}>Tahap 3 (Jumadil Akhir - Ramadhan)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Tarif Uang Makan Bulanan (Rp)</label><input id="cfg-makan" type="number" class="form-control" value="${esc(d.TARIF_MAKAN_BULANAN || '320000')}" /></div>
+            <div class="form-group"><label>Catatan Kaki Kuitansi</label><input id="cfg-kuitansi" class="form-control" value="${esc(d.CATATAN_KUITANSI || 'Terima kasih, jazakumullahu khairan.')}" /></div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:15px;">Simpan &amp; Utilitas Sistem</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Migrasi hanya perlu dijalankan sekali jika ada data lama dari sebelum v7.3.0.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="jalankanMigrasi()">Migrasi Data Keuangan Lama</button>
+            <button class="btn btn-primary" onclick="saveCfg()">Simpan Semua Pengaturan</button>
+          </div>
         </div>`;
     }
     async function saveCfg() {
       try {
         await api('simpanPengaturan', STATE.token, {
-          tahunAjaranAktif: document.getElementById('cfg-ta').value,
-          tahapAktif: document.getElementById('cfg-thp').value,
-          tarifMakan: document.getElementById('cfg-makan').value
+          NAMA_LEMBAGA: document.getElementById('cfg-nama').value.trim(),
+          LOGO_URL: document.getElementById('cfg-logo').value.trim(),
+          ALAMAT_LEMBAGA: document.getElementById('cfg-alamat').value.trim(),
+          TELEPON_LEMBAGA: document.getElementById('cfg-telp').value.trim(),
+          TAHUN_AJARAN_AKTIF: document.getElementById('cfg-ta').value.trim(),
+          TAHAP_AKTIF: document.getElementById('cfg-thp').value,
+          TARIF_MAKAN_BULANAN: document.getElementById('cfg-makan').value,
+          CATATAN_KUITANSI: document.getElementById('cfg-kuitansi').value.trim()
         });
-        toast('Pengaturan berhasil disimpan.');
+        toast('Semua pengaturan berhasil disimpan.');
+      } catch (e) { toast(e.message, true); }
+    }
+    async function jalankanMigrasi() {
+      if (!confirm('Jalankan migrasi data keuangan lama ke BUKU_KAS?')) return;
+      try {
+        const res = await api('migrasiDataKeuanganLama', STATE.token);
+        toast(`Migrasi selesai (Tagihan: ${res.updTag}, Bayar: ${res.migBayar}, Keluar: ${res.migKeluar}).`);
       } catch (e) { toast(e.message, true); }
     }
 
+    /* ================= HALAMAN LOG ================= */
     async function pageLog(box) {
       const res = await api('ambilLog', STATE.token, { perPage: 30, page: 1 });
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Log Aktivitas</h3></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.TIMESTAMP)}</td><td><b>${esc(r.USER)}</b></td><td>${esc(r.AKSI)}</td><td>${esc(r.DETAIL)}</td></tr>`).join('')}</tbody></table></div></div>`;
