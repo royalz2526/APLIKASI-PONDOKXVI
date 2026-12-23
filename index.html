@@ -113,7 +113,7 @@
     .clock-panel .time { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .clock-panel .date { font-size: 12.5px; color: #e2e8f0; margin-top: 6px; }
 
-    /* ================= APP SHELL & SIDEBAR (ALA VIDEO 2) ================= */
+    /* ================= APP SHELL & SIDEBAR ================= */
     #app-shell { display: none; min-height: 100vh; }
     .sidebar {
       position: fixed;
@@ -176,7 +176,7 @@
       color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    /* ================= MAIN & TOPBAR (ALA VIDEO 1) ================= */
+    /* ================= MAIN & TOPBAR ================= */
     .main-wrap { margin-left: 256px; min-height: 100vh; display: flex; flex-direction: column; }
     .topbar {
       background: linear-gradient(135deg, #0d2354 0%, #1d4ed8 100%);
@@ -193,11 +193,6 @@
       border: none; background: rgba(255,255,255,0.16);
       color: #fff; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; position: relative;
-    }
-    .icon-circle-btn .dot {
-      position: absolute; top: 8px; right: 9px;
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #ef4444; border: 1.5px solid #1d4ed8;
     }
     .btn-menu-mobile { display: none; }
     .topbar-left h1 { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -218,9 +213,11 @@
       border-radius: 22px 22px 0 0;
       padding: 18px 20px 88px;
       flex: 1;
+      position: relative;
+      z-index: 10;
     }
 
-    /* ================= ELEMEN ALA VIDEO 1 (HOME) ================= */
+    /* ================= HOME ELEMENTS ================= */
     .greet-row {
       display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
     }
@@ -299,7 +296,7 @@
       font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
 
-    /* STAT CARDS (2-KOLOM DI HP ALA VIDEO 1) */
+    /* STAT CARDS */
     .stat-grid {
       display: grid; grid-template-columns: repeat(4, 1fr);
       gap: 12px; margin-bottom: 18px;
@@ -348,13 +345,13 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
     th { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); background: #f8fafc; font-weight: 700; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
     .badge.ok { background: #dcfce7; color: #166534; }
     .badge.warn { background: #fef3c7; color: #92400e; }
     .badge.bad { background: #fee2e2; color: #991b1b; }
     .pill { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e0e7ff; color: #1e40af; }
 
-    /* ================= BOTTOM NAV BAR (ALA VIDEO 1) ================= */
+    /* ================= BOTTOM NAV BAR ================= */
     .bottom-nav {
       display: none;
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -379,7 +376,7 @@
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
     }
 
-    /* ================= BOTTOM SHEET "SEMUA MENU" (ALA VIDEO 1) ================= */
+    /* ================= BOTTOM SHEET "SEMUA MENU" ================= */
     .sheet-overlay {
       display: none; position: fixed; inset: 0;
       background: rgba(8, 21, 51, 0.5); z-index: 80;
@@ -429,6 +426,52 @@
       width: 100%; padding: 12px; border-radius: 14px;
       border: 1.5px solid #fecdd3; background: #fff1f2;
       color: #be123c; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* ================= KALENDER & POPUP PENGINGAT H-7 ================= */
+    .notif-badge {
+      position: absolute; top: 3px; right: 3px;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px; background: #ef4444; color: #fff;
+      font-size: 10px; font-weight: 800;
+      display: none; align-items: center; justify-content: center;
+      border: 1.5px solid #1d4ed8;
+    }
+    .reminder-modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(8, 21, 51, 0.55); z-index: 110;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .reminder-modal-overlay.open { display: flex; }
+    .reminder-modal {
+      width: 100%; max-width: 420px; background: #fff;
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 24px 50px rgba(8,21,51,0.28);
+      animation: popIn .2s ease;
+    }
+    @keyframes popIn { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .rm-head {
+      background: linear-gradient(135deg, #0d2354, #2563eb);
+      color: #fff; padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .rm-head h3 { font-size: 15.5px; font-weight: 800; }
+    .rm-body { padding: 16px 18px; max-height: 60vh; overflow-y: auto; }
+    .rm-item {
+      border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;
+      border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc;
+    }
+    .rm-item.urgent { border-left-color: #e11d48; background: #fff1f2; }
+    .rm-item h4 { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+    .rm-item p { font-size: 12.5px; color: #475569; margin-bottom: 4px; }
+    .rm-item .rm-tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1d4ed8;
+    }
+    .rm-item.urgent .rm-tag { background: #fee2e2; color: #be123c; }
+    .rm-foot {
+      padding: 12px 18px; border-top: 1px solid #f1f5f9;
+      display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
     }
 
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 55; }
@@ -540,8 +583,8 @@
           </div>
           <div class="topbar-right">
             <button class="icon-circle-btn" onclick="go('santri')" title="Cari Santri">🔍</button>
-            <button class="icon-circle-btn" onclick="go('log')" title="Notifikasi / Log">
-              🔔<span class="dot"></span>
+            <button class="icon-circle-btn" onclick="openReminderModal()" title="Pengingat Kalender Kerja">
+              🔔<span class="notif-badge" id="notif-badge">0</span>
             </button>
           </div>
         </div>
@@ -554,7 +597,7 @@
       <main class="content" id="page-content"></main>
     </div>
 
-    <!-- BOTTOM NAV ALA VIDEO 1 -->
+    <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
       <button class="bnav-btn active" id="bn-dashboard" onclick="go('dashboard')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
@@ -577,7 +620,7 @@
       </button>
     </nav>
 
-    <!-- BOTTOM SHEET "SEMUA MENU" ALA VIDEO 1 -->
+    <!-- BOTTOM SHEET "SEMUA MENU" -->
     <div class="sheet-overlay" id="sheet-overlay" onclick="toggleSheet(false)"></div>
     <div class="bottom-sheet" id="bottom-sheet">
       <div class="sheet-handle"></div>
@@ -597,13 +640,28 @@
         <div class="sheet-label">Lainnya</div>
         <div class="sheet-pills">
           <button class="sheet-pill" onclick="toggleSheet(false);go('dashboard')">Beranda</button>
+          <button class="sheet-pill" onclick="toggleSheet(false);go('kalender')">Kalender Kerja</button>
           <button class="sheet-pill" onclick="toggleSheet(false);go('surat')">Persuratan</button>
           <button class="sheet-pill" onclick="toggleSheet(false);go('pengguna')">Pengguna</button>
           <button class="sheet-pill" onclick="toggleSheet(false);go('pengaturan')">Pengaturan</button>
-          <button class="sheet-pill" onclick="toggleSheet(false);go('rekap_absen')">Rekap Absen</button>
           <button class="sheet-pill" onclick="toggleSheet(false);go('log')">Log Sistem</button>
         </div>
         <button class="btn-sheet-logout" onclick="doLogout()">↩ Keluar Aplikasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP PENGINGAT KALENDER KERJA (H-7) -->
+  <div class="reminder-modal-overlay" id="reminder-overlay" onclick="if(event.target===this)closeReminderModal()">
+    <div class="reminder-modal">
+      <div class="rm-head">
+        <h3>🔔 Pengingat Kalender Kerja</h3>
+        <button class="icon-circle-btn" onclick="closeReminderModal()">✕</button>
+      </div>
+      <div class="rm-body" id="reminder-list"></div>
+      <div class="rm-foot">
+        <button class="btn btn-outline" onclick="aktifkanNotifHP()">Aktifkan Notif HP</button>
+        <button class="btn btn-primary" onclick="closeReminderModal();go('kalender')">Buka Kalender</button>
       </div>
     </div>
   </div>
@@ -638,6 +696,7 @@
         { id: 'pelanggaran', label: 'Pelanggaran', icon: 'alert', color: '#fee2e2', ink: '#b91c1c' }
       ]},
       { group: 'Administrasi', items: [
+        { id: 'kalender', label: 'Kalender Kerja', icon: 'check', color: '#fef3c7', ink: '#b45309' },
         { id: 'keuangan', label: 'Keuangan & Kas', icon: 'wallet', color: '#dcfce7', ink: '#047857' },
         { id: 'surat', label: 'Persuratan', icon: 'file', color: '#e0f2fe', ink: '#0369a1' },
         { id: 'pengguna', label: 'Pengguna', icon: 'users', color: '#f1f5f9', ink: '#334155' },
@@ -740,7 +799,7 @@
       const nav = document.getElementById('sidebar-nav');
       let html = '';
       MENU_CONFIG.forEach(g => {
-        const visible = g.items.filter(it => STATE.menu.includes(it.id));
+        const visible = g.items.filter(it => it.id === 'kalender' || STATE.menu.includes(it.id));
         if (!visible.length) return;
         html += `<div class="nav-group-label">${g.group}</div>`;
         visible.forEach(it => {
@@ -771,8 +830,10 @@
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('app-shell').style.display = 'block';
       document.getElementById('sheet-user').textContent = `${STATE.nama} (${STATE.peran})`;
+      STATE.counts.kalender = getAgenda().length;
       renderSidebar();
       go('dashboard');
+      cekPengingatKalender(true);
     }
 
     function destroyCharts() { STATE.charts.forEach(c => { try { c.destroy(); } catch (e) {} }); STATE.charts = []; }
@@ -794,8 +855,8 @@
         dashboard: 'Dashboard Pondok', santri: 'Data Santri', guru: 'Data Guru',
         mapel: 'Mata Pelajaran', absensi: 'Absensi Santri', absen_guru: 'Absensi Guru',
         rekap_absen: 'Rekap Absensi', nilai: 'Input Nilai', rekap_nilai: 'Rekap Nilai',
-        pelanggaran: 'Pelanggaran', keuangan: 'Keuangan & Kas', surat: 'Persuratan',
-        pengguna: 'Pengguna', pengaturan: 'Pengaturan', log: 'Log Aktivitas'
+        pelanggaran: 'Pelanggaran', kalender: 'Kalender Kerja', keuangan: 'Keuangan & Kas',
+        surat: 'Persuratan', pengguna: 'Pengguna', pengaturan: 'Pengaturan', log: 'Log Aktivitas'
       };
       document.getElementById('page-title').textContent = titles[page] || page;
 
@@ -809,6 +870,7 @@
         else if (page === 'nilai') await pageNilai(box);
         else if (page === 'keuangan') await pageKeuangan(box);
         else if (page === 'pelanggaran') await pagePelanggaran(box);
+        else if (page === 'kalender') pageKalender(box);
         else if (page === 'rekap_absen') await pageRekapAbsen(box);
         else if (page === 'rekap_nilai') await pageRekapNilai(box);
         else if (page === 'surat') await pageSurat(box);
@@ -820,7 +882,7 @@
       }
     }
 
-    /* ================= DASHBOARD (ALA VIDEO 1) ================= */
+    /* ================= DASHBOARD ================= */
     async function pageDashboard(box) {
       const res = await api('statistikDashboard', STATE.token);
       const s = res.stat;
@@ -837,6 +899,7 @@
         { id: 'guru', label: 'Guru', bg: '#dcfce7', ink: '#15803d', icon: 'users' },
         { id: 'mapel', label: 'Mapel', bg: '#f3e8ff', ink: '#7e22ce', icon: 'book' },
         { id: 'absensi', label: 'Absensi', bg: '#dbeafe', ink: '#1d4ed8', icon: 'check' },
+        { id: 'kalender', label: 'Kalender', bg: '#fef3c7', ink: '#b45309', icon: 'check' },
         { id: 'nilai', label: 'Nilai', bg: '#fce7f3', ink: '#be185d', icon: 'file' },
         { id: 'keuangan', label: 'Kas', bg: '#ccfbf1', ink: '#0f766e', icon: 'wallet' },
         { id: 'surat', label: 'Surat', bg: '#e0f2fe', ink: '#0369a1', icon: 'file' }
@@ -1281,6 +1344,183 @@
     async function pageLog(box) {
       const res = await api('ambilLog', STATE.token, { perPage: 30, page: 1 });
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Log Aktivitas</h3></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.TIMESTAMP)}</td><td><b>${esc(r.USER)}</b></td><td>${esc(r.AKSI)}</td><td>${esc(r.DETAIL)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    }
+
+    /* ================= KALENDER KERJA & PENGINGAT H-7 ================= */
+    const KAL_KEY = 'L16_KALENDER_KERJA';
+
+    function getAgenda() {
+      try { return JSON.parse(localStorage.getItem(KAL_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+    function setAgenda(list) {
+      list.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+      localStorage.setItem(KAL_KEY, JSON.stringify(list));
+      cekPengingatKalender(false);
+    }
+
+    function hitungSelisihHari(tglStr) {
+      const now = new Date();
+      const hariIni = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = tglStr.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      return Math.round((target - hariIni) / 86400000);
+    }
+
+    function ambilAgendaMendekat() {
+      return getAgenda()
+        .map(item => ({ ...item, sisaHari: hitungSelisihHari(item.tanggal) }))
+        .filter(item => item.sisaHari >= 0 && item.sisaHari <= 7)
+        .sort((a, b) => a.sisaHari - b.sisaHari);
+    }
+
+    function cekPengingatKalender(autoPopup = false) {
+      const dekat = ambilAgendaMendekat();
+      const badge = document.getElementById('notif-badge');
+      if (badge) {
+        if (dekat.length > 0) {
+          badge.textContent = dekat.length;
+          badge.style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+      if (autoPopup && dekat.length > 0) {
+        const todayKey = 'L16_REMIND_SHOWN_' + new Date().toISOString().slice(0, 10);
+        if (!sessionStorage.getItem(todayKey)) {
+          sessionStorage.setItem(todayKey, '1');
+          openReminderModal();
+          kirimNotifBrowser(dekat);
+        }
+      }
+    }
+
+    function openReminderModal() {
+      const dekat = ambilAgendaMendekat();
+      const box = document.getElementById('reminder-list');
+      if (!dekat.length) {
+        box.innerHTML = `<p style="text-align:center;color:#64748b;padding:20px 0;">Tidak ada agenda dalam 7 hari ke depan.</p>`;
+      } else {
+        box.innerHTML = dekat.map(it => {
+          const label = it.sisaHari === 0 ? 'HARI INI' : (it.sisaHari === 1 ? 'BESOK (H-1)' : `${it.sisaHari} hari lagi (H-${it.sisaHari})`);
+          const urgent = it.sisaHari <= 2;
+          return `<div class="rm-item ${urgent ? 'urgent' : ''}">
+            <h4>${esc(it.judul)}</h4>
+            <p>${esc(it.tanggal)}${it.keterangan ? ' • ' + esc(it.keterangan) : ''}</p>
+            <span class="rm-tag">${label}</span>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById('reminder-overlay').classList.add('open');
+    }
+    function closeReminderModal() {
+      document.getElementById('reminder-overlay').classList.remove('open');
+    }
+
+    function aktifkanNotifHP() {
+      if (!('Notification' in window)) {
+        return toast('Browser HP ini tidak mendukung notifikasi sistem. Pop-up dalam aplikasi tetap aktif.', true);
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          toast('Notifikasi HP aktif! Pengingat H-7 akan muncul otomatis.');
+          const dekat = ambilAgendaMendekat();
+          if (dekat.length) kirimNotifBrowser(dekat);
+        } else {
+          toast('Izin notifikasi ditolak. Pop-up aplikasi tetap aktif.', true);
+        }
+      });
+    }
+
+    function kirimNotifBrowser(dekat) {
+      if ('Notification' in window && Notification.permission === 'granted' && dekat.length > 0) {
+        const it = dekat[0];
+        const sisa = it.sisaHari === 0 ? 'Hari ini' : `${it.sisaHari} hari lagi`;
+        new Notification('Pengingat Kalender Kerja PP Lirboyo XVI', {
+          body: `${it.judul} (${sisa} • ${it.tanggal})${dekat.length > 1 ? ` +${dekat.length - 1} agenda lainnya` : ''}`,
+          icon: './logo.jpg'
+        });
+      }
+    }
+
+    function pageKalender(box) {
+      const list = getAgenda();
+      STATE.counts.kalender = list.length;
+      renderSidebar();
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Tambah Agenda Kalender Kerja</h3>
+              <div class="sub">Pengingat lonceng, pop-up &amp; notif HP muncul otomatis mulai <b>H-7 (seminggu sebelum)</b></div>
+            </div>
+            <button class="btn btn-outline" onclick="aktifkanNotifHP()">🔔 Aktifkan Notif HP</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+            <div class="form-group" style="margin:0">
+              <label>Tanggal Agenda *</label>
+              <input id="kal-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" />
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>Nama Agenda / Kegiatan *</label>
+              <input id="kal-judul" class="form-control" placeholder="cth: Rapat Wali Santri / Ujian" />
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>Keterangan</label>
+              <input id="kal-ket" class="form-control" placeholder="Jam / Lokasi (opsional)" />
+            </div>
+            <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="simpanAgenda()">Simpan Agenda</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Daftar Agenda Kalender Kerja</h3><div class="sub">Total ${list.length} agenda tercatat</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Agenda</th><th>Keterangan</th><th>Status Pengingat</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${list.map((it, idx) => {
+                  const s = hitungSelisihHari(it.tanggal);
+                  let badge = `<span class="badge">H-${s}</span>`;
+                  if (s < 0) badge = `<span class="badge" style="background:#f1f5f9;color:#64748b">Selesai</span>`;
+                  else if (s === 0) badge = `<span class="badge bad">HARI INI</span>`;
+                  else if (s <= 7) badge = `<span class="badge warn">Aktif (H-${s})</span>`;
+                  return `<tr>
+                    <td><b>${esc(it.tanggal)}</b></td>
+                    <td>${esc(it.judul)}</td>
+                    <td>${esc(it.keterangan || '-')}</td>
+                    <td>${badge}</td>
+                    <td><button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="hapusAgenda(${idx})">Hapus</button></td>
+                  </tr>`;
+                }).join('') || '<tr><td colspan="5" style="text-align:center">Belum ada agenda kalender kerja.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function simpanAgenda() {
+      const tanggal = document.getElementById('kal-tgl').value;
+      const judul = document.getElementById('kal-judul').value.trim();
+      const keterangan = document.getElementById('kal-ket').value.trim();
+      if (!tanggal || !judul) return toast('Tanggal dan nama agenda wajib diisi.', true);
+      const list = getAgenda();
+      list.push({ tanggal, judul, keterangan });
+      setAgenda(list);
+      toast('Agenda disimpan! Pengingat H-7 otomatis aktif.');
+      pageKalender(document.getElementById('page-content'));
+    }
+
+    function hapusAgenda(idx) {
+      if (!confirm('Hapus agenda ini?')) return;
+      const list = getAgenda();
+      list.splice(idx, 1);
+      setAgenda(list);
+      toast('Agenda dihapus.');
+      pageKalender(document.getElementById('page-content'));
     }
 
     if (STATE.token) enterApp();
