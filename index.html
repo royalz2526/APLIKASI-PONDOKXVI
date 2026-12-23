@@ -1745,5 +1745,88 @@
 })();
 
 </script>
+<script>
+/* impor santri dari Excel */
+(() => {
+  const KOLOM = ['NIS','NAMA','JK','TEMPAT_LAHIR','TANGGAL_LAHIR','KELAS','KAMAR','ALAMAT','WALI','TELEPON','STATUS_SANTRI','TAHAP_MASUK','TAHUN_MASUK'];
+  const muat = () => window.XLSX ? Promise.resolve() : new Promise((ok, gagal) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = ok; s.onerror = () => { s.remove(); gagal(new Error('Gagal memuat pembaca Excel. Periksa internet.')); };
+    document.head.append(s);
+  });
+  const tanggal = v => {
+    const dua = n => String(n).padStart(2, '0');
+    if (typeof v === 'number') { const d = XLSX.SSF.parse_date_code(v); return `${d.y}-${dua(d.m)}-${dua(d.d)}`; }
+    const m = String(v).trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+    return m ? `${m[3]}-${dua(m[2])}-${dua(m[1])}` : String(v).trim();
+  };
+  const olah = baris => baris.map(b => {
+    const d = {};
+    Object.entries(b).forEach(([k, v]) => {
+      k = k.trim().toUpperCase().replace(/\s+/g, '_');
+      if (!KOLOM.includes(k) || String(v).trim() === '') return;
+      d[k] = k === 'TANGGAL_LAHIR' ? tanggal(v) : String(v).trim();
+    });
+    // awalan ' menjaga angka 0 di depan nomor telepon pada Google Sheets
+    if (d.TELEPON) d.TELEPON = "'" + d.TELEPON.replace(/^8/, '08');
+    return d;
+  }).filter(d => d.NAMA);
+  const kunci = d => (d.NAMA + '|' + (d.KELAS || '')).toLowerCase();
+
+  async function template() {
+    await muat();
+    const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([KOLOM]);
+    ws['!cols'] = KOLOM.map(() => ({ wch: 18 }));
+    XLSX.utils.book_append_sheet(wb, ws, 'SANTRI');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Petunjuk'], ['NAMA wajib diisi. NIS boleh kosong (dibuat otomatis).'],
+      ['JK: L atau P. TANGGAL_LAHIR: tanggal/bulan/tahun, contoh 31/01/2012.'], ['STATUS_SANTRI: BARU atau LAMA. TAHAP_MASUK: 1, 2, atau 3.']]), 'PETUNJUK');
+    XLSX.writeFile(wb, 'template_santri.xlsx');
+  }
+
+  async function impor(file, info) {
+    await muat();
+    const wb = XLSX.read(await file.arrayBuffer());
+    let data = olah(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
+    if (!data.length) throw new Error('Tidak ada baris dengan NAMA. Gunakan template.');
+    const ada = new Set((await api('ambilSantri', STATE.token, {})).rows.map(r => kunci(r)));
+    const total = data.length;
+    data = data.filter(d => d.NIS || !ada.has(kunci(d)));
+    const lewat = total - data.length;
+    if (!data.length) return `Semua ${total} santri sudah ada.`;
+    if (!confirm(`Impor ${data.length} santri? (${lewat} dilewati karena sudah ada)`)) return 'Impor dibatalkan.';
+    let sukses = 0, gagal = 0;
+    for (let i = 0; i < data.length; i += 40) {
+      info.textContent = `Mengirim ${i} dari ${data.length}... jangan tutup halaman.`;
+      const r = await api('simpanSantriBatch', STATE.token, data.slice(i, i + 40));
+      sukses += r.sukses; gagal += r.gagal;
+    }
+    return `Impor selesai: ${sukses} berhasil, ${gagal} gagal, ${lewat} dilewati.`;
+  }
+
+  const santriLama = pageSantri;
+  pageSantri = async (box, q) => {
+    await santriLama(box, q);
+    if (!box.isConnected) return;
+    box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Impor santri dari Excel</h3></div>
+      <div class="alat"><button class="btn btn-outline" id="x-tpl">Unduh template</button>
+      <label class="btn btn-success">Pilih file Excel<input type="file" id="x-file" accept=".xlsx,.xls,.csv" hidden></label></div>
+      <div id="x-info"></div></div>`);
+    document.getElementById('x-tpl').onclick = () => template().catch(e => toast(e.message, true));
+    document.getElementById('x-file').onchange = async e => {
+      const input = e.target, file = input.files[0], info = document.getElementById('x-info');
+      if (!file) return;
+      input.disabled = true; info.textContent = 'Membaca file...';
+      try {
+        const pesan = await impor(file, info);
+        await pageSantri(document.getElementById('page-content'));
+        const baru = document.getElementById('x-info'); if (baru) baru.textContent = pesan;
+        toast(pesan);
+      } catch (err) { info.textContent = err.message + ' Data yang sudah terkirim tetap tersimpan; cek daftar sebelum mengulang.'; }
+      finally { input.disabled = false; input.value = ''; }
+    };
+  };
+})();
+</script>
 </body>
 </html>
