@@ -1748,7 +1748,7 @@
 <script>
 /* impor santri dari Excel */
 (() => {
-  const KOLOM = ['NIS','NAMA','JK','TEMPAT_LAHIR','TANGGAL_LAHIR','KELAS','KAMAR','ALAMAT','WALI','TELEPON','STATUS_SANTRI','TAHAP_MASUK','TAHUN_MASUK'];
+  const KOLOM = ['NIS','NAMA','JK','TEMPAT_LAHIR','TANGGAL_LAHIR','KELAS','KAMAR','ALAMAT','WALI','TELEPON','STATUS_SANTRI','TAHAP_MASUK','TAHUN_MASUK','STATUS'];
   const muat = () => window.XLSX ? Promise.resolve() : new Promise((ok, gagal) => {
     const s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
@@ -1765,8 +1765,10 @@
     const d = {};
     Object.entries(b).forEach(([k, v]) => {
       k = k.trim().toUpperCase().replace(/\s+/g, '_');
+      if (['HP','NO_HP','NO._HP','TELP','NO_TELEPON'].includes(k)) k = 'TELEPON';
       if (!KOLOM.includes(k) || String(v).trim() === '') return;
       d[k] = k === 'TANGGAL_LAHIR' ? tanggal(v) : String(v).trim();
+      if (k === 'STATUS') d[k] = d[k].toUpperCase().replace(/[\s-]/g, '');
     });
     // awalan ' menjaga angka 0 di depan nomor telepon pada Google Sheets
     if (d.TELEPON) d.TELEPON = "'" + d.TELEPON.replace(/^8/, '08');
