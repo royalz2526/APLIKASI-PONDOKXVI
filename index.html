@@ -1830,5 +1830,82 @@
   };
 })();
 </script>
+<script>
+/* impor guru dari Excel */
+(() => {
+  const ALIAS = { ID: 'ID_GURU', NAMA_LENGKAP: 'NAMA', NAMA_GURU: 'NAMA', MATA_PELAJARAN: 'MAPEL', HP: 'TELEPON', NO_HP: 'TELEPON', 'NO._HP': 'TELEPON', NO_TELEPON: 'TELEPON' };
+  const KOLOM = ['ID_GURU', 'NAMA', 'MAPEL', 'TELEPON', 'STATUS'];
+  const muat = () => window.XLSX ? Promise.resolve() : new Promise((ok, gagal) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = ok; s.onerror = () => { s.remove(); gagal(new Error('Gagal memuat pembaca Excel. Periksa internet.')); };
+    document.head.append(s);
+  });
+  const olah = baris => baris.map(b => {
+    const d = {};
+    Object.entries(b).forEach(([k, v]) => {
+      k = k.trim().toUpperCase().replace(/\s+/g, '_');
+      k = ALIAS[k] || k;
+      if (KOLOM.includes(k) && String(v).trim() !== '') d[k] = String(v).trim();
+    });
+    if (d.STATUS) d.STATUS = d.STATUS.toUpperCase().replace(/[\s-]/g, '');
+    return d;
+  }).filter(d => d.NAMA);
+
+  async function template() {
+    await muat();
+    const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([KOLOM]);
+    ws['!cols'] = KOLOM.map(() => ({ wch: 22 }));
+    XLSX.utils.book_append_sheet(wb, ws, 'GURU');
+    XLSX.writeFile(wb, 'template_guru.xlsx');
+  }
+
+  async function impor(file, info) {
+    await muat();
+    const wb = XLSX.read(await file.arrayBuffer());
+    const semua = olah(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
+    if (!semua.length) throw new Error('Tidak ada baris dengan NAMA. Gunakan template.');
+    const lama = (await api('ambilGuru', STATE.token)).rows;
+    const nama = new Set(lama.map(g => String(g.NAMA).trim().toLowerCase()));
+    const data = semua.filter(d => d.ID_GURU || !nama.has(d.NAMA.toLowerCase()));
+    const lewat = semua.length - data.length;
+    if (!data.length) return `Semua ${semua.length} guru sudah ada.`;
+    if (!confirm(`Impor ${data.length} guru? (${lewat} dilewati karena sudah ada)`)) return 'Impor dibatalkan.';
+    let n = 0;
+    for (const d of data) {
+      info.textContent = `Mengirim ${n + 1} dari ${data.length}... jangan tutup halaman.`;
+      // kolom kosong tidak menghapus data guru yang sudah ada
+      const isi = { ...lama.find(g => String(g.ID_GURU) === d.ID_GURU), ...d };
+      if (isi.TELEPON) isi.TELEPON = "'" + String(isi.TELEPON).replace(/^'/, '').replace(/^8/, '08');
+      await api('simpanGuru', STATE.token, isi);
+      n++;
+    }
+    return `Impor selesai: ${n} guru tersimpan, ${lewat} dilewati.`;
+  }
+
+  const guruLama = pageGuru;
+  pageGuru = async box => {
+    await guruLama(box);
+    if (!box.isConnected) return;
+    box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Impor guru dari Excel</h3></div>
+      <div class="alat"><button class="btn btn-outline" id="g-tpl">Unduh template</button>
+      <label class="btn btn-success">Pilih file Excel<input type="file" id="g-file" accept=".xlsx,.xls,.csv" hidden></label></div>
+      <div id="g-info"></div></div>`);
+    document.getElementById('g-tpl').onclick = () => template().catch(e => toast(e.message, true));
+    document.getElementById('g-file').onchange = async e => {
+      const input = e.target, file = input.files[0], info = document.getElementById('g-info');
+      if (!file) return;
+      input.disabled = true; info.textContent = 'Membaca file...';
+      try {
+        const pesan = await impor(file, info);
+        await pageGuru(document.getElementById('page-content'));
+        const baru = document.getElementById('g-info'); if (baru) baru.textContent = pesan;
+        toast(pesan);
+      } catch (err) { info.textContent = err.message + ' Data yang sudah terkirim tetap tersimpan; cek daftar sebelum mengulang.'; }
+      finally { input.disabled = false; input.value = ''; }
+    };
+  };
+})();
+</script>
 </body>
 </html>
