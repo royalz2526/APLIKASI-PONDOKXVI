@@ -1525,5 +1525,224 @@
 
     if (STATE.token) enterApp();
   </script>
+<script>
+/* perbaikan.js: pasang tepat sebelum </body> */
+(() => {
+  const $ = id => document.getElementById(id);
+  const hariIni = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+  const boleh = id => ['dashboard', 'kalender'].includes(id) || STATE.menu.includes(id);
+
+  /* ---------- Tampilan ---------- */
+  const font = Object.assign(document.createElement('link'), { rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap' });
+  const css = document.createElement('style');
+  css.textContent = `
+    :root{--emas:#e9b949}
+    body,button,input,select{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+    .topbar,.sheet-head,.rm-head{background:radial-gradient(circle at 90% 0,#2456b8 0,#0d2354 55%,#081533);border-bottom:3px solid var(--emas)}
+    .nav-btn.active{box-shadow:inset 4px 0 0 var(--emas)}
+    .hero-banner{background:linear-gradient(120deg,#0d2354,#1d4ed8);border-bottom:4px solid var(--emas)}
+    .btn-white-pill{background:var(--emas);color:#081533}
+    .bnav-center{border-color:var(--emas)}
+    tbody tr:hover{background:rgba(37,99,235,.07)}
+    :focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+    .alat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .alat input{flex:1;min-width:150px}
+    body.gelap{--bg-page:#0b1222;--surface:#131d33;--text-main:#e8edf7;--text-muted:#9aa8c2;--border:#2a3757}
+    body.gelap :is(.card,.bottom-sheet,.bottom-nav,.search-pill,.quick-circle,.sheet-tile,.sheet-pill,.reminder-modal,.rm-item){background:#131d33;border-color:#2a3757}
+    body.gelap :is(.form-control,.btn-outline,th){background:#0f182b;color:#e8edf7}
+    body.gelap :is(.card-head h3,.sec-head h3,.quick-item span,.sheet-tile b,.rm-item h4,.search-pill input){color:#e8edf7}
+    body.gelap td{border-color:#24304d}
+    @media print{.sidebar,.topbar,.bottom-nav,.alat,.toolbar,.btn{display:none!important}.main-wrap{margin:0}}`;
+  document.head.append(font, css);
+
+  const tombol = document.createElement('button');
+  tombol.className = 'icon-circle-btn';
+  tombol.title = 'Mode gelap/terang';
+  const tema = gelap => {
+    document.body.classList.toggle('gelap', gelap);
+    tombol.textContent = gelap ? '☀️' : '🌙';
+    localStorage.setItem('L16_GELAP', gelap ? '1' : '');
+  };
+  tombol.onclick = () => tema(!document.body.classList.contains('gelap'));
+  document.querySelector('.topbar-right').prepend(tombol);
+  tema(!!localStorage.getItem('L16_GELAP'));
+
+  /* ---------- Fitur tabel: saring, unduh, cetak ---------- */
+  function unduhCSV(tabel) {
+    const baris = [...tabel.rows].filter(r => !r.hidden).map(r => [...r.cells]
+      .filter((c, i) => tabel.rows[0].cells[i]?.textContent !== 'Aksi')
+      .map(c => {
+        let v = (c.querySelector('select,input')?.value ?? c.textContent).trim();
+        if (/^[=+\-@]/.test(v)) v = "'" + v;
+        return '"' + v.replace(/"/g, '""') + '"';
+      }).join(';'));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + baris.join('\r\n')], { type: 'text/csv' }));
+    a.download = `${STATE.page}-${hariIni()}.csv`;
+    a.click();
+  }
+
+  function rapikan() {
+    // Perbaikan: nama berapostrof (mis. Ma'ruf) membuat tombol Edit/Reset mati
+    document.querySelectorAll('[onclick^="isiForm"],[onclick^="resetPassUser"]').forEach(b => {
+      const m = b.getAttribute('onclick').match(/^(\w+)\('([\s\S]*)'\)$/);
+      if (!m) return;
+      const args = m[2].split("','");
+      b.removeAttribute('onclick');
+      b.onclick = () => window[m[1]](...args);
+    });
+    // Perbaikan: menu di luar hak akses ikut tampil
+    document.querySelectorAll('.quick-item,.bnav-btn,.sheet-pill').forEach(b => {
+      const id = b.getAttribute('onclick')?.match(/go\('(\w+)'\)/)?.[1];
+      if (id) b.style.display = boleh(id) ? '' : 'none';
+    });
+    document.querySelectorAll('#page-content .table-wrap:not([data-alat])').forEach(w => {
+      w.dataset.alat = 1;
+      const t = w.querySelector('table');
+      const bar = document.createElement('div');
+      bar.className = 'alat';
+      bar.innerHTML = '<input class="form-control" placeholder="Saring tabel ini..."><button class="btn btn-success">Unduh Excel (CSV)</button><button class="btn btn-outline">Cetak</button>';
+      const [cari, unduh, cetak] = bar.children;
+      cari.oninput = () => [...t.tBodies[0].rows].forEach(r => r.hidden = !r.textContent.toLowerCase().includes(cari.value.toLowerCase()));
+      unduh.onclick = () => unduhCSV(t);
+      cetak.onclick = () => window.print();
+      w.before(bar);
+    });
+  }
+  new MutationObserver(rapikan).observe(document.querySelector('.main-wrap'), { childList: true, subtree: true });
+
+  /* ---------- Perbaikan bug ---------- */
+  // Tanggal memakai WIB, bukan UTC (sebelum jam 07.00 dulu terisi tanggal kemarin)
+  const absenSantri = pageAbsensi, absenGuru = pageAbsenGuru;
+  pageAbsensi = (box, tgl = hariIni(), kelas = '') => absenSantri(box, tgl, kelas);
+  pageAbsenGuru = (box, tgl = hariIni()) => absenGuru(box, tgl);
+  const isiTanggal = id => { if ($(id)) $(id).value = hariIni(); };
+  const langgar = pagePelanggaran, surat = pageSurat, kalender = pageKalender;
+  pagePelanggaran = async box => { await langgar(box); isiTanggal('plg-tgl'); };
+  pageSurat = async (box, f) => { await surat(box, f); isiTanggal('srt-tgl'); };
+  pageKalender = box => { kalender(box); isiTanggal('kal-tgl'); };
+
+  // Kata pencarian di Beranda sekarang benar-benar dipakai
+  let kata = '';
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'home-search') kata = e.target.value;
+    if (e.target.id === 'q-santri') pageSantri($('page-content'), e.target.value);
+  }, true);
+  const santri = pageSantri;
+  pageSantri = (box, q) => { const k = q ?? kata; kata = ''; return santri(box, k); };
+
+  // Pindah menu cepat: halaman lama tidak lagi menimpa halaman baru
+  const pindah = go;
+  go = page => {
+    const lama = $('page-content');
+    lama.replaceWith(lama.cloneNode(false));
+    return pindah(page);
+  };
+
+  // Chrome Android menolak new Notification() dan memunculkan error
+  const notif = kirimNotifBrowser;
+  kirimNotifBrowser = d => { try { notif(d); } catch (e) { console.warn(e); } };
+  addEventListener('unhandledrejection', e => toast(e.reason?.message || 'Gagal. Periksa koneksi lalu coba lagi.', true));
+
+  rapikan();
+})();
+
+/* ===== Fitur: data santri, tagihan, pembayaran, semua baris tampil ===== */
+(() => {
+  const $ = id => document.getElementById(id);
+  let santri = [], tagihan = [];
+  const apiLama = api;
+  api = async (aksi, token, ...r) => {
+    if (['ambilSantri', 'ambilTagihan', 'ambilNilai'].includes(aksi)) r[0] = { ...r[0], perPage: 5000 };
+    const res = await apiLama(aksi, token, ...r);
+    if (aksi === 'ambilSantri') santri = res.rows;
+    if (aksi === 'ambilTagihan') tagihan = res.rows;
+    return res;
+  };
+
+  const kolomAksi = (data, label, klik) => {
+    const t = document.querySelector('#page-content table');
+    if (!t || !data.length) return;
+    t.tHead.rows[0].insertAdjacentHTML('beforeend', '<th>Aksi</th>');
+    data.forEach((d, i) => {
+      const sel = t.tBodies[0].rows[i].insertCell();
+      if (!label(d)) return;
+      const b = Object.assign(document.createElement('button'), { className: 'btn btn-outline', textContent: label(d) });
+      b.onclick = () => klik(d);
+      sel.append(b);
+    });
+  };
+
+  const kirim = async (tombol, kerja, ulang) => {
+    tombol.disabled = true;
+    try { toast(await kerja()); await ulang($('page-content')); }
+    catch (e) { toast(e.message, true); }
+    finally { tombol.disabled = false; }
+  };
+
+  const kolom = [['NIS', 'NIS (kosong = otomatis)'], ['NAMA', 'Nama lengkap'], ['JK', 'L/P', ['L', 'P']],
+    ['TEMPAT_LAHIR', 'Tempat lahir'], ['TANGGAL_LAHIR', 'Tanggal lahir', 'date'], ['KELAS', 'Kelas'], ['KAMAR', 'Kamar'],
+    ['ALAMAT', 'Alamat'], ['WALI', 'Nama wali'], ['TELEPON', 'Telepon'], ['STATUS_SANTRI', 'Santri baru/lama', ['BARU', 'LAMA']],
+    ['STATUS', 'Status', ['AKTIF', 'NONAKTIF']]];
+  const isian = (id, label, tipe) => `<div class="form-group"><label>${label}</label>${Array.isArray(tipe)
+    ? `<select id="${id}" class="form-control">${tipe.map(o => `<option>${o}</option>`).join('')}</select>`
+    : `<input id="${id}" type="${tipe || 'text'}" class="form-control">`}</div>`;
+  const kartu = (judul, isi, tombol) => `<div class="card"><div class="card-head"><h3>${judul}</h3></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${isi}</div>
+    <button class="btn btn-primary" id="btn-kirim">${tombol}</button></div>`;
+
+  const santriLama = pageSantri;
+  pageSantri = async (box, q) => {
+    await santriLama(box, q);
+    if (!box.isConnected) return;
+    box.insertAdjacentHTML('afterbegin', kartu('Tambah atau edit santri', kolom.map(k => isian('s-' + k[0], k[1], k[2])).join(''), 'Simpan santri'));
+    kolomAksi(santri, () => 'Edit', d => {
+      kolom.forEach(([k]) => $('s-' + k).value = String(d[k] ?? '').slice(0, k === 'TANGGAL_LAHIR' ? 10 : 500));
+      $('s-NIS').readOnly = true;
+      scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    $('btn-kirim').onclick = e => {
+      const data = Object.fromEntries(kolom.map(([k]) => [k, $('s-' + k).value.trim()]));
+      if (!data.NAMA) return toast('Nama wajib diisi.', true);
+      kirim(e.target, async () => 'Tersimpan, NIS ' + (await api('simpanSantri', STATE.token, data)).nis, pageSantri);
+    };
+  };
+
+  const uangLama = pageKeuangan;
+  pageKeuangan = async box => {
+    await uangLama(box);
+    if (!box.isConnected || STATE.peran === 'WALISANTRI') return;
+    const bulan = ['Syawal', "Dzulqa'dah", 'Dzulhijjah', 'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', "Sya'ban", 'Ramadhan'];
+    box.insertAdjacentHTML('afterbegin', kartu('Buat tagihan',
+      isian('t-jenis', 'Jenis', ['SYAHRIYYAH', 'MAKAN']) + isian('t-tahap', 'Tahap (syahriyyah)', ['1', '2', '3']) +
+      isian('t-bulan', 'Bulan (uang makan)', bulan) + isian('t-kelas', 'Kelas (kosong = semua)'), 'Buat tagihan'));
+    kolomAksi(tagihan, d => d.SISA > 0 ? 'Bayar' : '', d => {
+      const n = prompt(`Pembayaran ${d.NAMA}, sisa Rp ${d.SISA.toLocaleString('id-ID')}. Nominal (angka saja):`, d.SISA);
+      if (n === null) return;
+      const jumlah = Number(n.replace(/\D/g, ''));
+      if (!jumlah || !confirm(`Simpan Rp ${jumlah.toLocaleString('id-ID')} untuk ${d.NAMA}?`)) return;
+      kirim($('btn-kirim'), async () => { await api('simpanPembayaran', STATE.token, { idTagihan: d.ID_TAGIHAN, jumlah }); return 'Pembayaran tersimpan.'; }, pageKeuangan);
+    });
+    $('btn-kirim').onclick = e => {
+      if (!confirm('Buat tagihan sekarang?')) return;
+      const kelas = $('t-kelas').value.trim();
+      kirim(e.target, async () => {
+        const r = await api('buatTagihan', STATE.token, { jenis: $('t-jenis').value, tahap: $('t-tahap').value, bulanHijri: $('t-bulan').value, target: kelas ? 'KELAS' : 'SEMUA', kelas });
+        return `${r.dibuat} tagihan dibuat, ${r.dilewati} dilewati.`;
+      }, pageKeuangan);
+    };
+  };
+
+  // Wali santri tidak memakai dashboard keuangan pondok
+  const berandaLama = pageDashboard;
+  pageDashboard = async box => {
+    if (STATE.peran !== 'WALISANTRI') return berandaLama(box);
+    box.innerHTML = '<div class="card"><h3>Assalamu\'alaikum</h3><p>Pilih menu Rekap Absensi, Rekap Nilai, Pelanggaran, atau Keuangan.</p></div>';
+  };
+})();
+
+</script>
 </body>
 </html>
