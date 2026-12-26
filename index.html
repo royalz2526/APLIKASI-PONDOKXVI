@@ -1,1911 +1,3165 @@
 <!DOCTYPE html>
+
 <html lang="id">
+
 <head>
+
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
   <title>PP Lirboyo XVI Cabang Mesuji</title>
-  <link rel="icon" href="./logo.png" />
+
+  <link rel="icon" href="./logo.jpg" />
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
   <style>
+
     :root {
+
       --navy-950: #081533;
+
       --navy-900: #0f2960;
+
       --navy-800: #183d8a;
+
       --blue-600: #2563eb;
+
       --blue-500: #3b82f6;
+
       --blue-soft: #eff6ff;
+
       --green-600: #059669;
+
       --red-600: #e11d48;
+
       --amber-500: #f59e0b;
+
       --purple-600: #7c3aed;
+
       --teal-600: #0d9488;
+
       --bg-page: #f1f5f9;
+
       --surface: #ffffff;
+
       --text-main: #0f172a;
+
       --text-muted: #64748b;
+
       --border: #e2e8f0;
+
       --radius-lg: 20px;
+
       --radius-md: 14px;
+
       --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+
     }
+
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
+
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
       background: var(--bg-page);
+
       color: var(--text-main);
+
       min-height: 100vh;
+
     }
+
+
 
     /* ================= LOGIN SCREEN ================= */
+
     #login-screen {
+
       min-height: 100vh;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       padding: 20px;
+
       background: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 100%);
+
     }
+
     .login-card {
+
       width: 100%;
+
       max-width: 900px;
+
       display: grid;
+
       grid-template-columns: 1fr 1fr;
+
       background: #fff;
+
       border-radius: 26px;
+
       overflow: hidden;
+
       box-shadow: 0 24px 60px rgba(11, 28, 63, 0.16);
+
     }
+
     .login-left { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; }
+
     .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+
     .login-brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 14px; background: #eff6ff; padding: 3px; }
+
     .login-brand-text h2 { font-size: 16px; font-weight: 800; color: var(--navy-900); }
+
     .login-brand-text p { font-size: 12px; color: var(--text-muted); }
+
     .login-left h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+
     .login-left .subtitle { font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5; }
+
     .form-group { margin-bottom: 14px; }
+
     .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--navy-900); margin-bottom: 6px; }
+
     .form-control {
+
       width: 100%;
+
       padding: 12px 14px;
+
       border: 1.5px solid var(--border);
+
       border-radius: 12px;
+
       font-size: 14px;
+
       outline: none;
+
       transition: .2s;
+
       background: #f8fafc;
+
     }
+
     .form-control:focus { border-color: var(--blue-600); background: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
     .btn-login {
+
       width: 100%;
+
       padding: 13px;
+
       border: none;
+
       border-radius: 999px;
+
       background: linear-gradient(135deg, var(--blue-600), var(--navy-900));
+
       color: #fff;
+
       font-size: 15px;
+
       font-weight: 700;
+
       cursor: pointer;
+
       margin-top: 8px;
+
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+
     }
+
     .login-error { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fee2e2; color: #991b1b; font-size: 13px; display: none; }
 
+
+
     .login-right {
+
       background: linear-gradient(160deg, #183d8a 0%, #081533 100%);
+
       color: #fff;
+
       padding: 40px 32px;
+
       display: flex;
+
       flex-direction: column;
+
       align-items: center;
+
       justify-content: center;
+
       text-align: center;
+
     }
+
     .clock-panel {
+
       width: 100%; max-width: 280px;
+
       background: rgba(255,255,255,0.08);
+
       border: 1px solid rgba(255,255,255,0.16);
+
       border-radius: 18px;
+
       padding: 20px;
+
       margin-bottom: 20px;
+
     }
+
     .clock-panel .lbl { font-size: 11px; letter-spacing: 1.4px; color: #cbd5e1; text-transform: uppercase; margin-bottom: 6px; }
+
     .clock-panel .time { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
     .clock-panel .date { font-size: 12.5px; color: #e2e8f0; margin-top: 6px; }
 
+
+
     /* ================= APP SHELL & SIDEBAR ================= */
+
     #app-shell { display: none; min-height: 100vh; }
+
     .sidebar {
+
       position: fixed;
+
       top: 0; left: 0; bottom: 0;
+
       width: 256px;
+
       background: linear-gradient(180deg, #0d2354 0%, #081533 100%);
+
       color: #fff;
+
       display: flex;
+
       flex-direction: column;
+
       z-index: 60;
+
       transition: transform .25s cubic-bezier(.4,0,.2,1);
+
     }
+
     .sidebar-head {
+
       display: flex; align-items: center; gap: 12px;
+
       padding: 18px 18px 16px;
+
       border-bottom: 1px solid rgba(255,255,255,0.08);
+
     }
+
     .sidebar-head img {
+
       width: 42px; height: 42px; border-radius: 50%;
+
       object-fit: cover; background: #fff; padding: 2px;
+
     }
+
     .sidebar-head h2 { font-size: 14.5px; font-weight: 800; letter-spacing: .2px; }
+
     .sidebar-head span { font-size: 11px; color: #93c5fd; }
 
+
+
     .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 12px; }
+
     .nav-group-label {
+
       font-size: 10px; font-weight: 700; letter-spacing: 1px;
+
       color: #64748b; text-transform: uppercase;
+
       padding: 12px 10px 6px;
+
     }
+
     .nav-btn {
+
       width: 100%; display: flex; align-items: center; justify-content: space-between;
+
       gap: 10px; padding: 10px 12px; margin-bottom: 3px;
+
       border: 1px solid transparent; border-radius: 12px;
+
       background: transparent; color: #dbeafe;
+
       font-size: 13.5px; font-weight: 500;
+
       cursor: pointer; text-align: left; transition: .15s;
+
     }
+
     .nav-btn-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
     .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; opacity: .9; }
+
     .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
     .nav-btn.active {
+
       background: rgba(255,255,255,0.14);
+
       border-color: rgba(255,255,255,0.14);
+
       color: #fff; font-weight: 700;
+
     }
+
     .nav-badge {
+
       background: rgba(255,255,255,0.14);
+
       color: #e0f2fe;
+
       font-size: 11px; font-weight: 700;
+
       padding: 2px 8px; border-radius: 999px;
+
       min-width: 26px; text-align: center;
+
     }
+
+
 
     .sidebar-foot { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+
     .btn-logout {
+
       width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+
       padding: 10px; border: 1px solid rgba(255,255,255,0.14);
+
       border-radius: 12px; background: rgba(255,255,255,0.06);
+
       color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+
     }
+
+
 
     /* ================= MAIN & TOPBAR ================= */
+
     .main-wrap { margin-left: 256px; min-height: 100vh; display: flex; flex-direction: column; }
+
     .topbar {
+
       background: linear-gradient(135deg, #0d2354 0%, #1d4ed8 100%);
+
       color: #fff;
+
       padding: 14px 20px 26px;
+
       display: flex;
+
       flex-direction: column;
+
       gap: 10px;
+
     }
+
     .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
     .icon-circle-btn {
+
       width: 38px; height: 38px; border-radius: 50%;
+
       border: none; background: rgba(255,255,255,0.16);
+
       color: #fff; display: inline-flex; align-items: center; justify-content: center;
+
       cursor: pointer; flex-shrink: 0; position: relative;
+
     }
+
     .btn-menu-mobile { display: none; }
+
     .topbar-left h1 { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
     .clock-pill {
+
       display: inline-flex; align-items: center; gap: 10px;
+
       background: rgba(255,255,255,0.16);
+
       border: 1px solid rgba(255,255,255,0.2);
+
       padding: 5px 14px; border-radius: 999px;
+
       font-size: 12px; font-weight: 600; width: fit-content;
+
     }
+
     .clock-pill strong { font-variant-numeric: tabular-nums; font-size: 12.5px; }
 
+
+
     /* OVERLAPPING SHEET BODY */
+
     .content {
+
       margin-top: -16px;
+
       background: var(--bg-page);
+
       border-radius: 22px 22px 0 0;
+
       padding: 18px 20px 88px;
+
       flex: 1;
+
       position: relative;
+
       z-index: 10;
+
     }
+
+
 
     /* ================= HOME ELEMENTS ================= */
+
     .greet-row {
+
       display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+
     }
+
     .greet-row img {
+
       width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+
       border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.08); background: #fff;
+
     }
+
     .greet-row .g-sub { font-size: 12px; color: var(--text-muted); }
+
     .greet-row .g-name { font-size: 16.5px; font-weight: 800; color: var(--text-main); }
 
+
+
     .search-action-row { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+
     .search-pill {
+
       flex: 1; display: flex; align-items: center; gap: 8px;
+
       background: #fff; border: 1.5px solid #e2e8f0;
+
       border-radius: 999px; padding: 10px 14px;
+
       box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+
     }
+
     .search-pill input {
+
       border: none; outline: none; width: 100%; font-size: 14px; background: transparent;
+
     }
+
     .btn-grid-blue {
+
       width: 46px; height: 46px; border-radius: 14px; border: none;
+
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
       color: #fff; display: inline-flex; align-items: center; justify-content: center;
+
       cursor: pointer; flex-shrink: 0;
+
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+
     }
+
+
 
     /* HORIZONTAL QUICK ICONS */
+
     .quick-strip {
+
       display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 12px;
+
       margin-bottom: 10px; scrollbar-width: none;
+
     }
+
     .quick-strip::-webkit-scrollbar { display: none; }
+
     .quick-item {
+
       display: flex; flex-direction: column; align-items: center; gap: 6px;
+
       min-width: 66px; background: none; border: none; cursor: pointer;
+
     }
+
     .quick-circle {
+
       width: 54px; height: 54px; border-radius: 50%;
+
       display: flex; align-items: center; justify-content: center;
+
       background: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+
       border: 1.5px solid transparent; transition: transform .15s;
+
     }
+
     .quick-item:active .quick-circle { transform: scale(0.94); }
+
     .quick-item span { font-size: 11.5px; font-weight: 600; color: #334155; text-align: center; }
 
+
+
     /* BANNER CARD */
+
     .hero-banner {
+
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+
       color: #fff; border-radius: 22px; padding: 20px 18px;
+
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
+
       margin-bottom: 18px; position: relative; overflow: hidden;
+
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+
     }
+
     .hero-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+
     .hero-banner p { font-size: 12.5px; color: #dbeafe; line-height: 1.45; margin-bottom: 14px; max-width: 240px; }
+
     .btn-white-pill {
+
       background: #fff; color: var(--blue-600); border: none;
+
       padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+
       cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
     }
+
     .hero-art {
+
       width: 78px; height: 78px; border-radius: 50%;
+
       background: rgba(255,255,255,0.16);
+
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+
     }
+
+
 
     .sec-head {
+
       display: flex; align-items: center; justify-content: space-between;
+
       margin: 6px 2px 12px;
+
     }
+
     .sec-head h3 { font-size: 15.5px; font-weight: 800; color: var(--navy-900); }
+
     .sec-head button {
+
       background: none; border: none; color: var(--blue-600);
+
       font-size: 12.5px; font-weight: 700; cursor: pointer;
+
     }
+
+
 
     /* STAT CARDS */
+
     .stat-grid {
+
       display: grid; grid-template-columns: repeat(4, 1fr);
+
       gap: 12px; margin-bottom: 18px;
+
     }
+
     .stat-card {
+
       color: #fff; border-radius: 20px; padding: 16px;
+
       position: relative; overflow: hidden;
+
       box-shadow: var(--shadow-card);
+
     }
+
     .stat-card.blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
+
     .stat-card.navy { background: linear-gradient(135deg, #0f2960, #081533); }
+
     .stat-card.red  { background: linear-gradient(135deg, #e11d48, #9f1239); }
+
     .stat-card.green{ background: linear-gradient(135deg, #059669, #065f46); }
+
     .stat-card .sc-title { font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; opacity: .9; }
+
     .stat-card .sc-val { font-size: 22px; font-weight: 800; margin: 8px 0 4px; }
+
     .stat-card .sc-sub { font-size: 11px; opacity: .85; }
+
     .stat-card .sc-icon {
+
       position: absolute; top: 12px; right: 12px;
+
       width: 30px; height: 30px; border-radius: 50%;
+
       background: rgba(255,255,255,0.18);
+
       display: flex; align-items: center; justify-content: center;
+
     }
+
+
 
     /* ================= CARDS & TABLES ================= */
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+
     .card {
+
       background: var(--surface); border-radius: 20px; padding: 18px;
+
       box-shadow: var(--shadow-card); border: 1px solid rgba(226,232,240,0.7);
+
       margin-bottom: 16px;
+
     }
+
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+
     .card-head h3 { font-size: 15px; font-weight: 800; color: var(--navy-900); }
+
     .card-head .sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+
     .btn {
+
       padding: 9px 14px; border: none; border-radius: 12px;
+
       font-size: 13px; font-weight: 600; cursor: pointer;
+
       display: inline-flex; align-items: center; gap: 6px;
+
     }
+
     .btn-primary { background: var(--blue-600); color: #fff; }
+
     .btn-success { background: var(--green-600); color: #fff; }
+
     .btn-danger { background: var(--red-600); color: #fff; }
+
     .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text-main); }
 
+
+
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
     th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+
     th { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); background: #f8fafc; font-weight: 700; }
+
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
+
     .badge.ok { background: #dcfce7; color: #166534; }
+
     .badge.warn { background: #fef3c7; color: #92400e; }
+
     .badge.bad { background: #fee2e2; color: #991b1b; }
+
     .pill { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e0e7ff; color: #1e40af; }
 
+
+
     /* ================= BOTTOM NAV BAR ================= */
+
     .bottom-nav {
+
       display: none;
+
       position: fixed; left: 0; right: 0; bottom: 0;
+
       height: 64px; background: #fff;
+
       box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+
       z-index: 45; align-items: center; justify-content: space-around;
+
       padding: 0 6px env(safe-area-inset-bottom);
+
     }
+
     .bnav-btn {
+
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+
       gap: 3px; background: none; border: none; color: #64748b;
+
       font-size: 10.5px; font-weight: 600; cursor: pointer; height: 100%;
+
     }
+
     .bnav-btn svg { width: 20px; height: 20px; }
+
     .bnav-btn.active { color: var(--blue-600); }
+
     .bnav-center {
+
       width: 54px; height: 54px; border-radius: 50%;
+
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
       color: #fff; border: 4px solid #fff;
+
       display: flex; align-items: center; justify-content: center;
+
       margin-top: -28px; cursor: pointer;
+
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+
     }
+
+
 
     /* ================= BOTTOM SHEET "SEMUA MENU" ================= */
+
     .sheet-overlay {
+
       display: none; position: fixed; inset: 0;
+
       background: rgba(8, 21, 51, 0.5); z-index: 80;
+
     }
+
     .sheet-overlay.open { display: block; }
+
     .bottom-sheet {
+
       position: fixed; left: 0; right: 0; bottom: 0;
+
       max-height: 86vh; background: #fff;
+
       border-radius: 26px 26px 0 0;
+
       z-index: 90; transform: translateY(105%);
+
       transition: transform .28s cubic-bezier(.32,.72,0,1);
+
       display: flex; flex-direction: column; overflow: hidden;
+
     }
+
     .bottom-sheet.open { transform: translateY(0); }
+
     .sheet-handle { width: 42px; height: 5px; border-radius: 99px; background: #cbd5e1; margin: 10px auto 6px; }
+
     .sheet-head {
+
       background: linear-gradient(135deg, #0d2354, #1d4ed8);
+
       color: #fff; padding: 12px 18px;
+
       display: flex; align-items: center; justify-content: space-between;
+
     }
+
     .sheet-head-left { display: flex; align-items: center; gap: 10px; }
+
     .sheet-head img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 2px; }
+
     .sheet-body { padding: 16px; overflow-y: auto; }
+
     .sheet-label { font-size: 12px; font-weight: 700; color: #475569; margin: 4px 0 10px; }
+
     .sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+
     .sheet-tile {
+
       background: #f8fafc; border: 1px solid #eef2f6;
+
       border-radius: 16px; padding: 12px 8px;
+
       display: flex; flex-direction: column; align-items: center; gap: 5px;
+
       cursor: pointer; text-align: center;
+
     }
+
     .sheet-tile:active { transform: scale(0.96); }
+
     .sheet-icon {
+
       width: 42px; height: 42px; border-radius: 50%;
+
       display: flex; align-items: center; justify-content: center;
+
     }
+
     .sheet-tile b { font-size: 11.5px; color: #0f172a; line-height: 1.2; }
+
     .sheet-tile span { font-size: 10.5px; color: #64748b; }
+
     .sheet-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+
     .sheet-pill {
+
       padding: 9px 6px; border-radius: 12px;
+
       border: 1.5px solid #e2e8f0; background: #fff;
+
       font-size: 11.5px; font-weight: 700; color: #334155; cursor: pointer;
+
     }
+
     .sheet-pill.active { border-color: var(--blue-600); color: var(--blue-600); background: #eff6ff; }
+
     .btn-sheet-logout {
+
       width: 100%; padding: 12px; border-radius: 14px;
+
       border: 1.5px solid #fecdd3; background: #fff1f2;
+
       color: #be123c; font-size: 13.5px; font-weight: 700; cursor: pointer;
+
     }
+
+
 
     /* ================= KALENDER & POPUP PENGINGAT H-7 ================= */
+
     .notif-badge {
+
       position: absolute; top: 3px; right: 3px;
+
       min-width: 17px; height: 17px; padding: 0 4px;
+
       border-radius: 999px; background: #ef4444; color: #fff;
+
       font-size: 10px; font-weight: 800;
+
       display: none; align-items: center; justify-content: center;
+
       border: 1.5px solid #1d4ed8;
+
     }
+
     .reminder-modal-overlay {
+
       display: none; position: fixed; inset: 0;
+
       background: rgba(8, 21, 51, 0.55); z-index: 110;
+
       align-items: center; justify-content: center; padding: 16px;
+
     }
+
     .reminder-modal-overlay.open { display: flex; }
+
     .reminder-modal {
+
       width: 100%; max-width: 420px; background: #fff;
+
       border-radius: 22px; overflow: hidden;
+
       box-shadow: 0 24px 50px rgba(8,21,51,0.28);
+
       animation: popIn .2s ease;
+
     }
+
     @keyframes popIn { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
     .rm-head {
+
       background: linear-gradient(135deg, #0d2354, #2563eb);
+
       color: #fff; padding: 16px 18px;
+
       display: flex; align-items: center; justify-content: space-between;
+
     }
+
     .rm-head h3 { font-size: 15.5px; font-weight: 800; }
+
     .rm-body { padding: 16px 18px; max-height: 60vh; overflow-y: auto; }
+
     .rm-item {
+
       border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;
+
       border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc;
+
     }
+
     .rm-item.urgent { border-left-color: #e11d48; background: #fff1f2; }
+
     .rm-item h4 { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+
     .rm-item p { font-size: 12.5px; color: #475569; margin-bottom: 4px; }
+
     .rm-item .rm-tag {
+
       display: inline-block; font-size: 11px; font-weight: 700;
+
       padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1d4ed8;
+
     }
+
     .rm-item.urgent .rm-tag { background: #fee2e2; color: #be123c; }
+
     .rm-foot {
+
       padding: 12px 18px; border-top: 1px solid #f1f5f9;
+
       display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+
     }
+
+
 
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 55; }
+
     .toast {
+
       position: fixed; bottom: 80px; right: 20px; left: 20px; max-width: 360px; margin: 0 auto;
+
       background: var(--navy-950); color: #fff;
+
       padding: 12px 16px; border-radius: 12px; text-align: center;
+
       font-size: 13px; font-weight: 600; z-index: 999; display: none;
+
     }
+
+
 
     /* ================= RESPONSIF TABLET & HP ================= */
+
     @media (max-width: 1100px) {
+
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
+
       .grid-2 { grid-template-columns: 1fr; }
+
     }
+
     @media (max-width: 820px) {
+
       .login-card { grid-template-columns: 1fr; border-radius: 22px; }
+
       .login-left { padding: 28px 22px; }
+
       .login-right { display: none; }
+
       .form-control { font-size: 16px; }
 
+
+
       .topbar {
+
         position: sticky;
+
         top: 0;
+
         z-index: 40;
+
       }
 
+
+
       .sidebar { transform: translateX(-100%); width: 270px; max-width: 82vw; }
+
       .sidebar.open { transform: translateX(0); }
+
       .sidebar-overlay.open { display: block; }
+
       .main-wrap { margin-left: 0; }
+
       .btn-menu-mobile { display: inline-flex; }
+
       .bottom-nav { display: flex; }
+
       .content { padding: 16px 14px 92px; }
 
+
+
       .card div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+
       .toolbar { flex-direction: column; align-items: stretch; }
+
       .toolbar .form-control, .toolbar .btn { width: 100%; max-width: 100% !important; justify-content: center; }
+
       .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
       .stat-card .sc-val { font-size: 18px; }
+
     }
-  
-    #greet-top .g-sub { font-size: 12px; color: #bfdbfe; }
-    #greet-top .g-name { font-size: 16.5px; font-weight: 800; }
-    .topbar-right .clock-pill { order: -1; }
-    @media (max-width: 600px) { #top-date { display: none; } .topbar-right .clock-pill { padding: 5px 9px; } }
+
   </style>
+
 </head>
+
 <body>
+
   <!-- ================= LOGIN SCREEN ================= -->
+
   <section id="login-screen">
+
     <div class="login-card">
+
       <div class="login-left">
+
         <div class="login-brand">
-          <img src="./logo.png" alt="Logo" onerror="this.style.display='none'" />
+
+          <img src="./logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+
           <div class="login-brand-text">
+
             <h2>PP LIRBOYO XVI</h2>
+
             <p>Cabang Mesuji, Lampung</p>
+
           </div>
+
         </div>
+
         <h1>Assalamu'alaikum</h1>
+
         <p class="subtitle">Masuk untuk mengelola System Data Pondok Pesantren Lirboyo XVI Cabang Mesuji.</p>
 
+
+
         <form id="form-login">
+
           <div class="form-group">
+
             <label>Username</label>
+
             <input type="text" id="login-user" class="form-control" placeholder="Masukkan username" required />
+
           </div>
+
           <div class="form-group">
+
             <label>Password</label>
+
             <input type="password" id="login-pass" class="form-control" placeholder="Masukkan password" required />
+
           </div>
+
           <button type="submit" id="btn-submit-login" class="btn-login">Masuk</button>
+
           <div id="login-error" class="login-error"></div>
+
         </form>
+
       </div>
+
+
 
       <div class="login-right">
+
         <div class="clock-panel">
+
           <div class="lbl">Waktu Sekarang (WIB)</div>
+
           <div class="time" id="login-clock">00:00:00</div>
+
           <div class="date" id="login-date">Memuat...</div>
+
         </div>
+
         <h3 style="font-size:19px;font-weight:800;">SYSTEM DATA PONDOK</h3>
+
         <p style="font-size:11.5px;color:#93c5fd;margin-top:4px;letter-spacing:1.5px;">TERPADU &amp; REAL-TIME</p>
+
       </div>
+
     </div>
+
   </section>
 
+
+
   <!-- ================= APP SHELL ================= -->
+
   <div id="app-shell">
+
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
 
+
+
     <aside class="sidebar" id="sidebar">
+
       <div class="sidebar-head">
-        <img src="./logo.png" alt="Logo" onerror="this.style.display='none'" />
+
+        <img src="./logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+
         <div>
+
           <h2>PP Lirboyo XVI</h2>
+
           <span>Cabang Mesuji</span>
+
         </div>
+
       </div>
+
       <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
       <div class="sidebar-foot">
+
         <button class="btn-logout" onclick="doLogout()">↩ Keluar</button>
+
       </div>
+
     </aside>
 
+
+
     <div class="main-wrap">
+
       <header class="topbar">
+
         <div class="topbar-row">
+
           <div class="topbar-left">
+
             <button class="icon-circle-btn btn-menu-mobile" onclick="toggleSidebar(true)">☰</button>
+
             <h1 id="page-title">Dashboard Pondok</h1>
+
           </div>
+
           <div class="topbar-right">
-        <div class="clock-pill">
-          <strong id="top-clock">00:00:00</strong>
-          <span id="top-date">Memuat tanggal...</span>
-        </div>
+
             <button class="icon-circle-btn" onclick="go('santri')" title="Cari Santri">🔍</button>
+
             <button class="icon-circle-btn" onclick="openReminderModal()" title="Pengingat Kalender Kerja">
+
               🔔<span class="notif-badge" id="notif-badge">0</span>
+
             </button>
+
           </div>
+
         </div>
-        <div id="greet-top"><div class="g-sub" id="greet-salam"></div><div class="g-name">PP Lirboyo XVI</div></div>
+
+        <div class="clock-pill">
+
+          <strong id="top-clock">00:00:00</strong>
+
+          <span id="top-date">Memuat tanggal...</span>
+
+        </div>
+
       </header>
 
+
+
       <main class="content" id="page-content"></main>
+
     </div>
+
+
 
     <!-- BOTTOM NAV -->
+
     <nav class="bottom-nav">
+
       <button class="bnav-btn active" id="bn-dashboard" onclick="go('dashboard')">
+
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+
         <span>Beranda</span>
+
       </button>
+
       <button class="bnav-btn" id="bn-absensi" onclick="go('absensi')">
+
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+
         <span>Absensi</span>
+
       </button>
+
       <button class="bnav-center" onclick="toggleSheet(true)" title="Semua Menu">
+
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+
       </button>
+
       <button class="bnav-btn" id="bn-keuangan" onclick="go('keuangan')">
+
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+
         <span>Keuangan</span>
+
       </button>
+
       <button class="bnav-btn" id="bn-pengaturan" onclick="go('pengaturan')">
+
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+
         <span>Atur</span>
+
       </button>
+
     </nav>
 
+
+
     <!-- BOTTOM SHEET "SEMUA MENU" -->
+
     <div class="sheet-overlay" id="sheet-overlay" onclick="toggleSheet(false)"></div>
+
     <div class="bottom-sheet" id="bottom-sheet">
+
       <div class="sheet-handle"></div>
+
       <div class="sheet-head">
+
         <div class="sheet-head-left">
-          <img src="./logo.png" alt="Logo" onerror="this.style.display='none'" />
+
+          <img src="./logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+
           <div>
+
             <div style="font-size:14px;font-weight:800;">PP LIRBOYO XVI</div>
+
             <div style="font-size:11px;color:#bfdbfe;" id="sheet-user">Admin</div>
+
           </div>
+
         </div>
+
         <button class="icon-circle-btn" onclick="toggleSheet(false)">✕</button>
+
       </div>
+
       <div class="sheet-body">
+
         <div class="sheet-label">Data &amp; Akademik</div>
+
         <div class="sheet-grid" id="sheet-grid"></div>
+
         <div class="sheet-label">Lainnya</div>
+
         <div class="sheet-pills">
+
           <button class="sheet-pill" onclick="toggleSheet(false);go('dashboard')">Beranda</button>
+
           <button class="sheet-pill" onclick="toggleSheet(false);go('kalender')">Kalender Kerja</button>
+
           <button class="sheet-pill" onclick="toggleSheet(false);go('surat')">Persuratan</button>
+
           <button class="sheet-pill" onclick="toggleSheet(false);go('pengguna')">Pengguna</button>
+
           <button class="sheet-pill" onclick="toggleSheet(false);go('pengaturan')">Pengaturan</button>
+
           <button class="sheet-pill" onclick="toggleSheet(false);go('log')">Log Sistem</button>
+
         </div>
+
         <button class="btn-sheet-logout" onclick="doLogout()">↩ Keluar Aplikasi</button>
+
       </div>
+
     </div>
+
   </div>
 
+
+
   <!-- POPUP PENGINGAT KALENDER KERJA (H-7) -->
+
   <div class="reminder-modal-overlay" id="reminder-overlay" onclick="if(event.target===this)closeReminderModal()">
+
     <div class="reminder-modal">
+
       <div class="rm-head">
+
         <h3>🔔 Pengingat Kalender Kerja</h3>
+
         <button class="icon-circle-btn" onclick="closeReminderModal()">✕</button>
+
       </div>
+
       <div class="rm-body" id="reminder-list"></div>
+
       <div class="rm-foot">
+
         <button class="btn btn-outline" onclick="aktifkanNotifHP()">Aktifkan Notif HP</button>
+
         <button class="btn btn-primary" onclick="closeReminderModal();go('kalender')">Buka Kalender</button>
+
       </div>
+
     </div>
+
   </div>
+
+
 
   <div class="toast" id="toast"></div>
 
+
+
   <script>
+
     const API_URL = 'https://script.google.com/macros/s/AKfycbx84UEuI3S7OoSbKf_kcYUtgwCztYtl3s3Ty7bFnp4ZX_F_kZWRi-FTHMFscDd-XW-Z/exec';
 
+
+
     const STATE = {
+
       token: localStorage.getItem('L16_TOKEN') || '',
+
       nama: localStorage.getItem('L16_NAMA') || '',
+
       peran: localStorage.getItem('L16_PERAN') || '',
+
       menu: JSON.parse(localStorage.getItem('L16_MENU') || '[]'),
+
       tahunAjaran: '1447/1448',
+
       page: 'dashboard',
+
       counts: {},
+
       charts: []
+
     };
+
+
 
     const MENU_CONFIG = [
+
       { group: 'Utama', items: [{ id: 'dashboard', label: 'Beranda', icon: 'home', color: '#eff6ff', ink: '#2563eb' }]},
+
       { group: 'Data & Akademik', items: [
+
         { id: 'santri', label: 'Data Santri', icon: 'users', color: '#fef9c3', ink: '#a16207' },
+
         { id: 'guru', label: 'Data Guru', icon: 'users', color: '#dcfce7', ink: '#15803d' },
+
         { id: 'mapel', label: 'Mata Pelajaran', icon: 'book', color: '#f3e8ff', ink: '#7e22ce' },
+
         { id: 'absensi', label: 'Absensi Santri', icon: 'check', color: '#dbeafe', ink: '#1d4ed8' },
+
         { id: 'absen_guru', label: 'Absensi Guru', icon: 'check', color: '#ccfbf1', ink: '#0f766e' },
+
         { id: 'rekap_absen', label: 'Rekap Absensi', icon: 'chart', color: '#e0e7ff', ink: '#4338ca' },
+
         { id: 'nilai', label: 'Input Nilai', icon: 'file', color: '#fce7f3', ink: '#be185d' },
+
         { id: 'rekap_nilai', label: 'Rekap Nilai', icon: 'chart', color: '#ede9fe', ink: '#6d28d9' },
+
         { id: 'pelanggaran', label: 'Pelanggaran', icon: 'alert', color: '#fee2e2', ink: '#b91c1c' }
+
       ]},
+
       { group: 'Administrasi', items: [
+
         { id: 'kalender', label: 'Kalender Kerja', icon: 'check', color: '#fef3c7', ink: '#b45309' },
+
         { id: 'keuangan', label: 'Keuangan & Kas', icon: 'wallet', color: '#dcfce7', ink: '#047857' },
+
         { id: 'surat', label: 'Persuratan', icon: 'file', color: '#e0f2fe', ink: '#0369a1' },
+
         { id: 'pengguna', label: 'Pengguna', icon: 'users', color: '#f1f5f9', ink: '#334155' },
+
         { id: 'pengaturan', label: 'Pengaturan', icon: 'settings', color: '#f1f5f9', ink: '#475569' },
+
         { id: 'log', label: 'Log Aktivitas', icon: 'file', color: '#f1f5f9', ink: '#64748b' }
+
       ]}
+
     ];
 
+
+
     const ICONS = {
+
       home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+
       users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+
       book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+
       check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+
       chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+
       file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+
       alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+
       wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+
       settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>'
+
     };
 
+
+
     const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+
+
     function getGreeting() {
+
       const h = new Date().getHours();
+
       if (h < 11) return 'Selamat pagi';
+
       if (h < 15) return 'Selamat siang';
+
       if (h < 18) return 'Selamat sore';
+
       return 'Selamat malam';
+
     }
+
+
 
     function toast(msg, err = false) {
+
       const el = document.getElementById('toast');
+
       el.textContent = msg;
+
       el.style.background = err ? '#991b1b' : '#081533';
+
       el.style.display = 'block';
+
       clearTimeout(window._toastTimer);
+
       window._toastTimer = setTimeout(() => el.style.display = 'none', 3200);
+
     }
+
+
 
     function updateClock() {
+
       const now = new Date();
+
       const t = now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false });
+
       const d = now.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
       ['login-clock','top-clock'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t; });
+
       ['login-date','top-date'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = d; });
+
     }
+
     setInterval(updateClock, 1000); updateClock();
 
+
+
     function toggleSidebar(open) {
+
       document.getElementById('sidebar').classList.toggle('open', open);
+
       document.getElementById('sidebar-overlay').classList.toggle('open', open);
+
     }
+
     function toggleSheet(open) {
+
       document.getElementById('bottom-sheet').classList.toggle('open', open);
+
       document.getElementById('sheet-overlay').classList.toggle('open', open);
+
       if (open) renderSheetGrid();
+
     }
+
+
 
     async function api(action, ...args) {
+
       const res = await fetch(API_URL, {
+
         method: 'POST',
+
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+
         body: JSON.stringify({ action, args })
+
       });
+
       const json = await res.json();
+
       if (!json.ok) {
+
         if (/sesi berakhir|login ulang/i.test(json.error || '')) doLogout(true);
+
         throw new Error(json.error || 'Terjadi kesalahan server.');
+
       }
+
       return json;
+
     }
+
+
 
     /* ================= AUTH ================= */
+
     document.getElementById('form-login').addEventListener('submit', async (e) => {
+
       e.preventDefault();
+
       const btn = document.getElementById('btn-submit-login');
+
       const errBox = document.getElementById('login-error');
+
       errBox.style.display = 'none'; btn.disabled = true; btn.textContent = 'Memproses...';
+
       try {
+
         const res = await api('login', document.getElementById('login-user').value.trim(), document.getElementById('login-pass').value);
+
         STATE.token = res.token; STATE.nama = res.nama; STATE.peran = res.peran; STATE.menu = res.menu || ['dashboard'];
+
         localStorage.setItem('L16_TOKEN', STATE.token); localStorage.setItem('L16_NAMA', STATE.nama);
+
         localStorage.setItem('L16_PERAN', STATE.peran); localStorage.setItem('L16_MENU', JSON.stringify(STATE.menu));
+
         enterApp();
+
       } catch (err) { errBox.textContent = err.message; errBox.style.display = 'block'; }
+
       finally { btn.disabled = false; btn.textContent = 'Masuk'; }
+
     });
 
+
+
     async function doLogout(silent = false) {
+
       try { if (STATE.token && !silent) await api('logout', STATE.token); } catch (e) {}
+
       ['L16_TOKEN','L16_NAMA','L16_PERAN','L16_MENU'].forEach(k => localStorage.removeItem(k));
+
       STATE.token = '';
+
       document.getElementById('app-shell').style.display = 'none';
+
       document.getElementById('login-screen').style.display = 'flex';
+
       toggleSheet(false); toggleSidebar(false);
+
     }
+
+
 
     function renderSidebar() {
+
       const nav = document.getElementById('sidebar-nav');
+
       let html = '';
+
       MENU_CONFIG.forEach(g => {
+
         const visible = g.items.filter(it => it.id === 'kalender' || STATE.menu.includes(it.id));
+
         if (!visible.length) return;
+
         html += `<div class="nav-group-label">${g.group}</div>`;
+
         visible.forEach(it => {
+
           const cnt = STATE.counts[it.id];
+
           html += `<button class="nav-btn ${STATE.page === it.id ? 'active' : ''}" onclick="go('${it.id}')">
+
             <span class="nav-btn-left">${ICONS[it.icon] || ''} <span>${it.label}</span></span>
+
             ${cnt !== undefined ? `<span class="nav-badge">${cnt}</span>` : ''}
+
           </button>`;
+
         });
+
       });
+
       nav.innerHTML = html;
+
     }
+
+
 
     function renderSheetGrid() {
+
       const box = document.getElementById('sheet-grid');
+
       const items = MENU_CONFIG[1].items.filter(it => STATE.menu.includes(it.id));
+
       box.innerHTML = items.map(it => {
+
         const cnt = STATE.counts[it.id] !== undefined ? STATE.counts[it.id] : 'Buka';
+
         return `<button class="sheet-tile" onclick="toggleSheet(false);go('${it.id}')">
+
           <div class="sheet-icon" style="background:${it.color};color:${it.ink};">${ICONS[it.icon]}</div>
+
           <b>${it.label.replace('Data ','').replace('Input ','')}</b>
+
           <span>${cnt}</span>
+
         </button>`;
+
       }).join('');
+
     }
 
+
+
     function enterApp() {
+
       document.getElementById('login-screen').style.display = 'none';
+
       document.getElementById('app-shell').style.display = 'block';
+
       document.getElementById('sheet-user').textContent = `${STATE.nama} (${STATE.peran})`;
+
       STATE.counts.kalender = getAgenda().length;
+
       renderSidebar();
+
       go('dashboard');
+
       cekPengingatKalender(true);
+
     }
+
+
 
     function destroyCharts() { STATE.charts.forEach(c => { try { c.destroy(); } catch (e) {} }); STATE.charts = []; }
 
+
+
     /* ================= ROUTER ================= */
+
     async function go(page) {
+
       STATE.page = page;
+
       toggleSidebar(false);
+
       destroyCharts();
+
       renderSidebar();
+
       document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+
       const bn = document.getElementById('bn-' + page);
+
       if (bn) bn.classList.add('active');
 
+
+
       const box = document.getElementById('page-content');
+
       box.innerHTML = `<div class="card"><p style="color:var(--text-muted)">Memuat data...</p></div>`;
 
+
+
       const titles = {
+
         dashboard: 'Dashboard Pondok', santri: 'Data Santri', guru: 'Data Guru',
+
         mapel: 'Mata Pelajaran', absensi: 'Absensi Santri', absen_guru: 'Absensi Guru',
+
         rekap_absen: 'Rekap Absensi', nilai: 'Input Nilai', rekap_nilai: 'Rekap Nilai',
+
         pelanggaran: 'Pelanggaran', kalender: 'Kalender Kerja', keuangan: 'Keuangan & Kas',
+
         surat: 'Persuratan', pengguna: 'Pengguna', pengaturan: 'Pengaturan', log: 'Log Aktivitas'
+
       };
+
       document.getElementById('page-title').textContent = titles[page] || page;
-      document.getElementById('greet-top').style.display = page === 'dashboard' ? '' : 'none';
-      document.getElementById('greet-salam').textContent = getGreeting();
+
+
 
       try {
+
         if (page === 'dashboard') await pageDashboard(box);
+
         else if (page === 'santri') await pageSantri(box);
+
         else if (page === 'guru') await pageGuru(box);
+
         else if (page === 'mapel') await pageMapel(box);
+
         else if (page === 'absensi') await pageAbsensi(box);
+
         else if (page === 'absen_guru') await pageAbsenGuru(box);
+
         else if (page === 'nilai') await pageNilai(box);
+
         else if (page === 'keuangan') await pageKeuangan(box);
+
         else if (page === 'pelanggaran') await pagePelanggaran(box);
+
         else if (page === 'kalender') pageKalender(box);
+
         else if (page === 'rekap_absen') await pageRekapAbsen(box);
+
         else if (page === 'rekap_nilai') await pageRekapNilai(box);
+
         else if (page === 'surat') await pageSurat(box);
+
         else if (page === 'pengguna') await pagePengguna(box);
+
         else if (page === 'pengaturan') await pagePengaturan(box);
+
         else if (page === 'log') await pageLog(box);
+
       } catch (err) {
+
         box.innerHTML = `<div class="card"><h3 style="color:#991b1b">Gagal memuat data</h3><p style="margin-top:6px;">${esc(err.message)}</p></div>`;
+
       }
+
     }
+
+
 
     /* ================= DASHBOARD ================= */
+
     async function pageDashboard(box) {
+
       const res = await api('statistikDashboard', STATE.token);
+
       const s = res.stat;
+
       STATE.tahunAjaran = res.tahunAjaran || STATE.tahunAjaran;
+
       STATE.counts.santri = s.santri || 0;
+
       renderSidebar();
+
+
 
       const totalTunggakan = (s.tunggakanMakan || 0) + (s.tunggakanSyahriyyah || 0);
+
       const totalSaldo = (s.saldoMakan || 0) + (s.saldoSyahriyyah || 0) + (s.saldoTabungan || 0);
+
       const persenHadir = s.tercatatHariIni > 0 ? Math.round((s.hadirHariIni / s.tercatatHariIni) * 100) : 0;
 
+
+
       const quickItems = [
+
         { id: 'santri', label: 'Santri', bg: '#fef9c3', ink: '#a16207', icon: 'users' },
+
         { id: 'guru', label: 'Guru', bg: '#dcfce7', ink: '#15803d', icon: 'users' },
+
         { id: 'mapel', label: 'Mapel', bg: '#f3e8ff', ink: '#7e22ce', icon: 'book' },
+
         { id: 'absensi', label: 'Absensi', bg: '#dbeafe', ink: '#1d4ed8', icon: 'check' },
+
         { id: 'kalender', label: 'Kalender', bg: '#fef3c7', ink: '#b45309', icon: 'check' },
+
         { id: 'nilai', label: 'Nilai', bg: '#fce7f3', ink: '#be185d', icon: 'file' },
+
         { id: 'keuangan', label: 'Kas', bg: '#ccfbf1', ink: '#0f766e', icon: 'wallet' },
+
         { id: 'surat', label: 'Surat', bg: '#e0f2fe', ink: '#0369a1', icon: 'file' }
+
       ];
 
+
+
       box.innerHTML = `
+
+        <div class="greet-row">
+
+          <img src="./logo.jpg" alt="Logo" onerror="this.style.display='none'" />
+
+          <div>
+
+            <div class="g-sub">${getGreeting()}</div>
+
+            <div class="g-name">PP Lirboyo XVI</div>
+
+          </div>
+
+        </div>
+
+
 
         <div class="search-action-row">
+
           <div class="search-pill">
+
             <span>🔍</span>
+
             <input type="text" id="home-search" placeholder="Cari nama, NIS, atau kelas..." onkeydown="if(event.key==='Enter')go('santri')" />
+
           </div>
+
           <button class="btn-grid-blue" onclick="toggleSheet(true)" title="Semua Menu">
+
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+
           </button>
+
         </div>
+
+
 
         <div class="quick-strip">
+
           ${quickItems.map(q => `
+
             <button class="quick-item" onclick="go('${q.id}')">
+
               <div class="quick-circle" style="background:${q.bg};color:${q.ink};">${ICONS[q.icon]}</div>
+
               <span>${q.label}</span>
+
             </button>`).join('')}
+
         </div>
+
+
 
         <div class="hero-banner">
+
           <div>
+
             <h3>Catat absensi hari ini</h3>
+
             <p>Isi kehadiran santri &amp; guru dengan cepat, otomatis tersimpan ke Google Sheets.</p>
+
             <button class="btn-white-pill" onclick="go('absensi')">Buka Form Absensi</button>
+
           </div>
+
           <div class="hero-art">${ICONS.check}</div>
+
         </div>
+
+
 
         <div class="sec-head">
+
           <h3>Ringkasan data</h3>
+
           <button onclick="toggleSheet(true)">Semua menu</button>
+
         </div>
+
+
 
         <div class="stat-grid">
+
           <div class="stat-card blue" onclick="go('santri')" style="cursor:pointer">
+
             <div class="sc-title">Total Santri</div>
+
             <div class="sc-val">${Number(s.santri || 0).toLocaleString('id-ID')}</div>
+
             <div class="sc-sub">TA ${esc(STATE.tahunAjaran)}</div>
+
             <div class="sc-icon">${ICONS.users}</div>
+
           </div>
+
           <div class="stat-card navy" onclick="go('absensi')" style="cursor:pointer">
+
             <div class="sc-title">Kehadiran</div>
+
             <div class="sc-val">${persenHadir}%</div>
+
             <div class="sc-sub">${s.hadirHariIni}/${s.tercatatHariIni} hari ini</div>
+
             <div class="sc-icon">${ICONS.check}</div>
+
           </div>
+
           <div class="stat-card red" onclick="go('keuangan')" style="cursor:pointer">
+
             <div class="sc-title">Tunggakan</div>
+
             <div class="sc-val" style="font-size:17px">${rp(totalTunggakan)}</div>
+
             <div class="sc-sub">Makan &amp; Syahriyyah</div>
+
             <div class="sc-icon">${ICONS.alert}</div>
+
           </div>
+
           <div class="stat-card green" onclick="go('keuangan')" style="cursor:pointer">
+
             <div class="sc-title">Saldo Kas</div>
+
             <div class="sc-val" style="font-size:17px">${rp(totalSaldo)}</div>
+
             <div class="sc-sub">Total aktif</div>
+
             <div class="sc-icon">${ICONS.wallet}</div>
+
           </div>
+
         </div>
+
+
 
         <div class="grid-2">
+
           <div class="card">
+
             <div class="card-head"><h3>Distribusi Saldo Kas</h3><span class="pill">${rp(totalSaldo)}</span></div>
+
             <div style="height:230px;position:relative;"><canvas id="chart-kas"></canvas></div>
+
           </div>
+
           <div class="card">
+
             <div class="card-head"><h3>Pemasukan Bulanan</h3><span class="pill">TA ${esc(STATE.tahunAjaran)}</span></div>
+
             <div style="height:230px;position:relative;"><canvas id="chart-bulan"></canvas></div>
+
           </div>
+
         </div>`;
+
+
 
       STATE.charts.push(new Chart(document.getElementById('chart-kas'), {
+
         type: 'doughnut',
+
         data: {
+
           labels: ['Uang Makan', 'Syahriyyah', 'Tabungan'],
+
           datasets: [{ data: [Math.max(0, s.saldoMakan), Math.max(0, s.saldoSyahriyyah), Math.max(0, s.saldoTabungan)], backgroundColor: ['#2563eb', '#059669', '#0f2960'], borderWidth: 0 }]
+
         },
+
         options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+
       }));
+
+
 
       const gk = res.grafikKeuangan || [];
+
       STATE.charts.push(new Chart(document.getElementById('chart-bulan'), {
+
         type: 'bar',
+
         data: {
+
           labels: gk.map(x => x.bulan.slice(0, 5)),
+
           datasets: [
+
             { label: 'Makan', data: gk.map(x => x.makan), backgroundColor: '#2563eb', borderRadius: 6 },
+
             { label: 'Syahriyyah', data: gk.map(x => x.syahriyyah), backgroundColor: '#059669', borderRadius: 6 }
+
           ]
+
         },
+
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+
       }));
+
     }
+
+
 
     /* ================= HALAMAN SANTRI ================= */
+
     async function pageSantri(box, search = '') {
+
       const res = await api('ambilSantri', STATE.token, { search, perPage: 30, page: 1 });
+
       STATE.counts.santri = res.total; renderSidebar();
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><div><h3>Daftar Santri</h3><div class="sub">Total ${res.total} santri</div></div></div>
+
         <div class="toolbar">
+
           <input type="text" id="q-santri" class="form-control" style="max-width:260px" placeholder="Cari nama, NIS, kelas..." value="${esc(search)}" />
+
           <button class="btn btn-primary" onclick="pageSantri(document.getElementById('page-content'), document.getElementById('q-santri').value)">Cari</button>
+
         </div>
+
         <div class="table-wrap"><table>
+
           <thead><tr><th>NIS</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>Kamar</th><th>Wali</th><th>Status</th></tr></thead>
+
           <tbody>${res.rows.map(r => `<tr><td><b>${esc(r.NIS)}</b></td><td>${esc(r.NAMA)}</td><td>${esc(r.JK)}</td><td>${esc(r.KELAS)}</td><td>${esc(r.KAMAR || '-')}</td><td>${esc(r.WALI || '-')}</td><td><span class="badge ${String(r.STATUS).toUpperCase()==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada data.</td></tr>'}</tbody>
+
         </table></div></div>`;
+
     }
+
+
 
     /* ================= HALAMAN GURU ================= */
+
     async function pageGuru(box) {
+
       const res = await api('ambilGuru', STATE.token);
+
       STATE.counts.guru = res.rows.length; renderSidebar();
+
       box.innerHTML = `
+
         <div class="card">
+
           <div class="card-head"><div><h3>Tambah / Edit Data Guru</h3><div class="sub">Kosongkan ID untuk menambah baru</div></div></div>
+
           <input type="hidden" id="gr-id" />
+
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+
             <div class="form-group" style="margin:0"><label>Nama Lengkap *</label><input id="gr-nama" class="form-control" placeholder="Nama ustadz / guru" /></div>
+
             <div class="form-group" style="margin:0"><label>Mapel Ampuan</label><input id="gr-mapel" class="form-control" placeholder="cth: Fiqih" /></div>
+
             <div class="form-group" style="margin:0"><label>No. Telepon</label><input id="gr-telp" class="form-control" placeholder="08xxxxxxxxxx" /></div>
+
             <div class="form-group" style="margin:0"><label>Status</label><select id="gr-status" class="form-control"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select></div>
+
           </div>
+
           <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+
             <button class="btn btn-primary" onclick="saveGuru()">Simpan Guru</button>
+
             <button class="btn btn-outline" onclick="pageGuru(document.getElementById('page-content'))">Reset</button>
+
           </div>
+
         </div>
+
         <div class="card">
+
           <div class="card-head"><div><h3>Daftar Guru / Ustadz</h3><div class="sub">Total ${res.rows.length} guru</div></div></div>
+
           <div class="table-wrap"><table>
+
             <thead><tr><th>ID</th><th>Nama</th><th>Mapel</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr></thead>
+
             <tbody>${res.rows.map(r => `<tr><td><b>${esc(r.ID_GURU)}</b></td><td>${esc(r.NAMA)}</td><td>${esc(r.MAPEL||'-')}</td><td>${esc(r.TELEPON||'-')}</td><td><span class="badge ${r.STATUS==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
+
               <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormGuru('${esc(r.ID_GURU)}','${esc(r.NAMA)}','${esc(r.MAPEL||'')}','${esc(r.TELEPON||'')}','${esc(r.STATUS||'AKTIF')}')">Edit</button>
+
               ${r.STATUS==='AKTIF'?`<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delGuru('${esc(r.ID_GURU)}')">Nonaktif</button>`:''}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada data guru.</td></tr>'}</tbody>
+
           </table></div></div>`;
+
     }
+
     function isiFormGuru(id, nama, mapel, telp, status) {
+
       document.getElementById('gr-id').value = id; document.getElementById('gr-nama').value = nama;
+
       document.getElementById('gr-mapel').value = mapel; document.getElementById('gr-telp').value = telp;
+
       document.getElementById('gr-status').value = status; window.scrollTo({ top: 0, behavior: 'smooth' });
+
     }
+
     async function saveGuru() {
+
       const NAMA = document.getElementById('gr-nama').value.trim();
+
       if (!NAMA) return toast('Nama guru wajib diisi.', true);
+
       try {
+
         await api('simpanGuru', STATE.token, { ID_GURU: document.getElementById('gr-id').value.trim(), NAMA, MAPEL: document.getElementById('gr-mapel').value.trim(), TELEPON: document.getElementById('gr-telp').value.trim(), STATUS: document.getElementById('gr-status').value });
+
         toast('Data guru disimpan.'); pageGuru(document.getElementById('page-content'));
+
       } catch (e) { toast(e.message, true); }
+
     }
+
     async function delGuru(id) {
+
       if (!confirm('Nonaktifkan guru ' + id + '?')) return;
+
       try { await api('hapusGuru', STATE.token, id); toast('Guru dinonaktifkan.'); pageGuru(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     /* ================= HALAMAN MATA PELAJARAN ================= */
+
     async function pageMapel(box) {
+
       const res = await api('ambilMapel', STATE.token);
+
       STATE.counts.mapel = res.rows.length; renderSidebar();
+
       box.innerHTML = `
+
         <div class="card">
+
           <div class="card-head"><div><h3>Tambah / Edit Mata Pelajaran</h3></div></div>
+
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;">
+
             <div class="form-group" style="margin:0"><label>Kode Mapel *</label><input id="mp-kode" class="form-control" placeholder="FIQ01" /></div>
+
             <div class="form-group" style="margin:0"><label>Nama Mapel *</label><input id="mp-nama" class="form-control" placeholder="Fiqih" /></div>
+
             <div class="form-group" style="margin:0"><label>Kelas</label><input id="mp-kelas" class="form-control" placeholder="3,4" /></div>
+
             <div class="form-group" style="margin:0"><label>Keterangan</label><input id="mp-ket" class="form-control" placeholder="Opsional" /></div>
+
             <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="saveMapel()">Simpan</button>
+
           </div>
+
         </div>
+
         <div class="card">
+
           <div class="card-head"><div><h3>Daftar Mata Pelajaran</h3><div class="sub">Total ${res.rows.length} mapel</div></div></div>
+
           <div class="table-wrap"><table>
+
             <thead><tr><th>Kode</th><th>Nama Mapel</th><th>Kelas</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+
             <tbody>${res.rows.map(r => {
+
               const kd = r.KODE || r.KODE_MAPEL || '', nm = r.NAMA || r.NAMA_MAPEL || '';
+
               return `<tr><td><b>${esc(kd)}</b></td><td>${esc(nm)}</td><td>${esc(r.KELAS||'-')}</td><td>${esc(r.KETERANGAN||'-')}</td>
+
                 <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormMapel('${esc(kd)}','${esc(nm)}','${esc(r.KELAS||'')}','${esc(r.KETERANGAN||'')}')">Edit</button>
+
                 <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delMapel('${esc(kd)}')">Hapus</button></td></tr>`;
+
             }).join('') || '<tr><td colspan="5" style="text-align:center">Belum ada data mapel.</td></tr>'}</tbody>
+
           </table></div></div>`;
+
     }
+
     function isiFormMapel(kd, nm, kls, ket) {
+
       document.getElementById('mp-kode').value = kd; document.getElementById('mp-nama').value = nm;
+
       document.getElementById('mp-kelas').value = kls; document.getElementById('mp-ket').value = ket;
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
     }
+
     async function saveMapel() {
+
       const KODE = document.getElementById('mp-kode').value.trim(), NAMA = document.getElementById('mp-nama').value.trim();
+
       if (!KODE || !NAMA) return toast('Kode dan nama wajib diisi.', true);
+
       try { await api('simpanMapel', STATE.token, { KODE, NAMA, KELAS: document.getElementById('mp-kelas').value.trim(), KETERANGAN: document.getElementById('mp-ket').value.trim() }); toast('Mapel disimpan.'); pageMapel(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
     async function delMapel(kd) {
+
       if (!confirm('Hapus mapel ' + kd + '?')) return;
+
       try { await api('hapusMapel', STATE.token, kd); toast('Mapel dihapus.'); pageMapel(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     /* ================= ABSENSI SANTRI & GURU ================= */
+
     async function pageAbsensi(box, tanggal = new Date().toISOString().slice(0,10), kelas = '') {
+
       const [klsRes, absRes] = await Promise.all([api('ambilDaftarKelas', STATE.token), api('ambilAbsensiHarian', STATE.token, { tanggal, kelas })]);
+
       const kelasOpts = (klsRes.kelas || []).map(k => `<option value="${esc(k)}" ${String(kelas)===String(k)?'selected':''}>Kelas ${esc(k)}</option>`).join('');
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><div><h3>Absensi Santri</h3><div class="sub">${esc(absRes.tanggal)} (${absRes.rows.length} santri)</div></div><button class="btn btn-success" onclick="saveAbsensiSantri('${esc(absRes.tanggal)}')">Simpan</button></div>
+
         <div class="toolbar">
+
           <input type="date" id="abs-tgl" class="form-control" style="max-width:170px" value="${esc(absRes.tanggal)}" />
+
           <select id="abs-kelas" class="form-control" style="max-width:170px"><option value="">Semua Kelas</option>${kelasOpts}</select>
+
           <button class="btn btn-primary" onclick="pageAbsensi(document.getElementById('page-content'), document.getElementById('abs-tgl').value, document.getElementById('abs-kelas').value)">Tampilkan</button>
+
           <button class="btn btn-outline" onclick="document.querySelectorAll('#tbody-abs-santri .abs-st').forEach(el=>el.value='H')">Semua Hadir</button>
+
         </div>
+
         <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Status</th><th>Ket</th></tr></thead>
+
         <tbody id="tbody-abs-santri">${absRes.rows.map(r => `<tr data-nis="${esc(r.nis)}" data-nama="${esc(r.nama)}"><td><b>${esc(r.nis)}</b></td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td>
+
           <td><select class="form-control abs-st" style="padding:6px;min-width:95px"><option value="" ${!r.status?'selected':''}>- Pilih -</option><option value="H" ${r.status==='H'?'selected':''}>H</option><option value="S" ${r.status==='S'?'selected':''}>S</option><option value="I" ${r.status==='I'?'selected':''}>I</option><option value="A" ${r.status==='A'?'selected':''}>A</option></select></td>
+
           <td><input class="form-control abs-ket" style="padding:6px;min-width:130px" value="${esc(r.ket||'')}" placeholder="Opsional" /></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center">Tidak ada data.</td></tr>'}</tbody></table></div></div>`;
+
     }
+
     async function saveAbsensiSantri(tanggal) {
+
       const records = [];
+
       document.querySelectorAll('#tbody-abs-santri tr[data-nis]').forEach(tr => {
+
         const status = tr.querySelector('.abs-st').value; if (!status) return;
+
         records.push({ nis: tr.getAttribute('data-nis'), nama: tr.getAttribute('data-nama'), status, ket: tr.querySelector('.abs-ket').value.trim() });
+
       });
+
       if (!records.length) return toast('Pilih status minimal satu santri.', true);
+
       try { const res = await api('simpanAbsensi', STATE.token, tanggal, records); toast(`Tersimpan (${res.tersimpan} santri).`); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     async function pageAbsenGuru(box, tanggal = new Date().toISOString().slice(0,10)) {
+
       const res = await api('ambilAbsensiGuru', STATE.token, { tanggal });
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><div><h3>Absensi Guru</h3><div class="sub">${esc(res.tanggal)} (${res.rows.length} guru)</div></div><button class="btn btn-success" onclick="saveAbsensiGuru('${esc(res.tanggal)}')">Simpan</button></div>
+
         <div class="toolbar">
+
           <input type="date" id="abg-tgl" class="form-control" style="max-width:170px" value="${esc(res.tanggal)}" />
+
           <button class="btn btn-primary" onclick="pageAbsenGuru(document.getElementById('page-content'), document.getElementById('abg-tgl').value)">Tampilkan</button>
+
           <button class="btn btn-outline" onclick="document.querySelectorAll('#tbody-abs-guru .abg-st').forEach(el=>el.value='H')">Semua Hadir</button>
+
         </div>
+
         <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama</th><th>Status</th><th>Ket</th></tr></thead>
+
         <tbody id="tbody-abs-guru">${res.rows.map(r => `<tr data-id="${esc(r.id)}" data-nama="${esc(r.nama)}"><td><b>${esc(r.id)}</b></td><td>${esc(r.nama)}</td>
+
           <td><select class="form-control abg-st" style="padding:6px;min-width:95px"><option value="" ${!r.status?'selected':''}>- Pilih -</option><option value="H" ${r.status==='H'?'selected':''}>H</option><option value="S" ${r.status==='S'?'selected':''}>S</option><option value="I" ${r.status==='I'?'selected':''}>I</option><option value="A" ${r.status==='A'?'selected':''}>A</option></select></td>
+
           <td><input class="form-control abg-ket" style="padding:6px;min-width:130px" value="${esc(r.ket||'')}" placeholder="Opsional" /></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center">Belum ada guru aktif.</td></tr>'}</tbody></table></div></div>`;
-    }
-    async function saveAbsensiGuru(tanggal) {
-      const records = [];
-      document.querySelectorAll('#tbody-abs-guru tr[data-id]').forEach(tr => {
-        const status = tr.querySelector('.abg-st').value; if (!status) return;
-        records.push({ id: tr.getAttribute('data-id'), nama: tr.getAttribute('data-nama'), status, ket: tr.querySelector('.abg-ket').value.trim() });
-      });
-      if (!records.length) return toast('Pilih status minimal satu guru.', true);
-      try { const res = await api('simpanAbsensiGuru', STATE.token, tanggal, records); toast(`Tersimpan (${res.tersimpan} guru).`); } catch (e) { toast(e.message, true); }
+
     }
 
-    /* ================= NILAI, KEUANGAN, PELANGGARAN ================= */
+    async function saveAbsensiGuru(tanggal) {
+
+      const records = [];
+
+      document.querySelectorAll('#tbody-abs-guru tr[data-id]').forEach(tr => {
+
+        const status = tr.querySelector('.abg-st').value; if (!status) return;
+
+        records.push({ id: tr.getAttribute('data-id'), nama: tr.getAttribute('data-nama'), status, ket: tr.querySelector('.abg-ket').value.trim() });
+
+      });
+
+      if (!records.length) return toast('Pilih status minimal satu guru.', true);
+
+      try { const res = await api('simpanAbsensiGuru', STATE.token, tanggal, records); toast(`Tersimpan (${res.tersimpan} guru).`); } catch (e) { toast(e.message, true); }
+
+    }
+
+
+
+    /* ================= NILAI, KEUANGAN (+ WA), PELANGGARAN ================= */
+
     async function pageNilai(box) {
+
       const [mapelRes, nilaiRes] = await Promise.all([api('ambilMapel', STATE.token), api('ambilNilai', STATE.token, { perPage: 30, page: 1 })]);
+
       const opts = (mapelRes.rows || []).map(m => `<option value="${esc(m.KODE||m.KODE_MAPEL||'')}">${esc(m.KODE||m.KODE_MAPEL||'')} - ${esc(m.NAMA||m.NAMA_MAPEL||'')}</option>`).join('');
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><div><h3>Input Nilai Santri</h3></div></div>
+
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;">
+
           <div class="form-group" style="margin:0"><label>NIS *</label><input id="nl-nis" class="form-control" placeholder="L1626001" /></div>
+
           <div class="form-group" style="margin:0"><label>Mapel *</label><select id="nl-mapel" class="form-control">${opts || '<option value="">(Kosong)</option>'}</select></div>
+
           <div class="form-group" style="margin:0"><label>Jenis</label><select id="nl-jenis" class="form-control"><option value="UH">UH</option><option value="UTS">UTS</option><option value="UAS">UAS</option></select></div>
+
           <div class="form-group" style="margin:0"><label>Sem</label><select id="nl-sem" class="form-control"><option value="1">1</option><option value="2">2</option></select></div>
+
           <div class="form-group" style="margin:0"><label>Nilai *</label><input id="nl-val" type="number" min="0" max="100" class="form-control" placeholder="85" /></div>
+
           <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="saveNilaiSingle()">Simpan</button>
+
         </div></div>
+
         <div class="card"><div class="card-head"><h3>Daftar Nilai</h3></div>
+
         <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Mapel</th><th>Jenis</th><th>Sem</th><th>Nilai</th></tr></thead>
+
         <tbody>${nilaiRes.rows.map(r => `<tr><td>${esc(r.NIS)}</td><td><b>${esc(r.NAMA)}</b></td><td>${esc(r.KODE_MAPEL)}</td><td>${esc(r.JENIS)}</td><td>${esc(r.SEMESTER)}</td><td><b>${esc(r.NILAI)}</b></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada nilai.</td></tr>'}</tbody></table></div></div>`;
+
     }
+
     async function saveNilaiSingle() {
+
       const NIS = document.getElementById('nl-nis').value.trim(), KODE_MAPEL = document.getElementById('nl-mapel').value, NILAI = Number(document.getElementById('nl-val').value);
+
       if (!NIS || !KODE_MAPEL || isNaN(NILAI) || NILAI < 0 || NILAI > 100) return toast('Lengkapi NIS, Mapel, dan Nilai 0-100.', true);
+
       try { await api('simpanNilai', STATE.token, [{ NIS, KODE_MAPEL, JENIS: document.getElementById('nl-jenis').value, SEMESTER: document.getElementById('nl-sem').value, TAHUN_AJARAN: STATE.tahunAjaran, NILAI }]); toast('Nilai tersimpan.'); pageNilai(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     async function pageKeuangan(box) {
+
       const res = await api('ambilTagihan', STATE.token, { perPage: 25, page: 1 });
+
       const rk = res.ringkasan || {};
+
       box.innerHTML = `<div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+
         <div class="stat-card navy"><div class="sc-title">Tagihan</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
+
         <div class="stat-card green"><div class="sc-title">Terbayar</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
+
         <div class="stat-card red"><div class="sc-title">Tunggakan</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
+
       </div>
+
       <div class="card"><div class="card-head"><h3>Daftar Tagihan</h3></div>
-      <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Sisa</th><th>Status</th></tr></thead>
-      <tbody>${res.rows.map(r => `<tr><td>${esc(r.NIS)}</td><td><b>${esc(r.NAMA)}</b></td><td>${esc(r.JENIS)}</td><td>${esc(r.PERIODE)}</td><td>${rp(r.JUMLAH)}</td><td>${rp(r.SISA)}</td><td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada tagihan.</td></tr>'}</tbody></table></div></div>`;
+
+      <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
+
+      <tbody>${res.rows.map(r => `<tr>
+
+        <td>${esc(r.NIS)}</td>
+
+        <td><b>${esc(r.NAMA)}</b></td>
+
+        <td>${esc(r.JENIS)}</td>
+
+        <td>${esc(r.PERIODE)}</td>
+
+        <td>${rp(r.JUMLAH)}</td>
+
+        <td>${rp(r.SISA)}</td>
+
+        <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
+
+        <td>${r.SISA > 0
+
+          ? `<button class="btn btn-danger" style="padding:5px 10px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">Tagih WA</button>`
+
+          : `<button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
+
+        </td>
+
+      </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tagihan.</td></tr>'}</tbody></table></div></div>`;
+
     }
+
+
+
+    function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
+
+      let hp = String(telp || '').replace(/[^0-9]/g, '');
+
+      if (!hp) {
+
+        return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
+
+      }
+
+      if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+
+      else if (hp.startsWith('8')) hp = '62' + hp;
+
+
+
+      const sapaan = wali ? `Bapak/Ibu ${wali}` : 'Bapak/Ibu Wali Santri';
+
+      let pesan = '';
+
+
+
+      if (tipe === 'TAGIH') {
+
+        pesan =
+
+`Assalamu'alaikum Wr. Wb.
+
+Yth. ${sapaan}
+
+
+
+Menginformasikan tagihan *PP Lirboyo XVI Cabang Mesuji*:
+
+• Nama Santri: *${nama}*
+
+• Jenis: ${jenis}
+
+• Periode: ${periode}
+
+• Sisa Tagihan: *${rp(sisa)}*
+
+
+
+Mohon berkenan untuk melakukan pembayaran. Jazakumullahu khairan.
+
+Wassalamu'alaikum Wr. Wb.`;
+
+      } else {
+
+        pesan =
+
+`Assalamu'alaikum Wr. Wb.
+
+Yth. ${sapaan}
+
+
+
+Alhamdulillah, pembayaran berikut telah kami terima (*LUNAS*):
+
+• Nama Santri: *${nama}*
+
+• Jenis: ${jenis}
+
+• Periode: ${periode}
+
+• Total Dibayar: *${rp(jumlah)}*
+
+
+
+Terima kasih atas kerjasamanya. Jazakumullahu khairan.
+
+Wassalamu'alaikum Wr. Wb.`;
+
+      }
+
+
+
+      window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
+
+    }
+
+
 
     async function pagePelanggaran(box) {
+
       const res = await api('ambilPelanggaran', STATE.token);
+
       STATE.counts.pelanggaran = res.rows.length; renderSidebar();
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><h3>Catat Pelanggaran</h3></div>
+
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+
           <div class="form-group" style="margin:0"><label>Tanggal</label><input id="plg-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" /></div>
+
           <div class="form-group" style="margin:0"><label>NIS *</label><input id="plg-nis" class="form-control" placeholder="L1626001" /></div>
+
           <div class="form-group" style="margin:0"><label>Nama</label><input id="plg-nama" class="form-control" placeholder="Nama santri" /></div>
+
           <div class="form-group" style="margin:0"><label>Pelanggaran *</label><input id="plg-jenis" class="form-control" placeholder="Terlambat" /></div>
+
           <div class="form-group" style="margin:0"><label>Poin</label><input id="plg-poin" type="number" class="form-control" value="5" /></div>
+
           <div class="form-group" style="margin:0"><label>Tindakan</label><input id="plg-tindak" class="form-control" placeholder="Teguran" /></div>
+
         </div>
+
         <div style="margin-top:12px;"><button class="btn btn-danger" onclick="savePelanggaran()">Simpan Pelanggaran</button></div>
+
       </div>
+
       <div class="card"><div class="card-head"><h3>Riwayat Pelanggaran</h3></div>
+
       <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>NIS</th><th>Nama</th><th>Pelanggaran</th><th>Poin</th><th>Tindakan</th></tr></thead>
+
       <tbody>${res.rows.map(r => `<tr><td>${esc(String(r.TANGGAL).slice(0,10))}</td><td>${esc(r.NIS)}</td><td>${esc(r.NAMA)}</td><td>${esc(r.JENIS)}</td><td><span class="badge bad">${esc(r.POIN)}</span></td><td>${esc(r.TINDAKAN||'-')}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Tidak ada catatan.</td></tr>'}</tbody></table></div></div>`;
+
     }
+
     async function savePelanggaran() {
+
       const NIS = document.getElementById('plg-nis').value.trim(), JENIS = document.getElementById('plg-jenis').value.trim();
+
       if (!NIS || !JENIS) return toast('NIS dan jenis wajib diisi.', true);
+
       try { await api('simpanPelanggaran', STATE.token, { TANGGAL: document.getElementById('plg-tgl').value, NIS, NAMA: document.getElementById('plg-nama').value.trim(), JENIS, POIN: Number(document.getElementById('plg-poin').value||0), TINDAKAN: document.getElementById('plg-tindak').value.trim() }); toast('Tercatat.'); pagePelanggaran(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     async function pageRekapAbsen(box) {
+
       const res = await api('ambilRekapAbsenBulanan', STATE.token, {});
+
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Rekap Absensi (${esc(res.bulan)})</h3></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>H</th><th>S</th><th>I</th><th>A</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.nis)}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.H}</td><td>${r.S}</td><td>${r.I}</td><td>${r.A}</td></tr>`).join('')}</tbody></table></div></div>`;
+
     }
+
     async function pageRekapNilai(box) {
+
       const res = await api('ambilRekapNilaiSemester', STATE.token, {});
+
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Rekap Nilai Semester ${esc(res.semester)}</h3></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Total</th><th>Rata</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.nis)}</td><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.jumlahMapel}</td><td>${r.total}</td><td><b>${r.rata}</b></td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada nilai.</td></tr>'}</tbody></table></div></div>`;
+
     }
+
+
 
     /* ================= PERSURATAN, PENGGUNA, PENGATURAN, LOG ================= */
+
     async function pageSurat(box, jenisFilter = '') {
+
       const res = await api('ambilSurat', STATE.token, jenisFilter);
+
       STATE.counts.surat = res.rows.length; renderSidebar();
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><h3>Catat Surat Baru</h3></div>
+
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+
           <div class="form-group" style="margin:0"><label>Jenis</label><select id="srt-jenis" class="form-control"><option value="MASUK">MASUK</option><option value="KELUAR">KELUAR</option></select></div>
+
           <div class="form-group" style="margin:0"><label>Tanggal</label><input id="srt-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" /></div>
+
           <div class="form-group" style="margin:0"><label>Nomor *</label><input id="srt-nomor" class="form-control" placeholder="001/PP-L16/..." /></div>
+
           <div class="form-group" style="margin:0"><label>Pihak *</label><input id="srt-pihak" class="form-control" placeholder="Pengirim/Tujuan" /></div>
+
           <div class="form-group" style="margin:0"><label>Perihal *</label><input id="srt-perihal" class="form-control" placeholder="Undangan" /></div>
+
           <div class="form-group" style="margin:0"><label>Arsip</label><input id="srt-arsip" class="form-control" placeholder="Map A1" /></div>
+
         </div>
+
         <div style="margin-top:12px;"><button class="btn btn-primary" onclick="saveSurat()">Simpan Surat</button></div>
+
       </div>
+
       <div class="card">
+
         <div class="card-head"><h3>Arsip Surat</h3>
+
           <div style="display:flex;gap:6px;">
+
             <button class="btn ${jenisFilter===''?'btn-primary':'btn-outline'}" onclick="pageSurat(document.getElementById('page-content'),'')">Semua</button>
+
             <button class="btn ${jenisFilter==='MASUK'?'btn-primary':'btn-outline'}" onclick="pageSurat(document.getElementById('page-content'),'MASUK')">Masuk</button>
+
             <button class="btn ${jenisFilter==='KELUAR'?'btn-primary':'btn-outline'}" onclick="pageSurat(document.getElementById('page-content'),'KELUAR')">Keluar</button>
+
           </div>
+
         </div>
+
         <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Perihal</th><th>Pihak</th><th>Arsip</th></tr></thead>
+
         <tbody>${res.rows.map(r => `<tr><td>${esc(String(r.TANGGAL).slice(0,10))}</td><td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td><td><b>${esc(r.NOMOR)}</b></td><td>${esc(r.PERIHAL)}</td><td>${esc(r.PIHAK)}</td><td>${esc(r.ARSIP||'-')}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada arsip.</td></tr>'}</tbody></table></div></div>`;
+
     }
+
     async function saveSurat() {
+
       const nomor = document.getElementById('srt-nomor').value.trim(), perihal = document.getElementById('srt-perihal').value.trim(), pihak = document.getElementById('srt-pihak').value.trim();
+
       if (!nomor || !perihal || !pihak) return toast('Lengkapi Nomor, Perihal, Pihak.', true);
+
       try { await api('simpanSurat', STATE.token, { jenis: document.getElementById('srt-jenis').value, tanggal: document.getElementById('srt-tgl').value, nomor, perihal, pihak, arsip: document.getElementById('srt-arsip').value.trim() }); toast('Surat disimpan.'); pageSurat(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     async function pagePengguna(box) {
+
       const res = await api('ambilPengguna', STATE.token);
+
       STATE.counts.pengguna = res.rows.length; renderSidebar();
+
       box.innerHTML = `<div class="card">
+
         <div class="card-head"><h3>Tambah / Edit Pengguna</h3></div>
+
         <input type="hidden" id="usr-id" />
+
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+
           <div class="form-group" style="margin:0"><label>Username *</label><input id="usr-user" class="form-control" /></div>
+
           <div class="form-group" style="margin:0"><label>Password (min 6)</label><input id="usr-pass" type="password" class="form-control" /></div>
+
           <div class="form-group" style="margin:0"><label>Nama *</label><input id="usr-nama" class="form-control" /></div>
+
           <div class="form-group" style="margin:0"><label>Peran</label><select id="usr-peran" class="form-control"><option>ADMIN</option><option>SEKRETARIS</option><option>BENDAHARA</option><option>GURU</option><option>WALISANTRI</option></select></div>
+
           <div class="form-group" style="margin:0"><label>Status</label><select id="usr-status" class="form-control"><option>AKTIF</option><option>NONAKTIF</option></select></div>
+
           <div class="form-group" style="margin:0"><label>NIS Wali</label><input id="usr-nis" class="form-control" placeholder="Opsional" /></div>
+
         </div>
+
         <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn btn-primary" onclick="savePengguna()">Simpan</button><button class="btn btn-outline" onclick="pagePengguna(document.getElementById('page-content'))">Reset</button></div>
+
       </div>
+
       <div class="card"><div class="card-head"><h3>Daftar Akun</h3></div>
+
       <div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead>
+
       <tbody>${res.rows.map(r => `<tr><td><b>${esc(r.USERNAME)}</b></td><td>${esc(r.NAMA)}</td><td><span class="pill">${esc(r.PERAN)}</span></td><td><span class="badge ${r.STATUS==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
+
         <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormUser('${esc(r.ID)}','${esc(r.USERNAME)}','${esc(r.NAMA)}','${esc(r.PERAN)}','${esc(r.STATUS)}','${esc(r.NIS_REF||'')}')">Edit</button>
+
         <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="resetPassUser('${esc(r.ID)}','${esc(r.USERNAME)}')">Reset</button></td></tr>`).join('')}</tbody></table></div></div>`;
+
     }
+
     function isiFormUser(id, user, nama, peran, status, nis) {
+
       document.getElementById('usr-id').value = id; document.getElementById('usr-user').value = user; document.getElementById('usr-user').disabled = true;
+
       document.getElementById('usr-nama').value = nama; document.getElementById('usr-peran').value = peran;
+
       document.getElementById('usr-status').value = status; document.getElementById('usr-nis').value = nis;
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
     }
+
     async function savePengguna() {
+
       const ID = document.getElementById('usr-id').value.trim(), USERNAME = document.getElementById('usr-user').value.trim(), PASSWORD = document.getElementById('usr-pass').value, NAMA = document.getElementById('usr-nama').value.trim();
+
       if (!NAMA || (!ID && (!USERNAME || PASSWORD.length < 6))) return toast('Lengkapi data pengguna.', true);
+
       try { await api('simpanPengguna', STATE.token, { ID, USERNAME, PASSWORD, NAMA, PERAN: document.getElementById('usr-peran').value, STATUS: document.getElementById('usr-status').value, NIS_REF: document.getElementById('usr-nis').value.trim() }); toast('Tersimpan.'); pagePengguna(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
+
     }
+
     async function resetPassUser(id, username) {
+
       if (!confirm('Reset password ' + username + '?')) return;
+
       try { const res = await api('resetPasswordPengguna', STATE.token, id); alert('Password baru ' + username + ': ' + res.passwordBaru); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     async function pagePengaturan(box) {
+
       const res = await api('ambilPengaturan', STATE.token), d = res.data || {};
+
       box.innerHTML = `<div class="grid-2">
+
         <div class="card"><div class="card-head"><h3>Identitas Lembaga</h3></div>
+
           <div class="form-group"><label>Nama Resmi</label><input id="cfg-nama" class="form-control" value="${esc(d.NAMA_LEMBAGA||'PP Lirboyo XVI Cabang Mesuji')}" /></div>
+
           <div class="form-group"><label>URL Logo</label><input id="cfg-logo" class="form-control" value="${esc(d.LOGO_URL||'')}" /></div>
+
           <div class="form-group"><label>Alamat</label><input id="cfg-alamat" class="form-control" value="${esc(d.ALAMAT_LEMBAGA||'')}" /></div>
+
           <div class="form-group"><label>Telepon / WA</label><input id="cfg-telp" class="form-control" value="${esc(d.TELEPON_LEMBAGA||'')}" /></div>
+
         </div>
+
         <div class="card"><div class="card-head"><h3>Akademik &amp; Keuangan</h3></div>
+
           <div class="form-group"><label>Tahun Ajaran</label><input id="cfg-ta" class="form-control" value="${esc(d.TAHUN_AJARAN_AKTIF||'1447/1448')}" /></div>
+
           <div class="form-group"><label>Tahap Aktif</label><select id="cfg-thp" class="form-control"><option value="1" ${String(d.TAHAP_AKTIF)==='1'?'selected':''}>Tahap 1</option><option value="2" ${String(d.TAHAP_AKTIF)==='2'?'selected':''}>Tahap 2</option><option value="3" ${String(d.TAHAP_AKTIF)==='3'?'selected':''}>Tahap 3</option></select></div>
+
           <div class="form-group"><label>Tarif Makan Bulanan (Rp)</label><input id="cfg-makan" type="number" class="form-control" value="${esc(d.TARIF_MAKAN_BULANAN||'320000')}" /></div>
+
           <div class="form-group"><label>Catatan Kuitansi</label><input id="cfg-kuitansi" class="form-control" value="${esc(d.CATATAN_KUITANSI||'Jazakumullahu khairan.')}" /></div>
+
         </div>
+
       </div>
+
       <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+
         <button class="btn btn-outline" onclick="jalankanMigrasi()">Migrasi Data Lama</button>
+
         <button class="btn btn-primary" onclick="saveCfg()">Simpan Pengaturan</button>
+
       </div>`;
+
     }
+
     async function saveCfg() {
+
       try {
+
         await api('simpanPengaturan', STATE.token, {
+
           NAMA_LEMBAGA: document.getElementById('cfg-nama').value.trim(), LOGO_URL: document.getElementById('cfg-logo').value.trim(),
+
           ALAMAT_LEMBAGA: document.getElementById('cfg-alamat').value.trim(), TELEPON_LEMBAGA: document.getElementById('cfg-telp').value.trim(),
+
           TAHUN_AJARAN_AKTIF: document.getElementById('cfg-ta').value.trim(), TAHAP_AKTIF: document.getElementById('cfg-thp').value,
+
           TARIF_MAKAN_BULANAN: document.getElementById('cfg-makan').value, CATATAN_KUITANSI: document.getElementById('cfg-kuitansi').value.trim()
+
         });
+
         toast('Pengaturan disimpan.');
+
       } catch (e) { toast(e.message, true); }
+
     }
+
     async function jalankanMigrasi() {
+
       if (!confirm('Migrasi data keuangan lama ke BUKU_KAS?')) return;
+
       try { const res = await api('migrasiDataKeuanganLama', STATE.token); toast(`Selesai (${res.updTag} tagihan).`); } catch (e) { toast(e.message, true); }
+
     }
+
+
 
     async function pageLog(box) {
+
       const res = await api('ambilLog', STATE.token, { perPage: 30, page: 1 });
+
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Log Aktivitas</h3></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.TIMESTAMP)}</td><td><b>${esc(r.USER)}</b></td><td>${esc(r.AKSI)}</td><td>${esc(r.DETAIL)}</td></tr>`).join('')}</tbody></table></div></div>`;
+
     }
+
+
 
     /* ================= KALENDER KERJA & PENGINGAT H-7 ================= */
+
     const KAL_KEY = 'L16_KALENDER_KERJA';
 
+
+
     function getAgenda() {
+
       try { return JSON.parse(localStorage.getItem(KAL_KEY) || '[]'); }
+
       catch (e) { return []; }
+
     }
+
     function setAgenda(list) {
+
       list.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+
       localStorage.setItem(KAL_KEY, JSON.stringify(list));
+
       cekPengingatKalender(false);
+
     }
+
+
 
     function hitungSelisihHari(tglStr) {
+
       const now = new Date();
+
       const hariIni = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
       const [y, m, d] = tglStr.split('-').map(Number);
+
       const target = new Date(y, m - 1, d);
+
       return Math.round((target - hariIni) / 86400000);
+
     }
+
+
 
     function ambilAgendaMendekat() {
+
       return getAgenda()
+
         .map(item => ({ ...item, sisaHari: hitungSelisihHari(item.tanggal) }))
+
         .filter(item => item.sisaHari >= 0 && item.sisaHari <= 7)
+
         .sort((a, b) => a.sisaHari - b.sisaHari);
+
     }
+
+
 
     function cekPengingatKalender(autoPopup = false) {
+
       const dekat = ambilAgendaMendekat();
+
       const badge = document.getElementById('notif-badge');
+
       if (badge) {
+
         if (dekat.length > 0) {
+
           badge.textContent = dekat.length;
+
           badge.style.display = 'inline-flex';
+
         } else {
+
           badge.style.display = 'none';
+
         }
+
       }
+
       if (autoPopup && dekat.length > 0) {
+
         const todayKey = 'L16_REMIND_SHOWN_' + new Date().toISOString().slice(0, 10);
+
         if (!sessionStorage.getItem(todayKey)) {
+
           sessionStorage.setItem(todayKey, '1');
+
           openReminderModal();
+
           kirimNotifBrowser(dekat);
+
         }
+
       }
+
     }
+
+
 
     function openReminderModal() {
+
       const dekat = ambilAgendaMendekat();
+
       const box = document.getElementById('reminder-list');
+
       if (!dekat.length) {
+
         box.innerHTML = `<p style="text-align:center;color:#64748b;padding:20px 0;">Tidak ada agenda dalam 7 hari ke depan.</p>`;
+
       } else {
+
         box.innerHTML = dekat.map(it => {
+
           const label = it.sisaHari === 0 ? 'HARI INI' : (it.sisaHari === 1 ? 'BESOK (H-1)' : `${it.sisaHari} hari lagi (H-${it.sisaHari})`);
+
           const urgent = it.sisaHari <= 2;
+
           return `<div class="rm-item ${urgent ? 'urgent' : ''}">
+
             <h4>${esc(it.judul)}</h4>
+
             <p>${esc(it.tanggal)}${it.keterangan ? ' • ' + esc(it.keterangan) : ''}</p>
+
             <span class="rm-tag">${label}</span>
+
           </div>`;
+
         }).join('');
+
       }
+
       document.getElementById('reminder-overlay').classList.add('open');
+
     }
+
     function closeReminderModal() {
+
       document.getElementById('reminder-overlay').classList.remove('open');
+
     }
+
+
 
     function aktifkanNotifHP() {
+
       if (!('Notification' in window)) {
+
         return toast('Browser HP ini tidak mendukung notifikasi sistem. Pop-up dalam aplikasi tetap aktif.', true);
+
       }
+
       Notification.requestPermission().then(perm => {
+
         if (perm === 'granted') {
+
           toast('Notifikasi HP aktif! Pengingat H-7 akan muncul otomatis.');
+
           const dekat = ambilAgendaMendekat();
+
           if (dekat.length) kirimNotifBrowser(dekat);
+
         } else {
+
           toast('Izin notifikasi ditolak. Pop-up aplikasi tetap aktif.', true);
+
         }
+
       });
+
     }
+
+
 
     function kirimNotifBrowser(dekat) {
+
       if ('Notification' in window && Notification.permission === 'granted' && dekat.length > 0) {
+
         const it = dekat[0];
+
         const sisa = it.sisaHari === 0 ? 'Hari ini' : `${it.sisaHari} hari lagi`;
+
         new Notification('Pengingat Kalender Kerja PP Lirboyo XVI', {
+
           body: `${it.judul} (${sisa} • ${it.tanggal})${dekat.length > 1 ? ` +${dekat.length - 1} agenda lainnya` : ''}`,
-          icon: './logo.png'
+
+          icon: './logo.jpg'
+
         });
+
       }
+
     }
+
+
 
     function pageKalender(box) {
+
       const list = getAgenda();
+
       STATE.counts.kalender = list.length;
+
       renderSidebar();
 
+
+
       box.innerHTML = `
+
         <div class="card">
+
           <div class="card-head">
+
             <div>
+
               <h3>Tambah Agenda Kalender Kerja</h3>
+
               <div class="sub">Pengingat lonceng, pop-up &amp; notif HP muncul otomatis mulai <b>H-7 (seminggu sebelum)</b></div>
+
             </div>
+
             <button class="btn btn-outline" onclick="aktifkanNotifHP()">🔔 Aktifkan Notif HP</button>
+
           </div>
+
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+
             <div class="form-group" style="margin:0">
+
               <label>Tanggal Agenda *</label>
+
               <input id="kal-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" />
+
             </div>
+
             <div class="form-group" style="margin:0">
+
               <label>Nama Agenda / Kegiatan *</label>
+
               <input id="kal-judul" class="form-control" placeholder="cth: Rapat Wali Santri / Ujian" />
+
             </div>
+
             <div class="form-group" style="margin:0">
+
               <label>Keterangan</label>
+
               <input id="kal-ket" class="form-control" placeholder="Jam / Lokasi (opsional)" />
+
             </div>
+
             <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="simpanAgenda()">Simpan Agenda</button>
+
           </div>
+
         </div>
 
+
+
         <div class="card">
+
           <div class="card-head">
+
             <div><h3>Daftar Agenda Kalender Kerja</h3><div class="sub">Total ${list.length} agenda tercatat</div></div>
+
           </div>
+
           <div class="table-wrap">
+
             <table>
+
               <thead><tr><th>Tanggal</th><th>Agenda</th><th>Keterangan</th><th>Status Pengingat</th><th>Aksi</th></tr></thead>
+
               <tbody>
+
                 ${list.map((it, idx) => {
+
                   const s = hitungSelisihHari(it.tanggal);
+
                   let badge = `<span class="badge">H-${s}</span>`;
+
                   if (s < 0) badge = `<span class="badge" style="background:#f1f5f9;color:#64748b">Selesai</span>`;
+
                   else if (s === 0) badge = `<span class="badge bad">HARI INI</span>`;
+
                   else if (s <= 7) badge = `<span class="badge warn">Aktif (H-${s})</span>`;
+
                   return `<tr>
+
                     <td><b>${esc(it.tanggal)}</b></td>
+
                     <td>${esc(it.judul)}</td>
+
                     <td>${esc(it.keterangan || '-')}</td>
+
                     <td>${badge}</td>
+
                     <td><button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="hapusAgenda(${idx})">Hapus</button></td>
+
                   </tr>`;
+
                 }).join('') || '<tr><td colspan="5" style="text-align:center">Belum ada agenda kalender kerja.</td></tr>'}
+
               </tbody>
+
             </table>
+
           </div>
+
         </div>`;
+
     }
+
+
 
     function simpanAgenda() {
+
       const tanggal = document.getElementById('kal-tgl').value;
+
       const judul = document.getElementById('kal-judul').value.trim();
+
       const keterangan = document.getElementById('kal-ket').value.trim();
+
       if (!tanggal || !judul) return toast('Tanggal dan nama agenda wajib diisi.', true);
+
       const list = getAgenda();
+
       list.push({ tanggal, judul, keterangan });
+
       setAgenda(list);
+
       toast('Agenda disimpan! Pengingat H-7 otomatis aktif.');
+
       pageKalender(document.getElementById('page-content'));
+
     }
+
+
 
     function hapusAgenda(idx) {
+
       if (!confirm('Hapus agenda ini?')) return;
+
       const list = getAgenda();
+
       list.splice(idx, 1);
+
       setAgenda(list);
+
       toast('Agenda dihapus.');
+
       pageKalender(document.getElementById('page-content'));
+
     }
+
+
 
     if (STATE.token) enterApp();
+
   </script>
-<script>
-/* perbaikan.js: pasang tepat sebelum </body> */
-(() => {
-  const $ = id => document.getElementById(id);
-  const hariIni = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
-  const boleh = id => ['dashboard', 'kalender'].includes(id) || STATE.menu.includes(id);
 
-  /* ---------- Tampilan ---------- */
-  const font = Object.assign(document.createElement('link'), { rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap' });
-  const css = document.createElement('style');
-  css.textContent = `
-    :root{--emas:#e9b949}
-    body,button,input,select{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-    .topbar,.sheet-head,.rm-head{background:radial-gradient(circle at 90% 0,#2456b8 0,#0d2354 55%,#081533);border-bottom:3px solid var(--emas)}
-    .nav-btn.active{box-shadow:inset 4px 0 0 var(--emas)}
-    .hero-banner{background:linear-gradient(120deg,#0d2354,#1d4ed8);border-bottom:4px solid var(--emas)}
-    .btn-white-pill{background:var(--emas);color:#081533}
-    .bnav-center{border-color:var(--emas)}
-    tbody tr:hover{background:rgba(37,99,235,.07)}
-    :focus-visible{outline:3px solid var(--emas);outline-offset:2px}
-    .alat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-    .alat input{flex:1;min-width:150px}
-    body.gelap{--bg-page:#0b1222;--surface:#131d33;--text-main:#e8edf7;--text-muted:#9aa8c2;--border:#2a3757}
-    body.gelap :is(.card,.bottom-sheet,.bottom-nav,.search-pill,.quick-circle,.sheet-tile,.sheet-pill,.reminder-modal,.rm-item){background:#131d33;border-color:#2a3757}
-    body.gelap :is(.form-control,.btn-outline,th){background:#0f182b;color:#e8edf7}
-    body.gelap :is(.card-head h3,.sec-head h3,.quick-item span,.sheet-tile b,.rm-item h4,.search-pill input){color:#e8edf7}
-    body.gelap td{border-color:#24304d}
-    @media print{.sidebar,.topbar,.bottom-nav,.alat,.toolbar,.btn{display:none!important}.main-wrap{margin:0}}`;
-  document.head.append(font, css);
-
-  const tombol = document.createElement('button');
-  tombol.className = 'icon-circle-btn';
-  tombol.title = 'Mode gelap/terang';
-  const tema = gelap => {
-    document.body.classList.toggle('gelap', gelap);
-    tombol.textContent = gelap ? '☀️' : '🌙';
-    localStorage.setItem('L16_GELAP', gelap ? '1' : '');
-  };
-  tombol.onclick = () => tema(!document.body.classList.contains('gelap'));
-  document.querySelector('.topbar-right').prepend(tombol);
-  tema(!!localStorage.getItem('L16_GELAP'));
-
-  /* ---------- Fitur tabel: saring, unduh, cetak ---------- */
-  function unduhCSV(tabel) {
-    const baris = [...tabel.rows].filter(r => !r.hidden).map(r => [...r.cells]
-      .filter((c, i) => tabel.rows[0].cells[i]?.textContent !== 'Aksi')
-      .map(c => {
-        let v = (c.querySelector('select,input')?.value ?? c.textContent).trim();
-        if (/^[=+\-@]/.test(v)) v = "'" + v;
-        return '"' + v.replace(/"/g, '""') + '"';
-      }).join(';'));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + baris.join('\r\n')], { type: 'text/csv' }));
-    a.download = `${STATE.page}-${hariIni()}.csv`;
-    a.click();
-  }
-
-  function rapikan() {
-    // Perbaikan: nama berapostrof (mis. Ma'ruf) membuat tombol Edit/Reset mati
-    document.querySelectorAll('[onclick^="isiForm"],[onclick^="resetPassUser"]').forEach(b => {
-      const m = b.getAttribute('onclick').match(/^(\w+)\('([\s\S]*)'\)$/);
-      if (!m) return;
-      const args = m[2].split("','");
-      b.removeAttribute('onclick');
-      b.onclick = () => window[m[1]](...args);
-    });
-    // Perbaikan: menu di luar hak akses ikut tampil
-    document.querySelectorAll('.quick-item,.bnav-btn,.sheet-pill').forEach(b => {
-      const id = b.getAttribute('onclick')?.match(/go\('(\w+)'\)/)?.[1];
-      if (id) b.style.display = boleh(id) ? '' : 'none';
-    });
-    document.querySelectorAll('#page-content .table-wrap:not([data-alat])').forEach(w => {
-      w.dataset.alat = 1;
-      const t = w.querySelector('table');
-      const bar = document.createElement('div');
-      bar.className = 'alat';
-      bar.innerHTML = '<input class="form-control" placeholder="Saring tabel ini..."><button class="btn btn-success">Unduh Excel (CSV)</button><button class="btn btn-outline">Cetak</button>';
-      const [cari, unduh, cetak] = bar.children;
-      cari.oninput = () => [...t.tBodies[0].rows].forEach(r => r.hidden = !r.textContent.toLowerCase().includes(cari.value.toLowerCase()));
-      unduh.onclick = () => unduhCSV(t);
-      cetak.onclick = () => window.print();
-      w.before(bar);
-    });
-  }
-  new MutationObserver(rapikan).observe(document.querySelector('.main-wrap'), { childList: true, subtree: true });
-
-  /* ---------- Perbaikan bug ---------- */
-  // Tanggal memakai WIB, bukan UTC (sebelum jam 07.00 dulu terisi tanggal kemarin)
-  const absenSantri = pageAbsensi, absenGuru = pageAbsenGuru;
-  pageAbsensi = (box, tgl = hariIni(), kelas = '') => absenSantri(box, tgl, kelas);
-  pageAbsenGuru = (box, tgl = hariIni()) => absenGuru(box, tgl);
-  const isiTanggal = id => { if ($(id)) $(id).value = hariIni(); };
-  const langgar = pagePelanggaran, surat = pageSurat, kalender = pageKalender;
-  pagePelanggaran = async box => { await langgar(box); isiTanggal('plg-tgl'); };
-  pageSurat = async (box, f) => { await surat(box, f); isiTanggal('srt-tgl'); };
-  pageKalender = box => { kalender(box); isiTanggal('kal-tgl'); };
-
-  // Kata pencarian di Beranda sekarang benar-benar dipakai
-  let kata = '';
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    if (e.target.id === 'home-search') kata = e.target.value;
-    if (e.target.id === 'q-santri') pageSantri($('page-content'), e.target.value);
-  }, true);
-  const santri = pageSantri;
-  pageSantri = (box, q) => { const k = q ?? kata; kata = ''; return santri(box, k); };
-
-  // Pindah menu cepat: halaman lama tidak lagi menimpa halaman baru
-  const pindah = go;
-  go = page => {
-    const lama = $('page-content');
-    lama.replaceWith(lama.cloneNode(false));
-    return pindah(page);
-  };
-
-  // Chrome Android menolak new Notification() dan memunculkan error
-  const notif = kirimNotifBrowser;
-  kirimNotifBrowser = d => { try { notif(d); } catch (e) { console.warn(e); } };
-  addEventListener('unhandledrejection', e => toast(e.reason?.message || 'Gagal. Periksa koneksi lalu coba lagi.', true));
-
-  rapikan();
-})();
-
-/* ===== Fitur: data santri, tagihan, pembayaran, semua baris tampil ===== */
-(() => {
-  const $ = id => document.getElementById(id);
-  let santri = [], tagihan = [];
-  const apiLama = api;
-  api = async (aksi, token, ...r) => {
-    if (['ambilSantri', 'ambilTagihan', 'ambilNilai'].includes(aksi)) r[0] = { ...r[0], perPage: 5000 };
-    const res = await apiLama(aksi, token, ...r);
-    if (aksi === 'ambilSantri') santri = res.rows;
-    if (aksi === 'ambilTagihan') tagihan = res.rows;
-    return res;
-  };
-
-  const kolomAksi = (data, label, klik) => {
-    const t = document.querySelector('#page-content table');
-    if (!t || !data.length) return;
-    t.tHead.rows[0].insertAdjacentHTML('beforeend', '<th>Aksi</th>');
-    data.forEach((d, i) => {
-      const sel = t.tBodies[0].rows[i].insertCell();
-      if (!label(d)) return;
-      const b = Object.assign(document.createElement('button'), { className: 'btn btn-outline', textContent: label(d) });
-      b.onclick = () => klik(d);
-      sel.append(b);
-    });
-  };
-
-  const kirim = async (tombol, kerja, ulang) => {
-    tombol.disabled = true;
-    try { toast(await kerja()); await ulang($('page-content')); }
-    catch (e) { toast(e.message, true); }
-    finally { tombol.disabled = false; }
-  };
-
-  const kolom = [['NIS', 'NIS (kosong = otomatis)'], ['NAMA', 'Nama lengkap'], ['JK', 'L/P', ['L', 'P']],
-    ['TEMPAT_LAHIR', 'Tempat lahir'], ['TANGGAL_LAHIR', 'Tanggal lahir', 'date'], ['KELAS', 'Kelas'], ['KAMAR', 'Kamar'],
-    ['ALAMAT', 'Alamat'], ['WALI', 'Nama wali'], ['TELEPON', 'Telepon'], ['STATUS_SANTRI', 'Santri baru/lama', ['BARU', 'LAMA']],
-    ['STATUS', 'Status', ['AKTIF', 'NONAKTIF']]];
-  const isian = (id, label, tipe) => `<div class="form-group"><label>${label}</label>${Array.isArray(tipe)
-    ? `<select id="${id}" class="form-control">${tipe.map(o => `<option>${o}</option>`).join('')}</select>`
-    : `<input id="${id}" type="${tipe || 'text'}" class="form-control">`}</div>`;
-  const kartu = (judul, isi, tombol) => `<div class="card"><div class="card-head"><h3>${judul}</h3></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${isi}</div>
-    <button class="btn btn-primary" id="btn-kirim">${tombol}</button></div>`;
-
-  const santriLama = pageSantri;
-  pageSantri = async (box, q) => {
-    await santriLama(box, q);
-    if (!box.isConnected) return;
-    box.insertAdjacentHTML('afterbegin', kartu('Tambah atau edit santri', kolom.map(k => isian('s-' + k[0], k[1], k[2])).join(''), 'Simpan santri'));
-    kolomAksi(santri, () => 'Edit', d => {
-      kolom.forEach(([k]) => $('s-' + k).value = String(d[k] ?? '').slice(0, k === 'TANGGAL_LAHIR' ? 10 : 500));
-      $('s-NIS').readOnly = true;
-      scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    $('btn-kirim').onclick = e => {
-      const data = Object.fromEntries(kolom.map(([k]) => [k, $('s-' + k).value.trim()]));
-      if (!data.NAMA) return toast('Nama wajib diisi.', true);
-      kirim(e.target, async () => 'Tersimpan, NIS ' + (await api('simpanSantri', STATE.token, data)).nis, pageSantri);
-    };
-  };
-
-  const uangLama = pageKeuangan;
-  pageKeuangan = async box => {
-    await uangLama(box);
-    if (!box.isConnected || STATE.peran === 'WALISANTRI') return;
-    const bulan = ['Syawal', "Dzulqa'dah", 'Dzulhijjah', 'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', "Sya'ban", 'Ramadhan'];
-    box.insertAdjacentHTML('afterbegin', kartu('Buat tagihan',
-      isian('t-jenis', 'Jenis', ['SYAHRIYYAH', 'MAKAN']) + isian('t-tahap', 'Tahap (syahriyyah)', ['1', '2', '3']) +
-      isian('t-bulan', 'Bulan (uang makan)', bulan) + isian('t-kelas', 'Kelas (kosong = semua)'), 'Buat tagihan'));
-    kolomAksi(tagihan, d => d.SISA > 0 ? 'Bayar' : '', d => {
-      const n = prompt(`Pembayaran ${d.NAMA}, sisa Rp ${d.SISA.toLocaleString('id-ID')}. Nominal (angka saja):`, d.SISA);
-      if (n === null) return;
-      const jumlah = Number(n.replace(/\D/g, ''));
-      if (!jumlah || !confirm(`Simpan Rp ${jumlah.toLocaleString('id-ID')} untuk ${d.NAMA}?`)) return;
-      kirim($('btn-kirim'), async () => { await api('simpanPembayaran', STATE.token, { idTagihan: d.ID_TAGIHAN, jumlah }); return 'Pembayaran tersimpan.'; }, pageKeuangan);
-    });
-    $('btn-kirim').onclick = e => {
-      if (!confirm('Buat tagihan sekarang?')) return;
-      const kelas = $('t-kelas').value.trim();
-      kirim(e.target, async () => {
-        const r = await api('buatTagihan', STATE.token, { jenis: $('t-jenis').value, tahap: $('t-tahap').value, bulanHijri: $('t-bulan').value, target: kelas ? 'KELAS' : 'SEMUA', kelas });
-        return `${r.dibuat} tagihan dibuat, ${r.dilewati} dilewati.`;
-      }, pageKeuangan);
-    };
-  };
-
-  // Wali santri tidak memakai dashboard keuangan pondok
-  const berandaLama = pageDashboard;
-  pageDashboard = async box => {
-    if (STATE.peran !== 'WALISANTRI') return berandaLama(box);
-    box.innerHTML = '<div class="card"><h3>Assalamu\'alaikum</h3><p>Pilih menu Rekap Absensi, Rekap Nilai, Pelanggaran, atau Keuangan.</p></div>';
-  };
-})();
-
-</script>
-<script>
-/* impor santri dari Excel */
-(() => {
-  const KOLOM = ['NIS','NAMA','JK','TEMPAT_LAHIR','TANGGAL_LAHIR','KELAS','KAMAR','ALAMAT','WALI','TELEPON','STATUS_SANTRI','TAHAP_MASUK','TAHUN_MASUK','STATUS'];
-  const muat = () => window.XLSX ? Promise.resolve() : new Promise((ok, gagal) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload = ok; s.onerror = () => { s.remove(); gagal(new Error('Gagal memuat pembaca Excel. Periksa internet.')); };
-    document.head.append(s);
-  });
-  const tanggal = v => {
-    const dua = n => String(n).padStart(2, '0');
-    if (typeof v === 'number') { const d = XLSX.SSF.parse_date_code(v); return `${d.y}-${dua(d.m)}-${dua(d.d)}`; }
-    const m = String(v).trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
-    return m ? `${m[3]}-${dua(m[2])}-${dua(m[1])}` : String(v).trim();
-  };
-  const olah = baris => baris.map(b => {
-    const d = {};
-    Object.entries(b).forEach(([k, v]) => {
-      k = k.trim().toUpperCase().replace(/\s+/g, '_');
-      if (['HP','NO_HP','NO._HP','TELP','NO_TELEPON'].includes(k)) k = 'TELEPON';
-      if (!KOLOM.includes(k) || String(v).trim() === '') return;
-      d[k] = k === 'TANGGAL_LAHIR' ? tanggal(v) : String(v).trim();
-      if (k === 'STATUS') d[k] = d[k].toUpperCase().replace(/[\s-]/g, '');
-    });
-    // awalan ' menjaga angka 0 di depan nomor telepon pada Google Sheets
-    if (d.TELEPON) d.TELEPON = "'" + d.TELEPON.replace(/^8/, '08');
-    return d;
-  }).filter(d => d.NAMA);
-  const kunci = d => (d.NAMA + '|' + (d.KELAS || '')).toLowerCase();
-
-  async function template() {
-    await muat();
-    const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([KOLOM]);
-    ws['!cols'] = KOLOM.map(() => ({ wch: 18 }));
-    XLSX.utils.book_append_sheet(wb, ws, 'SANTRI');
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Petunjuk'], ['NAMA wajib diisi. NIS boleh kosong (dibuat otomatis).'],
-      ['JK: L atau P. TANGGAL_LAHIR: tanggal/bulan/tahun, contoh 31/01/2012.'], ['STATUS_SANTRI: BARU atau LAMA. TAHAP_MASUK: 1, 2, atau 3.']]), 'PETUNJUK');
-    XLSX.writeFile(wb, 'template_santri.xlsx');
-  }
-
-  async function impor(file, info) {
-    await muat();
-    const wb = XLSX.read(await file.arrayBuffer());
-    let data = olah(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
-    if (!data.length) throw new Error('Tidak ada baris dengan NAMA. Gunakan template.');
-    const ada = new Set((await api('ambilSantri', STATE.token, {})).rows.map(r => kunci(r)));
-    const total = data.length;
-    data = data.filter(d => d.NIS || !ada.has(kunci(d)));
-    const lewat = total - data.length;
-    if (!data.length) return `Semua ${total} santri sudah ada.`;
-    if (!confirm(`Impor ${data.length} santri? (${lewat} dilewati karena sudah ada)`)) return 'Impor dibatalkan.';
-    let sukses = 0, gagal = 0;
-    for (let i = 0; i < data.length; i += 40) {
-      info.textContent = `Mengirim ${i} dari ${data.length}... jangan tutup halaman.`;
-      const r = await api('simpanSantriBatch', STATE.token, data.slice(i, i + 40));
-      sukses += r.sukses; gagal += r.gagal;
-    }
-    return `Impor selesai: ${sukses} berhasil, ${gagal} gagal, ${lewat} dilewati.`;
-  }
-
-  const santriLama = pageSantri;
-  pageSantri = async (box, q) => {
-    await santriLama(box, q);
-    if (!box.isConnected) return;
-    box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Impor santri dari Excel</h3></div>
-      <div class="alat"><button class="btn btn-outline" id="x-tpl">Unduh template</button>
-      <label class="btn btn-success">Pilih file Excel<input type="file" id="x-file" accept=".xlsx,.xls,.csv" hidden></label></div>
-      <div id="x-info"></div></div>`);
-    document.getElementById('x-tpl').onclick = () => template().catch(e => toast(e.message, true));
-    document.getElementById('x-file').onchange = async e => {
-      const input = e.target, file = input.files[0], info = document.getElementById('x-info');
-      if (!file) return;
-      input.disabled = true; info.textContent = 'Membaca file...';
-      try {
-        const pesan = await impor(file, info);
-        await pageSantri(document.getElementById('page-content'));
-        const baru = document.getElementById('x-info'); if (baru) baru.textContent = pesan;
-        toast(pesan);
-      } catch (err) { info.textContent = err.message + ' Data yang sudah terkirim tetap tersimpan; cek daftar sebelum mengulang.'; }
-      finally { input.disabled = false; input.value = ''; }
-    };
-  };
-})();
-</script>
-<script>
-/* impor guru dari Excel */
-(() => {
-  const ALIAS = { ID: 'ID_GURU', NAMA_LENGKAP: 'NAMA', NAMA_GURU: 'NAMA', MATA_PELAJARAN: 'MAPEL', HP: 'TELEPON', NO_HP: 'TELEPON', 'NO._HP': 'TELEPON', NO_TELEPON: 'TELEPON' };
-  const KOLOM = ['ID_GURU', 'NAMA', 'MAPEL', 'TELEPON', 'STATUS'];
-  const muat = () => window.XLSX ? Promise.resolve() : new Promise((ok, gagal) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload = ok; s.onerror = () => { s.remove(); gagal(new Error('Gagal memuat pembaca Excel. Periksa internet.')); };
-    document.head.append(s);
-  });
-  const olah = baris => baris.map(b => {
-    const d = {};
-    Object.entries(b).forEach(([k, v]) => {
-      k = k.trim().toUpperCase().replace(/\s+/g, '_');
-      k = ALIAS[k] || k;
-      if (KOLOM.includes(k) && String(v).trim() !== '') d[k] = String(v).trim();
-    });
-    if (d.STATUS) d.STATUS = d.STATUS.toUpperCase().replace(/[\s-]/g, '');
-    return d;
-  }).filter(d => d.NAMA);
-
-  async function template() {
-    await muat();
-    const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([KOLOM]);
-    ws['!cols'] = KOLOM.map(() => ({ wch: 22 }));
-    XLSX.utils.book_append_sheet(wb, ws, 'GURU');
-    XLSX.writeFile(wb, 'template_guru.xlsx');
-  }
-
-  async function impor(file, info) {
-    await muat();
-    const wb = XLSX.read(await file.arrayBuffer());
-    const semua = olah(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
-    if (!semua.length) throw new Error('Tidak ada baris dengan NAMA. Gunakan template.');
-    const lama = (await api('ambilGuru', STATE.token)).rows;
-    const nama = new Set(lama.map(g => String(g.NAMA).trim().toLowerCase()));
-    const data = semua.filter(d => d.ID_GURU || !nama.has(d.NAMA.toLowerCase()));
-    const lewat = semua.length - data.length;
-    if (!data.length) return `Semua ${semua.length} guru sudah ada.`;
-    if (!confirm(`Impor ${data.length} guru? (${lewat} dilewati karena sudah ada)`)) return 'Impor dibatalkan.';
-    let n = 0;
-    for (const d of data) {
-      info.textContent = `Mengirim ${n + 1} dari ${data.length}... jangan tutup halaman.`;
-      // kolom kosong tidak menghapus data guru yang sudah ada
-      const isi = { ...lama.find(g => String(g.ID_GURU) === d.ID_GURU), ...d };
-      if (isi.TELEPON) isi.TELEPON = "'" + String(isi.TELEPON).replace(/^'/, '').replace(/^8/, '08');
-      await api('simpanGuru', STATE.token, isi);
-      n++;
-    }
-    return `Impor selesai: ${n} guru tersimpan, ${lewat} dilewati.`;
-  }
-
-  const guruLama = pageGuru;
-  pageGuru = async box => {
-    await guruLama(box);
-    if (!box.isConnected) return;
-    box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Impor guru dari Excel</h3></div>
-      <div class="alat"><button class="btn btn-outline" id="g-tpl">Unduh template</button>
-      <label class="btn btn-success">Pilih file Excel<input type="file" id="g-file" accept=".xlsx,.xls,.csv" hidden></label></div>
-      <div id="g-info"></div></div>`);
-    document.getElementById('g-tpl').onclick = () => template().catch(e => toast(e.message, true));
-    document.getElementById('g-file').onchange = async e => {
-      const input = e.target, file = input.files[0], info = document.getElementById('g-info');
-      if (!file) return;
-      input.disabled = true; info.textContent = 'Membaca file...';
-      try {
-        const pesan = await impor(file, info);
-        await pageGuru(document.getElementById('page-content'));
-        const baru = document.getElementById('g-info'); if (baru) baru.textContent = pesan;
-        toast(pesan);
-      } catch (err) { info.textContent = err.message + ' Data yang sudah terkirim tetap tersimpan; cek daftar sebelum mengulang.'; }
-      finally { input.disabled = false; input.value = ''; }
-    };
-  };
-})();
-</script>
 </body>
+
 </html>
