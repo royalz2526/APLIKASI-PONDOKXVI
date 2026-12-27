@@ -1284,17 +1284,35 @@ async function pageKeuangan(box) {
       <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
     </div>`;
   } else if (_keuTab === 'bukukas') {
-    const res = await api('ambilBukuKas', STATE.token, {});
+    const [res, resTB] = await Promise.all([
+      api('ambilBukuKas', STATE.token, {}),
+      api('ambilTutupBuku', STATE.token, {})
+    ]);
     const s = res.saldo || {};
-    body.innerHTML = `<div class="stat-grid-3">
+    body.innerHTML = `<div class="stat-grid-3" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
       <div class="stat-card navy"><div class="sc-title">Saldo Kas PONDOK</div><div class="sc-val" style="font-size:18px">${rp(s.PONDOK)}</div></div>
       <div class="stat-card blue"><div class="sc-title">Saldo Kas MADRASAH</div><div class="sc-val" style="font-size:18px">${rp(s.MADRASAH)}</div></div>
       <div class="stat-card green"><div class="sc-title">Saldo Kas MAKAN</div><div class="sc-val" style="font-size:18px">${rp(s.MAKAN)}</div></div>
+      <div class="stat-card amber"><div class="sc-title">Saldo TABUNGAN (Beku)</div><div class="sc-val" style="font-size:18px">${rp(s.TABUNGAN)}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Tutup Buku &amp; Bekukan Sisa ke Tabungan</h3><div class="sub">Memindahkan sisa akhir bulan/tahap ke kas TABUNGAN &amp; mengunci periode</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;">
+        <div class="form-group" style="margin:0"><label>Jenis Tutup Buku</label><select id="tb-tipe" class="form-control"><option value="TAHAP">Syahriyyah Tahapan</option><option value="MAKAN">Uang Makan Bulanan</option></select></div>
+        <div class="form-group" style="margin:0"><label>Tahap (jika Syahriyyah)</label><select id="tb-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
+        <div class="form-group" style="margin:0"><label>Bulan (jika Makan)</label><select id="tb-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+        <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTutupBuku()">Tutup Buku Sekarang</button>
+      </div>
+    </div>
+    <div class="card"><div class="card-head"><h3>Riwayat Tutup Buku</h3></div>
+      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>TA</th><th>Periode</th><th>Total Dipindah</th><th>Status</th><th>Oleh</th></tr></thead>
+      <tbody>${(resTB.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.TAHUN_AJARAN)}</td><td><b>${esc(r.TAHAP)}</b></td><td>${rp(r.TOTAL_PINDAH)}</td><td><span class="badge ok">${esc(r.STATUS)}</span></td><td>${esc(r.OLEH)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada tutup buku.</td></tr>'}</tbody></table></div>
     </div>
     <div class="card"><div class="card-head"><h3>Mutasi Buku Kas</h3></div>
       <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Jenis</th><th>Nominal</th><th>Keterangan</th></tr></thead>
       <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.SUBPOS)}</td><td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td><td>${rp(r.NOMINAL)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada mutasi.</td></tr>'}</tbody></table></div>
     </div>`;
+  }
   } else if (_keuTab === 'tarif') {
     const res = await api('ambilTarif', STATE.token, {});
     window._tarifRows = res.rows || [];
@@ -1419,7 +1437,20 @@ async function simpanTarifUI() {
     pageKeuangan(document.getElementById('page-content'));
   } catch (e) { toast(e.message, true); }
 }
-
+async function prosesTutupBuku() {
+  const TIPE = document.getElementById('tb-tipe').value;
+  const TAHAP = document.getElementById('tb-tahap').value;
+  const BULAN_HIJRI = document.getElementById('tb-bln').value;
+  const label = TIPE === 'MAKAN' ? `Uang Makan ${BULAN_HIJRI}` : `Syahriyyah Tahap ${TAHAP}`;
+  if (!confirm(`Tutup buku ${label}?\nSisa saldo akan dipindahkan ke TABUNGAN dan periode ini akan dikunci.`)) return;
+  try {
+    const res = await api('tutupBukuPeriode', STATE.token, {
+      TIPE, TAHAP, BULAN_HIJRI, TAHUN_AJARAN: STATE.tahunAjaran || '1447/1448'
+    });
+    toast(`Tutup buku selesai! ${rp(res.totalPindah)} dipindahkan ke TABUNGAN.`);
+    pageKeuangan(document.getElementById('page-content'));
+  } catch (e) { toast(e.message, true); }
+}
 function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
   let hp = String(telp || '').replace(/[^0-9]/g, '');
   if (!hp) return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
