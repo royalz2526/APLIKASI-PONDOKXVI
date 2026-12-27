@@ -1084,7 +1084,7 @@
 
     /* ================= HALAMAN SANTRI ================= */
     async function pageSantri(box, search = '') {
-      const res = await api('ambilSantri', STATE.token, { search, perPage: 30, page: 1 });
+      const res = await api('ambilSantri', STATE.token, { search, perPage: 1000, page: 1 });
       STATE.counts.santri = res.total; renderSidebar();
       box.innerHTML = `<div class="card">
         <div class="card-head"><div><h3>Daftar Santri</h3><div class="sub">Total ${res.total} santri</div></div></div>
@@ -1239,7 +1239,7 @@
 
     /* ================= NILAI ================= */
     async function pageNilai(box) {
-      const [mapelRes, nilaiRes] = await Promise.all([api('ambilMapel', STATE.token), api('ambilNilai', STATE.token, { perPage: 30, page: 1 })]);
+      const [mapelRes, nilaiRes] = await Promise.all([api('ambilMapel', STATE.token), api('ambilNilai', STATE.token, { perPage: 1000, page: 1 })]);
       const opts = (mapelRes.rows || []).map(m => `<option value="${esc(m.KODE||m.KODE_MAPEL||'')}">${esc(m.KODE||m.KODE_MAPEL||'')} - ${esc(m.NAMA||m.NAMA_MAPEL||'')}</option>`).join('');
       box.innerHTML = `<div class="card">
         <div class="card-head"><div><h3>Input Nilai Santri</h3></div></div>
@@ -1285,7 +1285,7 @@
 
       if (_keuTab === 'syahriyyah' || _keuTab === 'makan') {
         const isMakan = _keuTab === 'makan';
-        const res = await api('ambilTagihan', STATE.token, { kategori: isMakan ? 'MAKAN' : 'SYAHRIYYAH', perPage: 150, page: 1 });
+        const res = await api('ambilTagihan', STATE.token, { kategori: isMakan ? 'MAKAN' : 'SYAHRIYYAH', perPage: 1000, page: 1 });
         const rk = res.ringkasan || {};
         _antrianWA = (res.rows || []).filter(r => r.SISA > 0);
         const judul = isMakan ? 'Tagihan & Pembayaran Uang Makan Bulanan' : 'Tagihan & Pembayaran Syahriyyah Tahapan';
@@ -1771,7 +1771,7 @@ Wassalamu'alaikum Wr. Wb.`;
     }
 
     async function pageLog(box) {
-      const res = await api('ambilLog', STATE.token, { perPage: 30, page: 1 });
+      const res = await api('ambilLog', STATE.token, { perPage: 1000, page: 1 });
       box.innerHTML = `<div class="card"><div class="card-head"><h3>Log Aktivitas</h3></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>${res.rows.map(r => `<tr><td>${esc(r.TIMESTAMP)}</td><td><b>${esc(r.USER)}</b></td><td>${esc(r.AKSI)}</td><td>${esc(r.DETAIL)}</td></tr>`).join('')}</tbody></table></div></div>`;
     }
 
@@ -2044,7 +2044,7 @@ Wassalamu'alaikum Wr. Wb.`;
   pageSantri = async (box, q) => {
     await santriLama(box, q);
     if (!boleh()) return;
-    const rows = (await api('ambilSantri', STATE.token, { search: q || '', perPage: 30, page: 1 })).rows;
+    const rows = (await api('ambilSantri', STATE.token, { search: q || '', perPage: 1000, page: 1 })).rows;
     const t = box.querySelector('table');
     t.tHead.rows[0].insertAdjacentHTML('beforeend', '<th>Aksi</th>');
     box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Tambah atau edit santri</h3></div>
