@@ -1,0 +1,20 @@
+{
+  "name": "PP Lirboyo XVI Cabang Mesuji",
+  "short_name": "Lirboyo XVI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2960",
+  "theme_color": "#0f2960",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
