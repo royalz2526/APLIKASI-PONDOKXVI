@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PP Lirboyo XVI Cabang Mesuji</title>
   <link rel="icon" href="./logo.jpg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f2960" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Lirboyo XVI" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,6 +26,7 @@
       --green-600: #059669;
       --red-600: #e11d48;
       --amber-500: #f59e0b;
+      --amber-700: #b45309;
       --purple-600: #7c3aed;
       --teal-600: #0d9488;
       --bg-page: #f1f5f9;
@@ -34,20 +41,20 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background: var(--bg-page);
-  color: var(--text-main);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-}
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
 
     /* ================= LOGIN SCREEN ================= */
     #login-screen {
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       background: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 100%);
     }
     .login-card {
@@ -92,7 +99,9 @@
       cursor: pointer;
       margin-top: 8px;
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      transition: transform .16s ease, box-shadow .16s ease;
     }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(37, 99, 235, 0.38); }
     .login-error { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fee2e2; color: #991b1b; font-size: 13px; display: none; }
 
     .login-right {
@@ -185,7 +194,7 @@
     .topbar {
       background: linear-gradient(135deg, #0d2354 0%, #1d4ed8 100%);
       color: #fff;
-      padding: 14px 20px 26px;
+      padding: 16px 22px 28px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -197,16 +206,19 @@
       border: none; background: rgba(255,255,255,0.16);
       color: #fff; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; position: relative;
+      transition: background .16s ease, transform .16s ease;
     }
+    .icon-circle-btn:hover { background: rgba(255,255,255,0.26); transform: translateY(-2px); }
     .btn-menu-mobile { display: none; }
     .topbar-left h1 { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .clock-pill {
       display: inline-flex; align-items: center; gap: 10px;
       background: rgba(255,255,255,0.16);
       border: 1px solid rgba(255,255,255,0.2);
-      padding: 5px 14px; border-radius: 999px;
+      padding: 6px 14px; border-radius: 999px;
       font-size: 12px; font-weight: 600; width: fit-content;
+      white-space: nowrap;
     }
     .clock-pill strong { font-variant-numeric: tabular-nums; font-size: 12.5px; }
 
@@ -238,9 +250,10 @@
       background: #fff; border: 1.5px solid #e2e8f0;
       border-radius: 999px; padding: 10px 14px;
       box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+      color: var(--text-muted);
     }
     .search-pill input {
-      border: none; outline: none; width: 100%; font-size: 14px; background: transparent;
+      border: none; outline: none; width: 100%; font-size: 14px; background: transparent; color: var(--text-main);
     }
     .btn-grid-blue {
       width: 46px; height: 46px; border-radius: 14px; border: none;
@@ -248,7 +261,9 @@
       color: #fff; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+      transition: transform .16s ease, box-shadow .16s ease;
     }
+    .btn-grid-blue:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.38); }
 
     /* HORIZONTAL QUICK ICONS */
     .quick-strip {
@@ -264,8 +279,9 @@
       width: 54px; height: 54px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       background: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
-      border: 1.5px solid transparent; transition: transform .15s;
+      border: 1.5px solid transparent; transition: transform .16s ease, box-shadow .16s ease;
     }
+    .quick-item:hover .quick-circle { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(15,23,42,0.1); }
     .quick-item:active .quick-circle { transform: scale(0.94); }
     .quick-item span { font-size: 11.5px; font-weight: 600; color: #334155; text-align: center; }
 
@@ -276,7 +292,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       margin-bottom: 18px; position: relative; overflow: hidden;
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+      transition: transform .22s ease, box-shadow .22s ease;
     }
+    .hero-banner:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(37, 99, 235, 0.32); }
     .hero-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
     .hero-banner p { font-size: 12.5px; color: #dbeafe; line-height: 1.45; margin-bottom: 14px; max-width: 240px; }
     .btn-white-pill {
@@ -303,24 +321,34 @@
     /* STAT CARDS */
     .stat-grid {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 12px; margin-bottom: 18px;
+      gap: 12px; margin-bottom: 18px; align-items: stretch;
     }
     .stat-grid-3 {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 12px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 18px; align-items: stretch;
     }
     .stat-card {
       color: #fff; border-radius: 20px; padding: 16px;
       position: relative; overflow: hidden;
       box-shadow: var(--shadow-card);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s cubic-bezier(.22,.61,.36,1), box-shadow 0.22s ease;
     }
-    .stat-card.blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
-    .stat-card.navy { background: linear-gradient(135deg, #0f2960, #081533); }
-    .stat-card.red  { background: linear-gradient(135deg, #e11d48, #9f1239); }
-    .stat-card.green{ background: linear-gradient(135deg, #059669, #065f46); }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.18);
+    }
+    .stat-card.blue  { background: linear-gradient(135deg, #2563eb, #1e40af); }
+    .stat-card.navy  { background: linear-gradient(135deg, #0f2960, #081533); }
+    .stat-card.red   { background: linear-gradient(135deg, #e11d48, #9f1239); }
+    .stat-card.green { background: linear-gradient(135deg, #059669, #065f46); }
+    .stat-card.amber { background: linear-gradient(135deg, #f59e0b, #b45309); }
     .stat-card .sc-title { font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; opacity: .9; }
-    .stat-card .sc-val { font-size: 22px; font-weight: 800; margin: 8px 0 4px; }
-    .stat-card .sc-sub { font-size: 11px; opacity: .85; }
+    .stat-card .sc-val { font-size: 20px; font-weight: 800; margin: 8px 0 4px; }
+    .stat-card .sc-sub { font-size: 11px; opacity: .88; }
     .stat-card .sc-icon {
       position: absolute; top: 12px; right: 12px;
       width: 30px; height: 30px; border-radius: 50%;
@@ -334,6 +362,11 @@
       background: var(--surface); border-radius: 20px; padding: 18px;
       box-shadow: var(--shadow-card); border: 1px solid rgba(226,232,240,0.7);
       margin-bottom: 16px;
+      transition: transform 0.22s cubic-bezier(.22,.61,.36,1), box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
     }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .card-head h3 { font-size: 15px; font-weight: 800; color: var(--navy-900); }
@@ -343,7 +376,10 @@
       padding: 9px 14px; border: none; border-radius: 12px;
       font-size: 13px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.2); }
+    .btn:active { transform: translateY(0); }
     .btn-primary { background: var(--blue-600); color: #fff; }
     .btn-success { background: var(--green-600); color: #fff; }
     .btn-danger { background: var(--red-600); color: #fff; }
@@ -425,7 +461,7 @@
     .sheet-tile span { font-size: 10.5px; color: #64748b; }
     .sheet-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .sheet-pill {
-      padding: 9px 6px; border-radius: 12px;padding: 9px 6px; border-radius: 12px;
+      padding: 9px 6px; border-radius: 12px;
       border: 1.5px solid #e2e8f0; background: #fff;
       font-size: 11.5px; font-weight: 700; color: #334155; cursor: pointer;
     }
@@ -505,7 +541,9 @@
         position: sticky;
         top: 0;
         z-index: 40;
+        padding: 12px 14px 22px;
       }
+      .clock-pill { display: none; }
 
       .sidebar { transform: translateX(-100%); width: 270px; max-width: 82vw; }
       .sidebar.open { transform: translateX(0); }
@@ -513,15 +551,15 @@
       .main-wrap { margin-left: 0; }
       .btn-menu-mobile { display: inline-flex; }
       .bottom-nav { display: flex; }
-      .content { padding: 22px 14px 92px; margin-top: -12px; }
+      .content { padding: 20px 14px 92px; margin-top: -12px; }
 
       .card div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
       .toolbar { flex-direction: column; align-items: stretch; }
       .toolbar .form-control, .toolbar .btn { width: 100%; max-width: 100% !important; justify-content: center; }
       .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .stat-grid-3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .stat-grid-3 .stat-card:nth-child(3) { grid-column: 1 / -1; }
-      .stat-card .sc-val { font-size: 18px; }
+      .stat-grid-3 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+      .stat-grid-3 .stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .stat-card .sc-val { font-size: 16px !important; }
     }
   </style>
 </head>
@@ -580,7 +618,7 @@
       </div>
       <nav class="sidebar-nav" id="sidebar-nav"></nav>
       <div class="sidebar-foot">
-        <button class="btn-logout" onclick="doLogout()">↩ Keluar</button>
+        <button class="btn-logout" onclick="doLogout()">Keluar</button>
       </div>
     </aside>
 
@@ -588,19 +626,24 @@
       <header class="topbar">
         <div class="topbar-row">
           <div class="topbar-left">
-            <button class="icon-circle-btn btn-menu-mobile" onclick="toggleSidebar(true)">☰</button>
+            <button class="icon-circle-btn btn-menu-mobile" onclick="toggleSidebar(true)" title="Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
             <h1 id="page-title">Dashboard Pondok</h1>
           </div>
           <div class="topbar-right">
-            <button class="icon-circle-btn" onclick="go('santri')" title="Cari Santri">🔍</button>
+            <div class="clock-pill">
+              <strong id="top-clock">00:00:00</strong>
+              <span id="top-date">Memuat tanggal...</span>
+            </div>
+            <button class="icon-circle-btn" onclick="go('santri')" title="Cari Santri">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
             <button class="icon-circle-btn" onclick="openReminderModal()" title="Pengingat Kalender Kerja">
-              🔔<span class="notif-badge" id="notif-badge">0</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-badge">0</span>
             </button>
           </div>
-        </div>
-        <div class="clock-pill">
-          <strong id="top-clock">00:00:00</strong>
-          <span id="top-date">Memuat tanggal...</span>
         </div>
       </header>
 
@@ -656,7 +699,7 @@
           <button class="sheet-pill" onclick="toggleSheet(false);go('pengaturan')">Pengaturan</button>
           <button class="sheet-pill" onclick="toggleSheet(false);go('log')">Log Sistem</button>
         </div>
-        <button class="btn-sheet-logout" onclick="doLogout()">↩ Keluar Aplikasi</button>
+        <button class="btn-sheet-logout" onclick="doLogout()">Keluar Aplikasi</button>
       </div>
     </div>
   </div>
@@ -665,7 +708,7 @@
   <div class="reminder-modal-overlay" id="reminder-overlay" onclick="if(event.target===this)closeReminderModal()">
     <div class="reminder-modal">
       <div class="rm-head">
-        <h3>🔔 Pengingat Kalender Kerja</h3>
+        <h3>Pengingat Kalender Kerja</h3>
         <button class="icon-circle-btn" onclick="closeReminderModal()">✕</button>
       </div>
       <div class="rm-body" id="reminder-list"></div>
@@ -724,7 +767,8 @@
       file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
       alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
       wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
-      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>'
+      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>',
+      search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
     };
 
     const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -904,7 +948,16 @@
       const totalSaldo = (s.saldoMakan || 0) + (s.saldoSyahriyyah || 0) + (s.saldoTabungan || 0);
       const persenHadir = s.tercatatHariIni > 0 ? Math.round((s.hadirHariIni / s.tercatatHariIni) * 100) : 0;
 
-      const quickItems = [        { id: 'santri', label: 'Santri', bg: '#fef9c3', ink: '#a16207', icon: 'users' },        { id: 'guru', label: 'Guru', bg: '#dcfce7', ink: '#15803d', icon: 'users' },        { id: 'mapel', label: 'Mapel', bg: '#f3e8ff', ink: '#7e22ce', icon: 'book' },        { id: 'absensi', label: 'Absensi', bg: '#dbeafe', ink: '#1d4ed8', icon: 'check' },        { id: 'kalender', label: 'Kalender', bg: '#fef3c7', ink: '#b45309', icon: 'check' },        { id: 'nilai', label: 'Nilai', bg: '#fce7f3', ink: '#be185d', icon: 'file' },        { id: 'keuangan', label: 'Kas', bg: '#ccfbf1', ink: '#0f766e', icon: 'wallet' },        { id: 'surat', label: 'Surat', bg: '#e0f2fe', ink: '#0369a1', icon: 'file' }      ];
+      const quickItems = [
+        { id: 'santri', label: 'Santri', bg: '#fef9c3', ink: '#a16207', icon: 'users' },
+        { id: 'guru', label: 'Guru', bg: '#dcfce7', ink: '#15803d', icon: 'users' },
+        { id: 'mapel', label: 'Mapel', bg: '#f3e8ff', ink: '#7e22ce', icon: 'book' },
+        { id: 'absensi', label: 'Absensi', bg: '#dbeafe', ink: '#1d4ed8', icon: 'check' },
+        { id: 'kalender', label: 'Kalender', bg: '#fef3c7', ink: '#b45309', icon: 'check' },
+        { id: 'nilai', label: 'Nilai', bg: '#fce7f3', ink: '#be185d', icon: 'file' },
+        { id: 'keuangan', label: 'Kas', bg: '#ccfbf1', ink: '#0f766e', icon: 'wallet' },
+        { id: 'surat', label: 'Surat', bg: '#e0f2fe', ink: '#0369a1', icon: 'file' }
+      ];
 
       box.innerHTML = `
         <div class="greet-row">
@@ -917,8 +970,8 @@
 
         <div class="search-action-row">
           <div class="search-pill">
-            <span>🔍</span>
-            <input type="text" id="home-search" placeholder="Cari nama, NIS, atau kelas..." onkeydown="if(event.key==='Enter')go('santri')" />
+            ${ICONS.search}
+            <input type="text" id="home-search" placeholder="Cari nama, NIS, atau kelas..." onkeydown="if(event.key==='Enter')pageSantri(document.getElementById('page-content'), this.value)" />
           </div>
           <button class="btn-grid-blue" onclick="toggleSheet(true)" title="Semua Menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -943,7 +996,7 @@
         </div>
 
         <div class="sec-head">
-          <h3>Ringkasan data</h3>
+          <h3>Ringkasan Pondok &amp; Kehadiran</h3>
           <button onclick="toggleSheet(true)">Semua menu</button>
         </div>
 
@@ -955,22 +1008,45 @@
             <div class="sc-icon">${ICONS.users}</div>
           </div>
           <div class="stat-card navy" onclick="go('absensi')" style="cursor:pointer">
-            <div class="sc-title">Kehadiran</div>
+            <div class="sc-title">Kehadiran Hari Ini</div>
             <div class="sc-val">${persenHadir}%</div>
-            <div class="sc-sub">${s.hadirHariIni}/${s.tercatatHariIni} hari ini</div>
+            <div class="sc-sub">${s.hadirHariIni}/${s.tercatatHariIni} santri tercatat</div>
             <div class="sc-icon">${ICONS.check}</div>
           </div>
           <div class="stat-card red" onclick="go('keuangan')" style="cursor:pointer">
-            <div class="sc-title">Tunggakan</div>
+            <div class="sc-title">Total Tunggakan</div>
             <div class="sc-val" style="font-size:17px">${rp(totalTunggakan)}</div>
-            <div class="sc-sub">Makan &amp; Syahriyyah</div>
+            <div class="sc-sub">Makan: ${rp(s.tunggakanMakan || 0)}</div>
             <div class="sc-icon">${ICONS.alert}</div>
           </div>
           <div class="stat-card green" onclick="go('keuangan')" style="cursor:pointer">
-            <div class="sc-title">Saldo Kas</div>
+            <div class="sc-title">Total Saldo Kas</div>
             <div class="sc-val" style="font-size:17px">${rp(totalSaldo)}</div>
-            <div class="sc-sub">Total aktif</div>
+            <div class="sc-sub">Tabungan beku: ${rp(s.saldoTabungan || 0)}</div>
             <div class="sc-icon">${ICONS.wallet}</div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h3>Saldo Keuangan Terpisah</h3>
+          <button onclick="go('keuangan')">Kelola Kas</button>
+        </div>
+
+        <div class="stat-grid-3">
+          <div class="stat-card navy" onclick="go('keuangan')" style="cursor:pointer">
+            <div class="sc-title">Kas Syahriyyah</div>
+            <div class="sc-val" style="font-size:18px">${rp(s.saldoSyahriyyah || 0)}</div>
+            <div class="sc-sub">Pondok &amp; Madrasah</div>
+          </div>
+          <div class="stat-card blue" onclick="go('keuangan')" style="cursor:pointer">
+            <div class="sc-title">Kas Uang Makan</div>
+            <div class="sc-val" style="font-size:18px">${rp(s.saldoMakan || 0)}</div>
+            <div class="sc-sub">Bulanan terpisah</div>
+          </div>
+          <div class="stat-card amber" onclick="go('keuangan')" style="cursor:pointer">
+            <div class="sc-title">Tabungan (Beku)</div>
+            <div class="sc-val" style="font-size:18px">${rp(s.saldoTabungan || 0)}</div>
+            <div class="sc-sub">Sisa akhir tutup buku</div>
           </div>
         </div>
 
@@ -988,8 +1064,8 @@
       STATE.charts.push(new Chart(document.getElementById('chart-kas'), {
         type: 'doughnut',
         data: {
-          labels: ['Uang Makan', 'Syahriyyah', 'Tabungan'],
-          datasets: [{ data: [Math.max(0, s.saldoMakan), Math.max(0, s.saldoSyahriyyah), Math.max(0, s.saldoTabungan)], backgroundColor: ['#2563eb', '#059669', '#0f2960'], borderWidth: 0 }]
+          labels: ['Uang Makan', 'Syahriyyah', 'Tabungan (Beku)'],
+          datasets: [{ data: [Math.max(0, s.saldoMakan), Math.max(0, s.saldoSyahriyyah), Math.max(0, s.saldoTabungan)], backgroundColor: ['#2563eb', '#0f2960', '#f59e0b'], borderWidth: 0 }]
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
       }));
@@ -1163,7 +1239,7 @@
       try { const res = await api('simpanAbsensiGuru', STATE.token, tanggal, records); toast(`Tersimpan (${res.tersimpan} guru).`); } catch (e) { toast(e.message, true); }
     }
 
-    /* ================= NILAI, KEUANGAN (+ WA), PELANGGARAN ================= */
+    /* ================= NILAI ================= */
     async function pageNilai(box) {
       const [mapelRes, nilaiRes] = await Promise.all([api('ambilMapel', STATE.token), api('ambilNilai', STATE.token, { perPage: 30, page: 1 })]);
       const opts = (mapelRes.rows || []).map(m => `<option value="${esc(m.KODE||m.KODE_MAPEL||'')}">${esc(m.KODE||m.KODE_MAPEL||'')} - ${esc(m.NAMA||m.NAMA_MAPEL||'')}</option>`).join('');
@@ -1187,281 +1263,286 @@
       try { await api('simpanNilai', STATE.token, [{ NIS, KODE_MAPEL, JENIS: document.getElementById('nl-jenis').value, SEMESTER: document.getElementById('nl-sem').value, TAHUN_AJARAN: STATE.tahunAjaran, NILAI }]); toast('Nilai tersimpan.'); pageNilai(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
     }
 
-  let _antrianWA = [];
-let _keuTab = 'syahriyyah';
+    /* ================= KEUANGAN & KAS ================= */
+    let _antrianWA = [];
+    let _keuTab = 'syahriyyah';
 
-async function pageKeuangan(box) {
-  const tabs = [
-    ['syahriyyah', 'Syahriyyah Tahapan'],
-    ['makan', 'Uang Makan Bulanan'],
-    ['massal', 'Buat Tagihan Massal'],
-    ['pengeluaran', 'Pengeluaran'],
-    ['bukukas', 'Buku Kas'],
-    ['tarif', 'Master Tarif']
-  ];
-  box.innerHTML = `
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-      ${tabs.map(([id, lbl]) => `
-        <button class="btn ${_keuTab===id?'btn-primary':'btn-outline'}" onclick="_keuTab='${id}';pageKeuangan(document.getElementById('page-content'))">${lbl}</button>
-      `).join('')}
-    </div>
-    <div id="keu-body"></div>`;
-  const body = document.getElementById('keu-body');
+    async function pageKeuangan(box) {
+      const tabs = [
+        ['syahriyyah', 'Syahriyyah Tahapan'],
+        ['makan', 'Uang Makan Bulanan'],
+        ['massal', 'Buat Tagihan Massal'],
+        ['pengeluaran', 'Pengeluaran'],
+        ['bukukas', 'Buku Kas'],
+        ['tarif', 'Master Tarif']
+      ];
+      box.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          ${tabs.map(([id, lbl]) => `
+            <button class="btn ${_keuTab===id?'btn-primary':'btn-outline'}" onclick="_keuTab='${id}';pageKeuangan(document.getElementById('page-content'))">${lbl}</button>
+          `).join('')}
+        </div>
+        <div id="keu-body"></div>`;
+      const body = document.getElementById('keu-body');
 
-  if (_keuTab === 'syahriyyah' || _keuTab === 'makan') {
-    const isMakan = _keuTab === 'makan';
-    const res = await api('ambilTagihan', STATE.token, { kategori: isMakan ? 'MAKAN' : 'SYAHRIYYAH', perPage: 150, page: 1 });
-    const rk = res.ringkasan || {};
-    _antrianWA = (res.rows || []).filter(r => r.SISA > 0);
-    const judul = isMakan ? 'Tagihan & Pembayaran Uang Makan Bulanan' : 'Tagihan & Pembayaran Syahriyyah Tahapan';
-    const sub = isMakan ? 'Terpisah dari tagihan Syahriyyah Tahapan' : 'Terpisah dari Uang Makan Bulanan (Pondok + Madrasah)';
+      if (_keuTab === 'syahriyyah' || _keuTab === 'makan') {
+        const isMakan = _keuTab === 'makan';
+        const res = await api('ambilTagihan', STATE.token, { kategori: isMakan ? 'MAKAN' : 'SYAHRIYYAH', perPage: 150, page: 1 });
+        const rk = res.ringkasan || {};
+        _antrianWA = (res.rows || []).filter(r => r.SISA > 0);
+        const judul = isMakan ? 'Tagihan & Pembayaran Uang Makan Bulanan' : 'Tagihan & Pembayaran Syahriyyah Tahapan';
+        const sub = isMakan ? 'Terpisah dari tagihan Syahriyyah Tahapan' : 'Terpisah dari Uang Makan Bulanan (Pondok + Madrasah)';
 
-    body.innerHTML = `<div class="stat-grid-3">
-      <div class="stat-card navy"><div class="sc-title">${isMakan ? 'Total Tagihan Makan' : 'Total Syahriyyah'}</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
-      <div class="stat-card green"><div class="sc-title">${isMakan ? 'Makan Terbayar' : 'Syahriyyah Terbayar'}</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
-      <div class="stat-card red"><div class="sc-title">${isMakan ? 'Tunggakan Makan' : 'Tunggakan Syahriyyah'}</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
-    </div>
-    <div class="card">
-      <div class="card-head">
-        <div><h3>${judul}</h3><div class="sub">${sub} • ${_antrianWA.length} belum lunas</div></div>
-        ${_antrianWA.length ? `<button class="btn btn-success" onclick="bukaModalWASerempak()">Tagih WA Serempak (${_antrianWA.length})</button>` : ''}
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>NIS</th><th>Nama</th><th>${isMakan ? 'Bulan Hijri' : 'Jenis / Tahap'}</th><th>Periode</th><th>Jumlah</th><th>Dibayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
-        <tbody>${(res.rows||[]).map(r=>`<tr>
-          <td>${esc(r.NIS)}</td><td><b>${esc(r.NAMA)}</b></td>
-          <td>${isMakan ? esc(r.BULAN_HIJRI || '-') : esc(r.JENIS + ' • T' + (r.TAHAP||'-'))}</td>
-          <td>${esc(r.PERIODE)}</td><td>${rp(r.JUMLAH)}</td><td>${rp(r.DIBAYAR)}</td><td>${rp(r.SISA)}</td>
-          <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
-          <td style="white-space:nowrap">
-            ${r.SISA>0 ? `<button class="btn btn-primary" style="padding:5px 9px;font-size:12px" onclick="bayarTagihanPrompt('${esc(r.ID_TAGIHAN)}','${esc(r.NAMA)}',${Number(r.SISA)})">Bayar</button> ` : ''}
-            ${r.SISA>0
-              ? `<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">WA</button>`
-              : `<button class="btn btn-success" style="padding:5px 9px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
-          </td></tr>`).join('') || `<tr><td colspan="9" style="text-align:center">Belum ada tagihan ${isMakan ? 'uang makan' : 'syahriyyah'}.</td></tr>`}</tbody>
-      </table></div>
-    </div>`;
-  } else if (_keuTab === 'massal') {
-    body.innerHTML = `<div class="card">
-      <div class="card-head"><div><h3>Buat Tagihan Syahriyyah Tahapan (Otomatis dari Sheet TARIF)</h3><div class="sub">Nominal dihitung sesuai Kelas &amp; Status Santri (Baru/Lama)</div></div></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
-        <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="bm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
-        <div class="form-group" style="margin:0"><label>Tahap</label><select id="bm-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
-        <div class="form-group" style="margin:0"><label>Kas</label><select id="bm-kas" class="form-control"><option value="SEMUA">Gabungan (Pondok + Madrasah)</option><option value="PONDOK">Khusus PONDOK</option><option value="MADRASAH">Khusus MADRASAH</option></select></div>
-        <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTagihanTahap()">Buat Tagihan Tahap</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div><h3>Buat Tagihan Uang Makan Bulanan (Terpisah)</h3><div class="sub">Masuk ke tab Uang Makan Bulanan &amp; Kas MAKAN</div></div></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
-        <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="mm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
-        <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="mm-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
-        <div class="form-group" style="margin:0"><label>Nominal (Rp)</label><input id="mm-nom" type="number" class="form-control" value="320000" /></div>
-        <button class="btn btn-success" style="height:44px;justify-content:center" onclick="prosesTagihanMakan()">Buat Tagihan Makan</button>
-      </div>
-    </div>`;
-  } else if (_keuTab === 'pengeluaran') {
-    const res = await api('ambilPengeluaran', STATE.token, {});
-    body.innerHTML = `<div class="card">
-      <div class="card-head"><h3>Input Pengeluaran Baru</h3></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
-        <div class="form-group" style="margin:0"><label>Kas</label><select id="pg-kas" class="form-control"><option>PONDOK</option><option>MADRASAH</option><option>MAKAN</option></select></div>
-        <div class="form-group" style="margin:0"><label>Subpos</label><input id="pg-subpos" class="form-control" placeholder="Dapur / Listrik" /></div>
-        <div class="form-group" style="margin:0"><label>Kategori</label><input id="pg-kat" class="form-control" placeholder="Belanja Harian" /></div>
-        <div class="form-group" style="margin:0"><label>Nama Item *</label><input id="pg-item" class="form-control" placeholder="Beras" /></div>
-        <div class="form-group" style="margin:0"><label>Jumlah</label><input id="pg-jml" type="number" class="form-control" value="1" /></div>
-        <div class="form-group" style="margin:0"><label>Satuan</label><input id="pg-sat" class="form-control" value="pcs" /></div>
-        <div class="form-group" style="margin:0"><label>Harga Satuan (Rp) *</label><input id="pg-hrg" type="number" class="form-control" placeholder="0" /></div>
-        <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="pg-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
-        <div class="form-group" style="margin:0"><label>No. Bukti</label><input id="pg-bukti" class="form-control" /></div>
-        <div class="form-group" style="margin:0"><label>Sumber Dana</label><input id="pg-sumber" class="form-control" placeholder="Kas Pondok" /></div>
-        <div class="form-group" style="margin:0"><label>Keterangan</label><input id="pg-ket" class="form-control" /></div>
-      </div>
-      <div style="margin-top:12px"><button class="btn btn-primary" onclick="kirimPengeluaran()">Simpan Pengeluaran</button></div>
-    </div>
-    <div class="card"><div class="card-head"><h3>Riwayat Pengeluaran</h3></div>
-      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Item</th><th>Qty</th><th>Nominal</th><th>Sumber</th><th>Ket</th></tr></thead>
-      <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
-    </div>`;
-  } else if (_keuTab === 'bukukas') {
-    const [res, resTB] = await Promise.all([
-      api('ambilBukuKas', STATE.token, {}),
-      api('ambilTutupBuku', STATE.token, {})
-    ]);
-    const s = res.saldo || {};
-    body.innerHTML = `<div class="stat-grid-3" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
-      <div class="stat-card navy"><div class="sc-title">Saldo Kas PONDOK</div><div class="sc-val" style="font-size:18px">${rp(s.PONDOK)}</div></div>
-      <div class="stat-card blue"><div class="sc-title">Saldo Kas MADRASAH</div><div class="sc-val" style="font-size:18px">${rp(s.MADRASAH)}</div></div>
-      <div class="stat-card green"><div class="sc-title">Saldo Kas MAKAN</div><div class="sc-val" style="font-size:18px">${rp(s.MAKAN)}</div></div>
-      <div class="stat-card amber"><div class="sc-title">Saldo TABUNGAN (Beku)</div><div class="sc-val" style="font-size:18px">${rp(s.TABUNGAN)}</div></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div><h3>Tutup Buku &amp; Bekukan Sisa ke Tabungan</h3><div class="sub">Memindahkan sisa akhir bulan/tahap ke kas TABUNGAN &amp; mengunci periode</div></div></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;">
-        <div class="form-group" style="margin:0"><label>Jenis Tutup Buku</label><select id="tb-tipe" class="form-control"><option value="TAHAP">Syahriyyah Tahapan</option><option value="MAKAN">Uang Makan Bulanan</option></select></div>
-        <div class="form-group" style="margin:0"><label>Tahap (jika Syahriyyah)</label><select id="tb-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
-        <div class="form-group" style="margin:0"><label>Bulan (jika Makan)</label><select id="tb-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
-        <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTutupBuku()">Tutup Buku Sekarang</button>
-      </div>
-    </div>
-    <div class="card"><div class="card-head"><h3>Riwayat Tutup Buku</h3></div>
-      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>TA</th><th>Periode</th><th>Total Dipindah</th><th>Status</th><th>Oleh</th></tr></thead>
-      <tbody>${(resTB.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.TAHUN_AJARAN)}</td><td><b>${esc(r.TAHAP)}</b></td><td>${rp(r.TOTAL_PINDAH)}</td><td><span class="badge ok">${esc(r.STATUS)}</span></td><td>${esc(r.OLEH)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada tutup buku.</td></tr>'}</tbody></table></div>
-    </div>
-    <div class="card"><div class="card-head"><h3>Mutasi Buku Kas</h3></div>
-      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Jenis</th><th>Nominal</th><th>Keterangan</th></tr></thead>
-      <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.SUBPOS)}</td><td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td><td>${rp(r.NOMINAL)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada mutasi.</td></tr>'}</tbody></table></div>
-    </div>`;
-  
-  } else if (_keuTab === 'tarif') {
-    const res = await api('ambilTarif', STATE.token, {});
-    window._tarifRows = res.rows || [];
-    body.innerHTML = `<div class="card">
-      <div class="card-head">
-        <div><h3>Master Tarif (${window._tarifRows.length} item)</h3><div class="sub">Ubah nominal atau tambah sub biaya baru</div></div>
-        <button class="btn btn-primary" onclick="bukaFormTarif()">+ Tambah Tarif / Sub</button>
-      </div>
-      <div id="form-tarif-wrap" style="display:none;margin-bottom:14px;padding:14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"></div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Nama Biaya</th><th>Kas</th><th>Status</th><th>Kelas</th><th>Tahap</th><th>Nominal</th><th>Aktif</th><th>Aksi</th></tr></thead>
-        <tbody>${window._tarifRows.map((r,i)=>`<tr>
-          <td><b>${esc(r.NAMA_BIAYA)}</b><div class="sub" style="font-size:11px">${esc(r.SUBPOS||'')}</div></td>
-          <td>${esc(r.KAS)}</td><td>${esc(r.STATUS_SANTRI)}</td><td>${esc(r.KELAS)}</td><td>${esc(r.TAHAP)}</td>
-          <td>${rp(r.NOMINAL)}</td>
-          <td><span class="badge ${String(r.AKTIF||'YA').toUpperCase()==='YA'?'ok':'warn'}">${esc(r.AKTIF||'YA')}</span></td>
-          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:12px" onclick="bukaFormTarif(${i})">Edit</button></td>
-        </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tarif.</td></tr>'}</tbody>
-      </table></div>
-    </div>`;
-  }
-}
+        body.innerHTML = `<div class="stat-grid-3">
+          <div class="stat-card navy"><div class="sc-title">${isMakan ? 'Total Tagihan Makan' : 'Total Syahriyyah'}</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
+          <div class="stat-card green"><div class="sc-title">${isMakan ? 'Makan Terbayar' : 'Syahriyyah Terbayar'}</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
+          <div class="stat-card red"><div class="sc-title">${isMakan ? 'Tunggakan Makan' : 'Tunggakan Syahriyyah'}</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h3>${judul}</h3><div class="sub">${sub} • ${_antrianWA.length} belum lunas</div></div>
+            ${_antrianWA.length ? `<button class="btn btn-success" onclick="bukaModalWASerempak()">Tagih WA Serempak (${_antrianWA.length})</button>` : ''}
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>NIS</th><th>Nama</th><th>${isMakan ? 'Bulan Hijri' : 'Jenis / Tahap'}</th><th>Periode</th><th>Jumlah</th><th>Dibayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>${(res.rows||[]).map(r=>`<tr>
+              <td>${esc(r.NIS)}</td><td><b>${esc(r.NAMA)}</b></td>
+              <td>${isMakan ? esc(r.BULAN_HIJRI || '-') : esc(r.JENIS + ' • T' + (r.TAHAP||'-'))}</td>
+              <td>${esc(r.PERIODE)}</td><td>${rp(r.JUMLAH)}</td><td>${rp(r.DIBAYAR)}</td><td>${rp(r.SISA)}</td>
+              <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
+              <td style="white-space:nowrap">
+                ${r.SISA>0 ? `<button class="btn btn-primary" style="padding:5px 9px;font-size:12px" onclick="bayarTagihanPrompt('${esc(r.ID_TAGIHAN)}','${esc(r.NAMA)}',${Number(r.SISA)})">Bayar</button> ` : ''}
+                ${r.SISA>0
+                  ? `<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">WA</button>`
+                  : `<button class="btn btn-success" style="padding:5px 9px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
+              </td></tr>`).join('') || `<tr><td colspan="9" style="text-align:center">Belum ada tagihan ${isMakan ? 'uang makan' : 'syahriyyah'}.</td></tr>`}</tbody>
+          </table></div>
+        </div>`;
+      } else if (_keuTab === 'massal') {
+        body.innerHTML = `<div class="card">
+          <div class="card-head"><div><h3>Buat Tagihan Syahriyyah Tahapan (Otomatis dari Sheet TARIF)</h3><div class="sub">Nominal dihitung sesuai Kelas &amp; Status Santri (Baru/Lama)</div></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+            <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="bm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
+            <div class="form-group" style="margin:0"><label>Tahap</label><select id="bm-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
+            <div class="form-group" style="margin:0"><label>Kas</label><select id="bm-kas" class="form-control"><option value="SEMUA">Gabungan (Pondok + Madrasah)</option><option value="PONDOK">Khusus PONDOK</option><option value="MADRASAH">Khusus MADRASAH</option></select></div>
+            <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTagihanTahap()">Buat Tagihan Tahap</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Buat Tagihan Uang Makan Bulanan (Terpisah)</h3><div class="sub">Masuk ke tab Uang Makan Bulanan &amp; Kas MAKAN</div></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+            <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="mm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
+            <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="mm-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+            <div class="form-group" style="margin:0"><label>Nominal (Rp)</label><input id="mm-nom" type="number" class="form-control" value="320000" /></div>
+            <button class="btn btn-success" style="height:44px;justify-content:center" onclick="prosesTagihanMakan()">Buat Tagihan Makan</button>
+          </div>
+        </div>`;
+      } else if (_keuTab === 'pengeluaran') {
+        const res = await api('ambilPengeluaran', STATE.token, {});
+        body.innerHTML = `<div class="card">
+          <div class="card-head"><h3>Input Pengeluaran Baru</h3></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+            <div class="form-group" style="margin:0"><label>Kas</label><select id="pg-kas" class="form-control"><option>PONDOK</option><option>MADRASAH</option><option>MAKAN</option></select></div>
+            <div class="form-group" style="margin:0"><label>Subpos</label><input id="pg-subpos" class="form-control" placeholder="Dapur / Listrik" /></div>
+            <div class="form-group" style="margin:0"><label>Kategori</label><input id="pg-kat" class="form-control" placeholder="Belanja Harian" /></div>
+            <div class="form-group" style="margin:0"><label>Nama Item *</label><input id="pg-item" class="form-control" placeholder="Beras" /></div>
+            <div class="form-group" style="margin:0"><label>Jumlah</label><input id="pg-jml" type="number" class="form-control" value="1" /></div>
+            <div class="form-group" style="margin:0"><label>Satuan</label><input id="pg-sat" class="form-control" value="pcs" /></div>
+            <div class="form-group" style="margin:0"><label>Harga Satuan (Rp) *</label><input id="pg-hrg" type="number" class="form-control" placeholder="0" /></div>
+            <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="pg-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+            <div class="form-group" style="margin:0"><label>No. Bukti</label><input id="pg-bukti" class="form-control" /></div>
+            <div class="form-group" style="margin:0"><label>Sumber Dana</label><input id="pg-sumber" class="form-control" placeholder="Kas Pondok" /></div>
+            <div class="form-group" style="margin:0"><label>Keterangan</label><input id="pg-ket" class="form-control" /></div>
+          </div>
+          <div style="margin-top:12px"><button class="btn btn-primary" onclick="kirimPengeluaran()">Simpan Pengeluaran</button></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>Riwayat Pengeluaran</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Item</th><th>Qty</th><th>Nominal</th><th>Sumber</th><th>Ket</th></tr></thead>
+          <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
+        </div>`;
+      } else if (_keuTab === 'bukukas') {
+        const [res, resTB] = await Promise.all([
+          api('ambilBukuKas', STATE.token, {}),
+          api('ambilTutupBuku', STATE.token, {})
+        ]);
+        const s = res.saldo || {};
+        body.innerHTML = `<div class="stat-grid-3" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+          <div class="stat-card navy"><div class="sc-title">Saldo Kas PONDOK</div><div class="sc-val" style="font-size:18px">${rp(s.PONDOK)}</div></div>
+          <div class="stat-card blue"><div class="sc-title">Saldo Kas MADRASAH</div><div class="sc-val" style="font-size:18px">${rp(s.MADRASAH)}</div></div>
+          <div class="stat-card green"><div class="sc-title">Saldo Kas MAKAN</div><div class="sc-val" style="font-size:18px">${rp(s.MAKAN)}</div></div>
+          <div class="stat-card amber"><div class="sc-title">Saldo TABUNGAN (Beku)</div><div class="sc-val" style="font-size:18px">${rp(s.TABUNGAN)}</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Tutup Buku &amp; Bekukan Sisa ke Tabungan</h3><div class="sub">Memindahkan sisa akhir bulan/tahap ke kas TABUNGAN &amp; mengunci periode</div></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;">
+            <div class="form-group" style="margin:0"><label>Jenis Tutup Buku</label><select id="tb-tipe" class="form-control"><option value="TAHAP">Syahriyyah Tahapan</option><option value="MAKAN">Uang Makan Bulanan</option></select></div>
+            <div class="form-group" style="margin:0"><label>Tahap (jika Syahriyyah)</label><select id="tb-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
+            <div class="form-group" style="margin:0"><label>Bulan (jika Makan)</label><select id="tb-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+            <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTutupBuku()">Tutup Buku Sekarang</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-head"><h3>Riwayat Tutup Buku</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>TA</th><th>Periode</th><th>Total Dipindah</th><th>Status</th><th>Oleh</th></tr></thead>
+          <tbody>${(resTB.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.TAHUN_AJARAN)}</td><td><b>${esc(r.TAHAP)}</b></td><td>${rp(r.TOTAL_PINDAH)}</td><td><span class="badge ok">${esc(r.STATUS)}</span></td><td>${esc(r.OLEH)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada tutup buku.</td></tr>'}</tbody></table></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>Mutasi Buku Kas</h3></div>
+          <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Jenis</th><th>Nominal</th><th>Keterangan</th></tr></thead>
+          <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.SUBPOS)}</td><td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td><td>${rp(r.NOMINAL)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada mutasi.</td></tr>'}</tbody></table></div>
+        </div>`;
+      } else if (_keuTab === 'tarif') {
+        const res = await api('ambilTarif', STATE.token, {});
+        window._tarifRows = res.rows || [];
+        body.innerHTML = `<div class="card">
+          <div class="card-head">
+            <div><h3>Master Tarif (${window._tarifRows.length} item)</h3><div class="sub">Ubah nominal atau tambah sub biaya baru</div></div>
+            <button class="btn btn-primary" onclick="bukaFormTarif()">+ Tambah Tarif / Sub</button>
+          </div>
+          <div id="form-tarif-wrap" style="display:none;margin-bottom:14px;padding:14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Nama Biaya</th><th>Kas</th><th>Status</th><th>Kelas</th><th>Tahap</th><th>Nominal</th><th>Aktif</th><th>Aksi</th></tr></thead>
+            <tbody>${window._tarifRows.map((r,i)=>`<tr>
+              <td><b>${esc(r.NAMA_BIAYA)}</b><div class="sub" style="font-size:11px">${esc(r.SUBPOS||'')}</div></td>
+              <td>${esc(r.KAS)}</td><td>${esc(r.STATUS_SANTRI)}</td><td>${esc(r.KELAS)}</td><td>${esc(r.TAHAP)}</td>
+              <td>${rp(r.NOMINAL)}</td>
+              <td><span class="badge ${String(r.AKTIF||'YA').toUpperCase()==='YA'?'ok':'warn'}">${esc(r.AKTIF||'YA')}</span></td>
+              <td><button class="btn btn-outline" style="padding:4px 10px;font-size:12px" onclick="bukaFormTarif(${i})">Edit</button></td>
+            </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tarif.</td></tr>'}</tbody>
+          </table></div>
+        </div>`;
+      }
+    }
 
-async function prosesTagihanTahap() {
-  const TAHUN_AJARAN = document.getElementById('bm-ta').value.trim();
-  const TAHAP = document.getElementById('bm-tahap').value;
-  const KAS = document.getElementById('bm-kas').value;
-  if (!confirm(`Buat tagihan ${KAS} Tahap ${TAHAP} (${TAHUN_AJARAN}) otomatis dari sheet TARIF?`)) return;
-  try {
-    const res = await api('buatTagihanTahapDariTarif', STATE.token, { TAHUN_AJARAN, TAHAP, KAS });
-    toast(`Selesai! ${res.dibuat} tagihan dibuat, ${res.dilewati} dilewati.`);
-    _keuTab = 'syahriyyah'; pageKeuangan(document.getElementById('page-content'));
-  } catch (e) { toast(e.message, true); }
-}
+    async function prosesTagihanTahap() {
+      const TAHUN_AJARAN = document.getElementById('bm-ta').value.trim();
+      const TAHAP = document.getElementById('bm-tahap').value;
+      const KAS = document.getElementById('bm-kas').value;
+      if (!confirm(`Buat tagihan ${KAS} Tahap ${TAHAP} (${TAHUN_AJARAN}) otomatis dari sheet TARIF?`)) return;
+      try {
+        const res = await api('buatTagihanTahapDariTarif', STATE.token, { TAHUN_AJARAN, TAHAP, KAS });
+        toast(`Selesai! ${res.dibuat} tagihan dibuat, ${res.dilewati} dilewati.`);
+        _keuTab = 'syahriyyah'; pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
 
-async function prosesTagihanMakan() {
-  const TAHUN_AJARAN = document.getElementById('mm-ta').value.trim();
-  const BULAN_HIJRI = document.getElementById('mm-bln').value;
-  const NOMINAL = Number(document.getElementById('mm-nom').value || 320000);
-  if (!confirm(`Buat tagihan Uang Makan ${BULAN_HIJRI} (${TAHUN_AJARAN}) sebesar ${rp(NOMINAL)}?`)) return;
-  try {
-    const res = await api('buatTagihanMakanBulanan', STATE.token, { TAHUN_AJARAN, BULAN_HIJRI, NOMINAL });
-    toast(`Selesai! ${res.dibuat} tagihan makan dibuat, ${res.dilewati} dilewati.`);
-    _keuTab = 'makan'; pageKeuangan(document.getElementById('page-content'));
-  } catch (e) { toast(e.message, true); }
-}
+    async function prosesTagihanMakan() {
+      const TAHUN_AJARAN = document.getElementById('mm-ta').value.trim();
+      const BULAN_HIJRI = document.getElementById('mm-bln').value;
+      const NOMINAL = Number(document.getElementById('mm-nom').value || 320000);
+      if (!confirm(`Buat tagihan Uang Makan ${BULAN_HIJRI} (${TAHUN_AJARAN}) sebesar ${rp(NOMINAL)}?`)) return;
+      try {
+        const res = await api('buatTagihanMakanBulanan', STATE.token, { TAHUN_AJARAN, BULAN_HIJRI, NOMINAL });
+        toast(`Selesai! ${res.dibuat} tagihan makan dibuat, ${res.dilewati} dilewati.`);
+        _keuTab = 'makan'; pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
 
-async function bayarTagihanPrompt(idTagihan, nama, sisa) {
-  const input = prompt(`Pembayaran untuk ${nama}\nSisa tagihan: ${rp(sisa)}\nMasukkan nominal bayar (angka saja):`, sisa);
-  if (!input) return;
-  const JUMLAH = Number(String(input).replace(/[^0-9]/g, ''));
-  if (!JUMLAH || JUMLAH <= 0) return toast('Nominal tidak valid.', true);
-  try {
-    const res = await api('simpanPembayaran', STATE.token, { ID_TAGIHAN: idTagihan, JUMLAH, METODE: 'TUNAI' });
-    toast(`Pembayaran ${rp(JUMLAH)} tersimpan (${res.status}).`);
-    pageKeuangan(document.getElementById('page-content'));
-  } catch (e) { toast(e.message, true); }
-}
+    async function bayarTagihanPrompt(idTagihan, nama, sisa) {
+      const input = prompt(`Pembayaran untuk ${nama}
+Sisa tagihan: ${rp(sisa)}
+Masukkan nominal bayar (angka saja):`, sisa);
+      if (!input) return;
+      const JUMLAH = Number(String(input).replace(/[^0-9]/g, ''));
+      if (!JUMLAH || JUMLAH <= 0) return toast('Nominal tidak valid.', true);
+      try {
+        const res = await api('simpanPembayaran', STATE.token, { ID_TAGIHAN: idTagihan, JUMLAH, METODE: 'TUNAI' });
+        toast(`Pembayaran ${rp(JUMLAH)} tersimpan (${res.status}).`);
+        pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
 
-async function kirimPengeluaran() {
-  const data = {
-    KAS: document.getElementById('pg-kas').value, SUBPOS: document.getElementById('pg-subpos').value.trim(),
-    KATEGORI: document.getElementById('pg-kat').value.trim(), NAMA_ITEM: document.getElementById('pg-item').value.trim(),
-    JUMLAH: Number(document.getElementById('pg-jml').value || 1), SATUAN: document.getElementById('pg-sat').value.trim(),
-    HARGA_SATUAN: Number(document.getElementById('pg-hrg').value || 0), BULAN_HIJRI: document.getElementById('pg-bln').value,
-    NO_BUKTI: document.getElementById('pg-bukti').value.trim(), SUMBER_DANA: document.getElementById('pg-sumber').value.trim(),
-    KETERANGAN: document.getElementById('pg-ket').value.trim()
-  };
-  if (!data.NAMA_ITEM || data.HARGA_SATUAN <= 0) return toast('Nama Item dan Harga Satuan wajib diisi.', true);
-  try {
-    await api('simpanPengeluaran', STATE.token, data);
-    toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
-    pageKeuangan(document.getElementById('page-content'));
-  } catch (e) { toast(e.message, true); }
-}
+    async function kirimPengeluaran() {
+      const data = {
+        KAS: document.getElementById('pg-kas').value, SUBPOS: document.getElementById('pg-subpos').value.trim(),
+        KATEGORI: document.getElementById('pg-kat').value.trim(), NAMA_ITEM: document.getElementById('pg-item').value.trim(),
+        JUMLAH: Number(document.getElementById('pg-jml').value || 1), SATUAN: document.getElementById('pg-sat').value.trim(),
+        HARGA_SATUAN: Number(document.getElementById('pg-hrg').value || 0), BULAN_HIJRI: document.getElementById('pg-bln').value,
+        NO_BUKTI: document.getElementById('pg-bukti').value.trim(), SUMBER_DANA: document.getElementById('pg-sumber').value.trim(),
+        KETERANGAN: document.getElementById('pg-ket').value.trim()
+      };
+      if (!data.NAMA_ITEM || data.HARGA_SATUAN <= 0) return toast('Nama Item dan Harga Satuan wajib diisi.', true);
+      try {
+        await api('simpanPengeluaran', STATE.token, data);
+        toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+        pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
 
-function bukaFormTarif(idx) {
-  const wrap = document.getElementById('form-tarif-wrap');
-  const r = (idx !== undefined && window._tarifRows) ? window._tarifRows[idx] : {};
-  wrap.style.display = 'block';
-  wrap.innerHTML = `
-    <h4 style="margin-bottom:10px">${r.ID ? 'Edit Tarif: ' + esc(r.NAMA_BIAYA) : 'Tambah Tarif / Sub Biaya Baru'}</h4>
-    <input type="hidden" id="tf-id" value="${esc(r.ID||'')}" />
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
-      <div class="form-group" style="margin:0"><label>Nama Biaya *</label><input id="tf-nama" class="form-control" value="${esc(r.NAMA_BIAYA||'')}" /></div>
-      <div class="form-group" style="margin:0"><label>Subpos</label><input id="tf-sub" class="form-control" value="${esc(r.SUBPOS||r.NAMA_BIAYA||'')}" /></div>
-      <div class="form-group" style="margin:0"><label>Kas</label><select id="tf-kas" class="form-control">${['PONDOK','MADRASAH','MAKAN'].map(k=>`<option ${String(r.KAS||'PONDOK').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
-      <div class="form-group" style="margin:0"><label>Status Santri</label><select id="tf-st" class="form-control">${['SEMUA','BARU','LAMA'].map(k=>`<option ${String(r.STATUS_SANTRI||'SEMUA').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
-      <div class="form-group" style="margin:0"><label>Kelas (cth: 3,4,5 / SEMUA)</label><input id="tf-kls" class="form-control" value="${esc(r.KELAS||'SEMUA')}" /></div>
-      <div class="form-group" style="margin:0"><label>Tahap</label><select id="tf-thp" class="form-control">${['1','2','3','SEMUA'].map(k=>`<option ${String(r.TAHAP||'1').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
-      <div class="form-group" style="margin:0"><label>Nominal (Rp) *</label><input id="tf-nom" type="number" class="form-control" value="${Number(r.NOMINAL||0)}" /></div>
-      <div class="form-group" style="margin:0"><label>Aktif</label><select id="tf-aktif" class="form-control"><option value="YA" ${String(r.AKTIF||'YA').toUpperCase()==='YA'?'selected':''}>YA</option><option value="TIDAK" ${String(r.AKTIF||'YA').toUpperCase()==='TIDAK'?'selected':''}>TIDAK</option></select></div>
-    </div>
-    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer;">
-      <input type="checkbox" id="tf-sync" checked />
-      Otomatis perbarui semua tagihan Syahriyyah yang belum lunas pada tahap ini
-    </label>
-    <div style="display:flex;gap:8px;margin-top:12px;">
-      <button class="btn btn-primary" onclick="simpanTarifUI()">Simpan Tarif</button>
-      <button class="btn btn-outline" onclick="document.getElementById('form-tarif-wrap').style.display='none'">Batal</button>
-    </div>`;
-}
+    function bukaFormTarif(idx) {
+      const wrap = document.getElementById('form-tarif-wrap');
+      const r = (idx !== undefined && window._tarifRows) ? window._tarifRows[idx] : {};
+      wrap.style.display = 'block';
+      wrap.innerHTML = `
+        <h4 style="margin-bottom:10px">${r.ID ? 'Edit Tarif: ' + esc(r.NAMA_BIAYA) : 'Tambah Tarif / Sub Biaya Baru'}</h4>
+        <input type="hidden" id="tf-id" value="${esc(r.ID||'')}" />
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+          <div class="form-group" style="margin:0"><label>Nama Biaya *</label><input id="tf-nama" class="form-control" value="${esc(r.NAMA_BIAYA||'')}" /></div>
+          <div class="form-group" style="margin:0"><label>Subpos</label><input id="tf-sub" class="form-control" value="${esc(r.SUBPOS||r.NAMA_BIAYA||'')}" /></div>
+          <div class="form-group" style="margin:0"><label>Kas</label><select id="tf-kas" class="form-control">${['PONDOK','MADRASAH','MAKAN'].map(k=>`<option ${String(r.KAS||'PONDOK').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
+          <div class="form-group" style="margin:0"><label>Status Santri</label><select id="tf-st" class="form-control">${['SEMUA','BARU','LAMA'].map(k=>`<option ${String(r.STATUS_SANTRI||'SEMUA').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
+          <div class="form-group" style="margin:0"><label>Kelas (cth: 3,4,5 / SEMUA)</label><input id="tf-kls" class="form-control" value="${esc(r.KELAS||'SEMUA')}" /></div>
+          <div class="form-group" style="margin:0"><label>Tahap</label><select id="tf-thp" class="form-control">${['1','2','3','SEMUA'].map(k=>`<option ${String(r.TAHAP||'1').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
+          <div class="form-group" style="margin:0"><label>Nominal (Rp) *</label><input id="tf-nom" type="number" class="form-control" value="${Number(r.NOMINAL||0)}" /></div>
+          <div class="form-group" style="margin:0"><label>Aktif</label><select id="tf-aktif" class="form-control"><option value="YA" ${String(r.AKTIF||'YA').toUpperCase()==='YA'?'selected':''}>YA</option><option value="TIDAK" ${String(r.AKTIF||'YA').toUpperCase()==='TIDAK'?'selected':''}>TIDAK</option></select></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer;">
+          <input type="checkbox" id="tf-sync" checked />
+          Otomatis perbarui semua tagihan Syahriyyah yang belum lunas pada tahap ini
+        </label>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-primary" onclick="simpanTarifUI()">Simpan Tarif</button>
+          <button class="btn btn-outline" onclick="document.getElementById('form-tarif-wrap').style.display='none'">Batal</button>
+        </div>`;
+    }
 
-async function simpanTarifUI() {
-  const data = {
-    ID: document.getElementById('tf-id').value.trim(),
-    NAMA_BIAYA: document.getElementById('tf-nama').value.trim(),
-    SUBPOS: document.getElementById('tf-sub').value.trim(),
-    KAS: document.getElementById('tf-kas').value,
-    STATUS_SANTRI: document.getElementById('tf-st').value,
-    KELAS: document.getElementById('tf-kls').value.trim() || 'SEMUA',
-    TAHAP: document.getElementById('tf-thp').value,
-    NOMINAL: Number(document.getElementById('tf-nom').value || 0),
-    AKTIF: document.getElementById('tf-aktif').value,
-    TAHUN_AJARAN: STATE.tahunAjaran || '1447/1448',
-    SINKRON_TAGIHAN: document.getElementById('tf-sync').checked
-  };
-  if (!data.NAMA_BIAYA) return toast('Nama biaya wajib diisi.', true);
-  try {
-    const res = await api('simpanTarif', STATE.token, data);
-    toast(`Tarif tersimpan! ${res.tagihanDiperbarui ? res.tagihanDiperbarui + ' tagihan ikut diperbarui.' : ''}`);
-    pageKeuangan(document.getElementById('page-content'));
-  } catch (e) { toast(e.message, true); }
-}
-async function prosesTutupBuku() {
-  const TIPE = document.getElementById('tb-tipe').value;
-  const TAHAP = document.getElementById('tb-tahap').value;
-  const BULAN_HIJRI = document.getElementById('tb-bln').value;
-  const label = TIPE === 'MAKAN' ? `Uang Makan ${BULAN_HIJRI}` : `Syahriyyah Tahap ${TAHAP}`;
-  if (!confirm(`Tutup buku ${label}?\nSisa saldo akan dipindahkan ke TABUNGAN dan periode ini akan dikunci.`)) return;
-  try {
-    const res = await api('tutupBukuPeriode', STATE.token, {
-      TIPE, TAHAP, BULAN_HIJRI, TAHUN_AJARAN: STATE.tahunAjaran || '1447/1448'
-    });
-    toast(`Tutup buku selesai! ${rp(res.totalPindah)} dipindahkan ke TABUNGAN.`);
-    pageKeuangan(document.getElementById('page-content'));
-  } catch (e) { toast(e.message, true); }
-}
-function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
-  let hp = String(telp || '').replace(/[^0-9]/g, '');
-  if (!hp) return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
-  if (hp.startsWith('0')) hp = '62' + hp.slice(1);
-  else if (hp.startsWith('8')) hp = '62' + hp;
+    async function simpanTarifUI() {
+      const data = {
+        ID: document.getElementById('tf-id').value.trim(),
+        NAMA_BIAYA: document.getElementById('tf-nama').value.trim(),
+        SUBPOS: document.getElementById('tf-sub').value.trim(),
+        KAS: document.getElementById('tf-kas').value,
+        STATUS_SANTRI: document.getElementById('tf-st').value,
+        KELAS: document.getElementById('tf-kls').value.trim() || 'SEMUA',
+        TAHAP: document.getElementById('tf-thp').value,
+        NOMINAL: Number(document.getElementById('tf-nom').value || 0),
+        AKTIF: document.getElementById('tf-aktif').value,
+        TAHUN_AJARAN: STATE.tahunAjaran || '1447/1448',
+        SINKRON_TAGIHAN: document.getElementById('tf-sync').checked
+      };
+      if (!data.NAMA_BIAYA) return toast('Nama biaya wajib diisi.', true);
+      try {
+        const res = await api('simpanTarif', STATE.token, data);
+        toast(`Tarif tersimpan! ${res.tagihanDiperbarui ? res.tagihanDiperbarui + ' tagihan ikut diperbarui.' : ''}`);
+        pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
 
-  const sapaan = wali ? `Bapak/Ibu ${wali}` : 'Bapak/Ibu Wali Santri';
-  let pesan = '';
+    async function prosesTutupBuku() {
+      const TIPE = document.getElementById('tb-tipe').value;
+      const TAHAP = document.getElementById('tb-tahap').value;
+      const BULAN_HIJRI = document.getElementById('tb-bln').value;
+      const label = TIPE === 'MAKAN' ? `Uang Makan ${BULAN_HIJRI}` : `Syahriyyah Tahap ${TAHAP}`;
+      if (!confirm(`Tutup buku ${label}?
+Sisa saldo akan dipindahkan ke TABUNGAN dan periode ini akan dikunci.`)) return;
+      try {
+        const res = await api('tutupBukuPeriode', STATE.token, {
+          TIPE, TAHAP, BULAN_HIJRI, TAHUN_AJARAN: STATE.tahunAjaran || '1447/1448'
+        });
+        toast(`Tutup buku selesai! ${rp(res.totalPindah)} dipindahkan ke TABUNGAN.`);
+        pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
 
-  if (tipe === 'TAGIH') {
-    pesan =
+    function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
+      let hp = String(telp || '').replace(/[^0-9]/g, '');
+      if (!hp) return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
+      if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+      else if (hp.startsWith('8')) hp = '62' + hp;
+
+      const sapaan = wali ? `Bapak/Ibu ${wali}` : 'Bapak/Ibu Wali Santri';
+      let pesan = '';
+
+      if (tipe === 'TAGIH') {
+        pesan =
 `Assalamu'alaikum Wr. Wb.
 Yth. ${sapaan}
 
@@ -1473,8 +1554,8 @@ Menginformasikan tagihan *PP Lirboyo XVI Cabang Mesuji*:
 
 Mohon berkenan untuk melakukan pembayaran. Jazakumullahu khairan.
 Wassalamu'alaikum Wr. Wb.`;
-  } else {
-    pesan =
+      } else {
+        pesan =
 `Assalamu'alaikum Wr. Wb.
 Yth. ${sapaan}
 
@@ -1486,68 +1567,69 @@ Alhamdulillah, pembayaran berikut telah kami terima (*LUNAS*):
 
 Terima kasih atas kerjasamanya. Jazakumullahu khairan.
 Wassalamu'alaikum Wr. Wb.`;
-  }
-
-  window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
-}
-
-function bukaModalWASerempak() {
-  if (!_antrianWA.length) return toast('Tidak ada tagihan yang belum lunas.');
-  let idx = 0;
-
-  function buatModal() {
-    let ov = document.getElementById('wa-serempak-ov');
-    if (ov) ov.remove();
-    ov = document.createElement('div');
-    ov.id = 'wa-serempak-ov';
-    ov.className = 'reminder-modal-overlay open';
-    ov.onclick = e => { if (e.target === ov) ov.remove(); };
-    ov.innerHTML = `<div class="reminder-modal">
-      <div class="rm-head">
-        <h3>Kirim Tagih WA Serempak</h3>
-        <button class="icon-circle-btn" onclick="document.getElementById('wa-serempak-ov').remove()">✕</button>
-      </div>
-      <div class="rm-body" id="wa-serempak-body"></div>
-      <div class="rm-foot">
-        <button class="btn btn-outline" id="wa-btn-skip">Lewati</button>
-        <button class="btn btn-success" id="wa-btn-send">Kirim &amp; Lanjut</button>
-      </div>
-    </div>`;
-    document.body.appendChild(ov);
-    tampilItem();
-  }
-
-  function tampilItem() {
-    const body = document.getElementById('wa-serempak-body');
-    if (!body) return;
-    if (idx >= _antrianWA.length) {
-      document.getElementById('wa-serempak-ov').remove();
-      toast('Semua antrian WA serempak selesai!');
-      return;
-    }
-    const r = _antrianWA[idx];
-    const hpAda = String(r.TELEPON || '').replace(/[^0-9]/g, '').length > 0;
-    body.innerHTML = `<div class="rm-item ${hpAda ? '' : 'urgent'}">
-      <span class="rm-tag">Antrian ${idx + 1} dari ${_antrianWA.length}</span>
-      <h4 style="margin-top:8px">${esc(r.NAMA)}</h4>
-      <p>Wali: <b>${esc(r.WALI || '-')}</b> (${hpAda ? esc(r.TELEPON) : 'No. HP kosong!'})</p>
-      <p>${esc(r.JENIS)} • ${esc(r.PERIODE)} • <b>${rp(r.SISA)}</b></p>
-    </div>`;
-
-    document.getElementById('wa-btn-skip').onclick = () => { idx++; tampilItem(); };
-    document.getElementById('wa-btn-send').onclick = () => {
-      if (hpAda) {
-        kirimWA('TAGIH', r.TELEPON, r.WALI, r.NAMA, r.JENIS, r.PERIODE, r.JUMLAH, r.SISA);
-      } else {
-        toast('Nomor HP kosong, otomatis dilewati.', true);
       }
-      idx++;
-      tampilItem();
-    };
-  }
 
-  buatModal();
-}
+      window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
+    }
+
+    function bukaModalWASerempak() {
+      if (!_antrianWA.length) return toast('Tidak ada tagihan yang belum lunas.');
+      let idx = 0;
+
+      function buatModal() {
+        let ov = document.getElementById('wa-serempak-ov');
+        if (ov) ov.remove();
+        ov = document.createElement('div');
+        ov.id = 'wa-serempak-ov';
+        ov.className = 'reminder-modal-overlay open';
+        ov.onclick = e => { if (e.target === ov) ov.remove(); };
+        ov.innerHTML = `<div class="reminder-modal">
+          <div class="rm-head">
+            <h3>Kirim Tagih WA Serempak</h3>
+            <button class="icon-circle-btn" onclick="document.getElementById('wa-serempak-ov').remove()">✕</button>
+          </div>
+          <div class="rm-body" id="wa-serempak-body"></div>
+          <div class="rm-foot">
+            <button class="btn btn-outline" id="wa-btn-skip">Lewati</button>
+            <button class="btn btn-success" id="wa-btn-send">Kirim &amp; Lanjut</button>
+          </div>
+        </div>`;
+        document.body.appendChild(ov);
+        tampilItem();
+      }
+
+      function tampilItem() {
+        const body = document.getElementById('wa-serempak-body');
+        if (!body) return;
+        if (idx >= _antrianWA.length) {
+          document.getElementById('wa-serempak-ov').remove();
+          toast('Semua antrian WA serempak selesai!');
+          return;
+        }
+        const r = _antrianWA[idx];
+        const hpAda = String(r.TELEPON || '').replace(/[^0-9]/g, '').length > 0;
+        body.innerHTML = `<div class="rm-item ${hpAda ? '' : 'urgent'}">
+          <span class="rm-tag">Antrian ${idx + 1} dari ${_antrianWA.length}</span>
+          <h4 style="margin-top:8px">${esc(r.NAMA)}</h4>
+          <p>Wali: <b>${esc(r.WALI || '-')}</b> (${hpAda ? esc(r.TELEPON) : 'No. HP kosong!'})</p>
+          <p>${esc(r.JENIS)} • ${esc(r.PERIODE)} • <b>${rp(r.SISA)}</b></p>
+        </div>`;
+
+        document.getElementById('wa-btn-skip').onclick = () => { idx++; tampilItem(); };
+        document.getElementById('wa-btn-send').onclick = () => {
+          if (hpAda) {
+            kirimWA('TAGIH', r.TELEPON, r.WALI, r.NAMA, r.JENIS, r.PERIODE, r.JUMLAH, r.SISA);
+          } else {
+            toast('Nomor HP kosong, otomatis dilewati.', true);
+          }
+          idx++;
+          tampilItem();
+        };
+      }
+
+      buatModal();
+    }
+
     async function pagePelanggaran(box) {
       const res = await api('ambilPelanggaran', STATE.token);
       STATE.counts.pelanggaran = res.rows.length; renderSidebar();
@@ -1804,7 +1886,7 @@ function bukaModalWASerempak() {
               <h3>Tambah Agenda Kalender Kerja</h3>
               <div class="sub">Pengingat lonceng, pop-up &amp; notif HP muncul otomatis mulai <b>H-7 (seminggu sebelum)</b></div>
             </div>
-            <button class="btn btn-outline" onclick="aktifkanNotifHP()">🔔 Aktifkan Notif HP</button>
+            <button class="btn btn-outline" onclick="aktifkanNotifHP()">Aktifkan Notif HP</button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
             <div class="form-group" style="margin:0">
