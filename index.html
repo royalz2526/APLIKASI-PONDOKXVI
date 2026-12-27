@@ -182,6 +182,8 @@
     }
 
     .sidebar-foot { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .app-credit { text-align: center; font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 8px; letter-spacing: .2px; }
+    .app-credit b { color: rgba(255,255,255,0.65); font-weight: 700; }
     .btn-logout {
       width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px; border: 1px solid rgba(255,255,255,0.14);
@@ -602,6 +604,7 @@
           <button type="submit" id="btn-submit-login" class="btn-login">Masuk</button>
           <div id="login-error" class="login-error"></div>
         </form>
+        <div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:18px;">Dibuat oleh <b style="color:#475569;">Bagas Prasetyo S. Fu</b></div>
       </div>
 
       <div class="login-right">
@@ -631,6 +634,7 @@
       <nav class="sidebar-nav" id="sidebar-nav"></nav>
       <div class="sidebar-foot">
         <button class="btn-logout" onclick="doLogout()">Keluar</button>
+        <div class="app-credit">Dibuat oleh <b>Bagas Prasetyo S. Fu</b></div>
       </div>
     </aside>
 
@@ -713,6 +717,7 @@
           <button class="sheet-pill" onclick="toggleSheet(false);go('log')">Log Sistem</button>
         </div>
         <button class="btn-sheet-logout" onclick="doLogout()">Keluar Aplikasi</button>
+        <div class="app-credit" style="color:#64748b;">Dibuat oleh <b style="color:#334155;">Bagas Prasetyo S. Fu</b></div>
       </div>
     </div>
   </div>
