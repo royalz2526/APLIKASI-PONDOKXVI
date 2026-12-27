@@ -1187,44 +1187,112 @@
       try { await api('simpanNilai', STATE.token, [{ NIS, KODE_MAPEL, JENIS: document.getElementById('nl-jenis').value, SEMESTER: document.getElementById('nl-sem').value, TAHUN_AJARAN: STATE.tahunAjaran, NILAI }]); toast('Nilai tersimpan.'); pageNilai(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
     }
 
-    async function pageKeuangan(box) {
-      const res = await api('ambilTagihan', STATE.token, { perPage: 25, page: 1 });
-      const rk = res.ringkasan || {};
-      box.innerHTML = `<div class="stat-grid-3">
-        <div class="stat-card navy"><div class="sc-title">Tagihan</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
-        <div class="stat-card green"><div class="sc-title">Terbayar</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
-        <div class="stat-card red"><div class="sc-title">Tunggakan</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
+    let _antrianWA = [];
+
+async function pageKeuangan(box) {
+  const res = await api('ambilTagihan', STATE.token, { perPage: 100, page: 1 });
+  const rk = res.ringkasan || {};
+  _antrianWA = (res.rows || []).filter(r => r.SISA > 0);
+
+  box.innerHTML = `<div class="stat-grid-3">
+    <div class="stat-card navy"><div class="sc-title">Tagihan</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
+    <div class="stat-card green"><div class="sc-title">Terbayar</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
+    <div class="stat-card red"><div class="sc-title">Tunggakan</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3>Buat Tagihan Serempak</h3>
+        <div class="sub">Otomatis membuat tagihan ke semua santri aktif (tanpa ganda)</div>
       </div>
-      <div class="card"><div class="card-head"><h3>Daftar Tagihan</h3></div>
-      <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
-      <tbody>${res.rows.map(r => `<tr>
-        <td>${esc(r.NIS)}</td>
-        <td><b>${esc(r.NAMA)}</b></td>
-        <td>${esc(r.JENIS)}</td>
-        <td>${esc(r.PERIODE)}</td>
-        <td>${rp(r.JUMLAH)}</td>
-        <td>${rp(r.SISA)}</td>
-        <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
-        <td>${r.SISA > 0
-          ? `<button class="btn btn-danger" style="padding:5px 10px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">Tagih WA</button>`
-          : `<button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
-        </td>
-      </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tagihan.</td></tr>'}</tbody></table></div></div>`;
-    }
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;">
+      <div class="form-group" style="margin:0">
+        <label>Jenis Tagihan</label>
+        <select id="ts-jenis" class="form-control">
+          <option value="SYAHRIYYAH">SYAHRIYYAH</option>
+          <option value="MAKAN">MAKAN</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin:0">
+        <label>Periode *</label>
+        <input id="ts-periode" class="form-control" placeholder="cth: Januari 2027" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label>Nominal (Rp) *</label>
+        <input id="ts-nominal" type="number" class="form-control" placeholder="320000" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label>Kelas (opsional)</label>
+        <input id="ts-kelas" class="form-control" placeholder="Kosong = Semua" />
+      </div>
+      <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="kirimTagihanSerempak()">Buat Serempak</button>
+    </div>
+  </div>
 
-    function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
-      let hp = String(telp || '').replace(/[^0-9]/g, '');
-      if (!hp) {
-        return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
-      }
-      if (hp.startsWith('0')) hp = '62' + hp.slice(1);
-      else if (hp.startsWith('8')) hp = '62' + hp;
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3>Daftar Tagihan</h3>
+        <div class="sub">${_antrianWA.length} tagihan belum lunas</div>
+      </div>
+      ${_antrianWA.length > 0
+        ? `<button class="btn btn-success" onclick="bukaModalWASerempak()">Tagih WA Serempak (${_antrianWA.length})</button>`
+        : ''}
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody>${(res.rows || []).map(r => `<tr>
+      <td>${esc(r.NIS)}</td>
+      <td><b>${esc(r.NAMA)}</b></td>
+      <td>${esc(r.JENIS)}</td>
+      <td>${esc(r.PERIODE)}</td>
+      <td>${rp(r.JUMLAH)}</td>
+      <td>${rp(r.SISA)}</td>
+      <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
+      <td>${r.SISA > 0
+        ? `<button class="btn btn-danger" style="padding:5px 10px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">Tagih WA</button>`
+        : `<button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
+      </td>
+    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tagihan.</td></tr>'}</tbody></table></div>
+  </div>`;
+}
 
-      const sapaan = wali ? `Bapak/Ibu ${wali}` : 'Bapak/Ibu Wali Santri';
-      let pesan = '';
+async function kirimTagihanSerempak() {
+  const JENIS = document.getElementById('ts-jenis').value;
+  const PERIODE = document.getElementById('ts-periode').value.trim();
+  const NOMINAL = Number(document.getElementById('ts-nominal').value || 0);
+  const KELAS = document.getElementById('ts-kelas').value.trim();
 
-      if (tipe === 'TAGIH') {
-        pesan =
+  if (!PERIODE || NOMINAL <= 0) {
+    return toast('Isi Periode dan Nominal tagihan terlebih dahulu.', true);
+  }
+  if (!confirm(`Buat tagihan ${JENIS} (${PERIODE}) sebesar ${rp(NOMINAL)} untuk ${KELAS ? 'Kelas ' + KELAS : 'SEMUA santri aktif'}?`)) return;
+
+  try {
+    const res = await api('buatTagihanSerempak', STATE.token, {
+      JENIS, PERIODE, NOMINAL, KELAS, TAHUN_AJARAN: STATE.tahunAjaran
+    });
+    toast(`Selesai! ${res.dibuat} tagihan dibuat, ${res.dilewati} dilewati (sudah ada).`);
+    pageKeuangan(document.getElementById('page-content'));
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
+  let hp = String(telp || '').replace(/[^0-9]/g, '');
+  if (!hp) {
+    return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
+  }
+  if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+  else if (hp.startsWith('8')) hp = '62' + hp;
+
+  const sapaan = wali ? `Bapak/Ibu ${wali}` : 'Bapak/Ibu Wali Santri';
+  let pesan = '';
+
+  if (tipe === 'TAGIH') {
+    pesan =
 `Assalamu'alaikum Wr. Wb.
 Yth. ${sapaan}
 
@@ -1236,8 +1304,8 @@ Menginformasikan tagihan *PP Lirboyo XVI Cabang Mesuji*:
 
 Mohon berkenan untuk melakukan pembayaran. Jazakumullahu khairan.
 Wassalamu'alaikum Wr. Wb.`;
-      } else {
-        pesan =
+  } else {
+    pesan =
 `Assalamu'alaikum Wr. Wb.
 Yth. ${sapaan}
 
@@ -1249,10 +1317,68 @@ Alhamdulillah, pembayaran berikut telah kami terima (*LUNAS*):
 
 Terima kasih atas kerjasamanya. Jazakumullahu khairan.
 Wassalamu'alaikum Wr. Wb.`;
-      }
+  }
 
-      window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
+  window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+
+function bukaModalWASerempak() {
+  if (!_antrianWA.length) return toast('Tidak ada tagihan yang belum lunas.');
+  let idx = 0;
+
+  function buatModal() {
+    let ov = document.getElementById('wa-serempak-ov');
+    if (ov) ov.remove();
+    ov = document.createElement('div');
+    ov.id = 'wa-serempak-ov';
+    ov.className = 'reminder-modal-overlay open';
+    ov.onclick = e => { if (e.target === ov) ov.remove(); };
+    ov.innerHTML = `<div class="reminder-modal">
+      <div class="rm-head">
+        <h3>Kirim Tagih WA Serempak</h3>
+        <button class="icon-circle-btn" onclick="document.getElementById('wa-serempak-ov').remove()">✕</button>
+      </div>
+      <div class="rm-body" id="wa-serempak-body"></div>
+      <div class="rm-foot">
+        <button class="btn btn-outline" id="wa-btn-skip">Lewati</button>
+        <button class="btn btn-success" id="wa-btn-send">Kirim &amp; Lanjut</button>
+      </div>
+    </div>`;
+    document.body.appendChild(ov);
+    tampilItem();
+  }
+
+  function tampilItem() {
+    const body = document.getElementById('wa-serempak-body');
+    if (!body) return;
+    if (idx >= _antrianWA.length) {
+      document.getElementById('wa-serempak-ov').remove();
+      toast('Semua antrian WA serempak selesai!');
+      return;
     }
+    const r = _antrianWA[idx];
+    const hpAda = String(r.TELEPON || '').replace(/[^0-9]/g, '').length > 0;
+    body.innerHTML = `<div class="rm-item ${hpAda ? '' : 'urgent'}">
+      <span class="rm-tag">Antrian ${idx + 1} dari ${_antrianWA.length}</span>
+      <h4 style="margin-top:8px">${esc(r.NAMA)}</h4>
+      <p>Wali: <b>${esc(r.WALI || '-')}</b> (${hpAda ? esc(r.TELEPON) : 'No. HP kosong!'})</p>
+      <p>${esc(r.JENIS)} • ${esc(r.PERIODE)} • <b>${rp(r.SISA)}</b></p>
+    </div>`;
+
+    document.getElementById('wa-btn-skip').onclick = () => { idx++; tampilItem(); };
+    document.getElementById('wa-btn-send').onclick = () => {
+      if (hpAda) {
+        kirimWA('TAGIH', r.TELEPON, r.WALI, r.NAMA, r.JENIS, r.PERIODE, r.JUMLAH, r.SISA);
+      } else {
+        toast('Nomor HP kosong, otomatis dilewati.', true);
+      }
+      idx++;
+      tampilItem();
+    };
+  }
+
+  buatModal();
+}
 
     async function pagePelanggaran(box) {
       const res = await api('ambilPelanggaran', STATE.token);
