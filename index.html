@@ -1187,7 +1187,7 @@
       try { await api('simpanNilai', STATE.token, [{ NIS, KODE_MAPEL, JENIS: document.getElementById('nl-jenis').value, SEMESTER: document.getElementById('nl-sem').value, TAHUN_AJARAN: STATE.tahunAjaran, NILAI }]); toast('Nilai tersimpan.'); pageNilai(document.getElementById('page-content')); } catch (e) { toast(e.message, true); }
     }
 
-    let _antrianWA = [];
+  let _antrianWA = [];
 let _keuTab = 'syahriyyah';
 
 async function pageKeuangan(box) {
@@ -1297,9 +1297,23 @@ async function pageKeuangan(box) {
     </div>`;
   } else if (_keuTab === 'tarif') {
     const res = await api('ambilTarif', STATE.token, {});
-    body.innerHTML = `<div class="card"><div class="card-head"><h3>Master Tarif (${(res.rows||[]).length} item)</h3></div>
-      <div class="table-wrap"><table><thead><tr><th>Nama Biaya</th><th>Kas</th><th>Status</th><th>Kelas</th><th>Tahap</th><th>Nominal</th><th>Catatan</th></tr></thead>
-      <tbody>${(res.rows||[]).map(r=>`<tr><td><b>${esc(r.NAMA_BIAYA)}</b></td><td>${esc(r.KAS)}</td><td>${esc(r.STATUS_SANTRI)}</td><td>${esc(r.KELAS)}</td><td>${esc(r.TAHAP)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.CATATAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada tarif.</td></tr>'}</tbody></table></div>
+    window._tarifRows = res.rows || [];
+    body.innerHTML = `<div class="card">
+      <div class="card-head">
+        <div><h3>Master Tarif (${window._tarifRows.length} item)</h3><div class="sub">Ubah nominal atau tambah sub biaya baru</div></div>
+        <button class="btn btn-primary" onclick="bukaFormTarif()">+ Tambah Tarif / Sub</button>
+      </div>
+      <div id="form-tarif-wrap" style="display:none;margin-bottom:14px;padding:14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Nama Biaya</th><th>Kas</th><th>Status</th><th>Kelas</th><th>Tahap</th><th>Nominal</th><th>Aktif</th><th>Aksi</th></tr></thead>
+        <tbody>${window._tarifRows.map((r,i)=>`<tr>
+          <td><b>${esc(r.NAMA_BIAYA)}</b><div class="sub" style="font-size:11px">${esc(r.SUBPOS||'')}</div></td>
+          <td>${esc(r.KAS)}</td><td>${esc(r.STATUS_SANTRI)}</td><td>${esc(r.KELAS)}</td><td>${esc(r.TAHAP)}</td>
+          <td>${rp(r.NOMINAL)}</td>
+          <td><span class="badge ${String(r.AKTIF||'YA').toUpperCase()==='YA'?'ok':'warn'}">${esc(r.AKTIF||'YA')}</span></td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:12px" onclick="bukaFormTarif(${i})">Edit</button></td>
+        </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tarif.</td></tr>'}</tbody>
+      </table></div>
     </div>`;
   }
 }
@@ -1353,6 +1367,55 @@ async function kirimPengeluaran() {
   try {
     await api('simpanPengeluaran', STATE.token, data);
     toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+    pageKeuangan(document.getElementById('page-content'));
+  } catch (e) { toast(e.message, true); }
+}
+
+function bukaFormTarif(idx) {
+  const wrap = document.getElementById('form-tarif-wrap');
+  const r = (idx !== undefined && window._tarifRows) ? window._tarifRows[idx] : {};
+  wrap.style.display = 'block';
+  wrap.innerHTML = `
+    <h4 style="margin-bottom:10px">${r.ID ? 'Edit Tarif: ' + esc(r.NAMA_BIAYA) : 'Tambah Tarif / Sub Biaya Baru'}</h4>
+    <input type="hidden" id="tf-id" value="${esc(r.ID||'')}" />
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+      <div class="form-group" style="margin:0"><label>Nama Biaya *</label><input id="tf-nama" class="form-control" value="${esc(r.NAMA_BIAYA||'')}" /></div>
+      <div class="form-group" style="margin:0"><label>Subpos</label><input id="tf-sub" class="form-control" value="${esc(r.SUBPOS||r.NAMA_BIAYA||'')}" /></div>
+      <div class="form-group" style="margin:0"><label>Kas</label><select id="tf-kas" class="form-control">${['PONDOK','MADRASAH','MAKAN'].map(k=>`<option ${String(r.KAS||'PONDOK').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
+      <div class="form-group" style="margin:0"><label>Status Santri</label><select id="tf-st" class="form-control">${['SEMUA','BARU','LAMA'].map(k=>`<option ${String(r.STATUS_SANTRI||'SEMUA').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
+      <div class="form-group" style="margin:0"><label>Kelas (cth: 3,4,5 / SEMUA)</label><input id="tf-kls" class="form-control" value="${esc(r.KELAS||'SEMUA')}" /></div>
+      <div class="form-group" style="margin:0"><label>Tahap</label><select id="tf-thp" class="form-control">${['1','2','3','SEMUA'].map(k=>`<option ${String(r.TAHAP||'1').toUpperCase()===k?'selected':''}>${k}</option>`).join('')}</select></div>
+      <div class="form-group" style="margin:0"><label>Nominal (Rp) *</label><input id="tf-nom" type="number" class="form-control" value="${Number(r.NOMINAL||0)}" /></div>
+      <div class="form-group" style="margin:0"><label>Aktif</label><select id="tf-aktif" class="form-control"><option value="YA" ${String(r.AKTIF||'YA').toUpperCase()==='YA'?'selected':''}>YA</option><option value="TIDAK" ${String(r.AKTIF||'YA').toUpperCase()==='TIDAK'?'selected':''}>TIDAK</option></select></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer;">
+      <input type="checkbox" id="tf-sync" checked />
+      Otomatis perbarui semua tagihan Syahriyyah yang belum lunas pada tahap ini
+    </label>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn btn-primary" onclick="simpanTarifUI()">Simpan Tarif</button>
+      <button class="btn btn-outline" onclick="document.getElementById('form-tarif-wrap').style.display='none'">Batal</button>
+    </div>`;
+}
+
+async function simpanTarifUI() {
+  const data = {
+    ID: document.getElementById('tf-id').value.trim(),
+    NAMA_BIAYA: document.getElementById('tf-nama').value.trim(),
+    SUBPOS: document.getElementById('tf-sub').value.trim(),
+    KAS: document.getElementById('tf-kas').value,
+    STATUS_SANTRI: document.getElementById('tf-st').value,
+    KELAS: document.getElementById('tf-kls').value.trim() || 'SEMUA',
+    TAHAP: document.getElementById('tf-thp').value,
+    NOMINAL: Number(document.getElementById('tf-nom').value || 0),
+    AKTIF: document.getElementById('tf-aktif').value,
+    TAHUN_AJARAN: STATE.tahunAjaran || '1447/1448',
+    SINKRON_TAGIHAN: document.getElementById('tf-sync').checked
+  };
+  if (!data.NAMA_BIAYA) return toast('Nama biaya wajib diisi.', true);
+  try {
+    const res = await api('simpanTarif', STATE.token, data);
+    toast(`Tarif tersimpan! ${res.tagihanDiperbarui ? res.tagihanDiperbarui + ' tagihan ikut diperbarui.' : ''}`);
     pageKeuangan(document.getElementById('page-content'));
   } catch (e) { toast(e.message, true); }
 }
