@@ -1188,103 +1188,178 @@
     }
 
     let _antrianWA = [];
+let _keuTab = 'syahriyyah';
 
 async function pageKeuangan(box) {
-  const res = await api('ambilTagihan', STATE.token, { perPage: 100, page: 1 });
-  const rk = res.ringkasan || {};
-  _antrianWA = (res.rows || []).filter(r => r.SISA > 0);
+  const tabs = [
+    ['syahriyyah', 'Syahriyyah Tahapan'],
+    ['makan', 'Uang Makan Bulanan'],
+    ['massal', 'Buat Tagihan Massal'],
+    ['pengeluaran', 'Pengeluaran'],
+    ['bukukas', 'Buku Kas'],
+    ['tarif', 'Master Tarif']
+  ];
+  box.innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      ${tabs.map(([id, lbl]) => `
+        <button class="btn ${_keuTab===id?'btn-primary':'btn-outline'}" onclick="_keuTab='${id}';pageKeuangan(document.getElementById('page-content'))">${lbl}</button>
+      `).join('')}
+    </div>
+    <div id="keu-body"></div>`;
+  const body = document.getElementById('keu-body');
 
-  box.innerHTML = `<div class="stat-grid-3">
-    <div class="stat-card navy"><div class="sc-title">Tagihan</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
-    <div class="stat-card green"><div class="sc-title">Terbayar</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
-    <div class="stat-card red"><div class="sc-title">Tunggakan</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
-  </div>
+  if (_keuTab === 'syahriyyah' || _keuTab === 'makan') {
+    const isMakan = _keuTab === 'makan';
+    const res = await api('ambilTagihan', STATE.token, { kategori: isMakan ? 'MAKAN' : 'SYAHRIYYAH', perPage: 150, page: 1 });
+    const rk = res.ringkasan || {};
+    _antrianWA = (res.rows || []).filter(r => r.SISA > 0);
+    const judul = isMakan ? 'Tagihan & Pembayaran Uang Makan Bulanan' : 'Tagihan & Pembayaran Syahriyyah Tahapan';
+    const sub = isMakan ? 'Terpisah dari tagihan Syahriyyah Tahapan' : 'Terpisah dari Uang Makan Bulanan (Pondok + Madrasah)';
 
-  <div class="card">
-    <div class="card-head">
-      <div>
-        <h3>Buat Tagihan Serempak</h3>
-        <div class="sub">Otomatis membuat tagihan ke semua santri aktif (tanpa ganda)</div>
+    body.innerHTML = `<div class="stat-grid-3">
+      <div class="stat-card navy"><div class="sc-title">${isMakan ? 'Total Tagihan Makan' : 'Total Syahriyyah'}</div><div class="sc-val" style="font-size:18px">${rp(rk.nominal)}</div><div class="sc-sub">${rk.jumlah} data</div></div>
+      <div class="stat-card green"><div class="sc-title">${isMakan ? 'Makan Terbayar' : 'Syahriyyah Terbayar'}</div><div class="sc-val" style="font-size:18px">${rp(rk.terbayar)}</div><div class="sc-sub">TA ${esc(res.tahunAjaran)}</div></div>
+      <div class="stat-card red"><div class="sc-title">${isMakan ? 'Tunggakan Makan' : 'Tunggakan Syahriyyah'}</div><div class="sc-val" style="font-size:18px">${rp(rk.tunggakan)}</div><div class="sc-sub">Belum lunas</div></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>${judul}</h3><div class="sub">${sub} • ${_antrianWA.length} belum lunas</div></div>
+        ${_antrianWA.length ? `<button class="btn btn-success" onclick="bukaModalWASerempak()">Tagih WA Serempak (${_antrianWA.length})</button>` : ''}
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>NIS</th><th>Nama</th><th>${isMakan ? 'Bulan Hijri' : 'Jenis / Tahap'}</th><th>Periode</th><th>Jumlah</th><th>Dibayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>${(res.rows||[]).map(r=>`<tr>
+          <td>${esc(r.NIS)}</td><td><b>${esc(r.NAMA)}</b></td>
+          <td>${isMakan ? esc(r.BULAN_HIJRI || '-') : esc(r.JENIS + ' • T' + (r.TAHAP||'-'))}</td>
+          <td>${esc(r.PERIODE)}</td><td>${rp(r.JUMLAH)}</td><td>${rp(r.DIBAYAR)}</td><td>${rp(r.SISA)}</td>
+          <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
+          <td style="white-space:nowrap">
+            ${r.SISA>0 ? `<button class="btn btn-primary" style="padding:5px 9px;font-size:12px" onclick="bayarTagihanPrompt('${esc(r.ID_TAGIHAN)}','${esc(r.NAMA)}',${Number(r.SISA)})">Bayar</button> ` : ''}
+            ${r.SISA>0
+              ? `<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">WA</button>`
+              : `<button class="btn btn-success" style="padding:5px 9px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
+          </td></tr>`).join('') || `<tr><td colspan="9" style="text-align:center">Belum ada tagihan ${isMakan ? 'uang makan' : 'syahriyyah'}.</td></tr>`}</tbody>
+      </table></div>
+    </div>`;
+  } else if (_keuTab === 'massal') {
+    body.innerHTML = `<div class="card">
+      <div class="card-head"><div><h3>Buat Tagihan Syahriyyah Tahapan (Otomatis dari Sheet TARIF)</h3><div class="sub">Nominal dihitung sesuai Kelas &amp; Status Santri (Baru/Lama)</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+        <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="bm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
+        <div class="form-group" style="margin:0"><label>Tahap</label><select id="bm-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
+        <div class="form-group" style="margin:0"><label>Kas</label><select id="bm-kas" class="form-control"><option value="SEMUA">Gabungan (Pondok + Madrasah)</option><option value="PONDOK">Khusus PONDOK</option><option value="MADRASAH">Khusus MADRASAH</option></select></div>
+        <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTagihanTahap()">Buat Tagihan Tahap</button>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;">
-      <div class="form-group" style="margin:0">
-        <label>Jenis Tagihan</label>
-        <select id="ts-jenis" class="form-control">
-          <option value="SYAHRIYYAH">SYAHRIYYAH</option>
-          <option value="MAKAN">MAKAN</option>
-        </select>
+    <div class="card">
+      <div class="card-head"><div><h3>Buat Tagihan Uang Makan Bulanan (Terpisah)</h3><div class="sub">Masuk ke tab Uang Makan Bulanan &amp; Kas MAKAN</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+        <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="mm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
+        <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="mm-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+        <div class="form-group" style="margin:0"><label>Nominal (Rp)</label><input id="mm-nom" type="number" class="form-control" value="320000" /></div>
+        <button class="btn btn-success" style="height:44px;justify-content:center" onclick="prosesTagihanMakan()">Buat Tagihan Makan</button>
       </div>
-      <div class="form-group" style="margin:0">
-        <label>Periode *</label>
-        <input id="ts-periode" class="form-control" placeholder="cth: Januari 2027" />
+    </div>`;
+  } else if (_keuTab === 'pengeluaran') {
+    const res = await api('ambilPengeluaran', STATE.token, {});
+    body.innerHTML = `<div class="card">
+      <div class="card-head"><h3>Input Pengeluaran Baru</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+        <div class="form-group" style="margin:0"><label>Kas</label><select id="pg-kas" class="form-control"><option>PONDOK</option><option>MADRASAH</option><option>MAKAN</option></select></div>
+        <div class="form-group" style="margin:0"><label>Subpos</label><input id="pg-subpos" class="form-control" placeholder="Dapur / Listrik" /></div>
+        <div class="form-group" style="margin:0"><label>Kategori</label><input id="pg-kat" class="form-control" placeholder="Belanja Harian" /></div>
+        <div class="form-group" style="margin:0"><label>Nama Item *</label><input id="pg-item" class="form-control" placeholder="Beras" /></div>
+        <div class="form-group" style="margin:0"><label>Jumlah</label><input id="pg-jml" type="number" class="form-control" value="1" /></div>
+        <div class="form-group" style="margin:0"><label>Satuan</label><input id="pg-sat" class="form-control" value="pcs" /></div>
+        <div class="form-group" style="margin:0"><label>Harga Satuan (Rp) *</label><input id="pg-hrg" type="number" class="form-control" placeholder="0" /></div>
+        <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="pg-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+        <div class="form-group" style="margin:0"><label>No. Bukti</label><input id="pg-bukti" class="form-control" /></div>
+        <div class="form-group" style="margin:0"><label>Sumber Dana</label><input id="pg-sumber" class="form-control" placeholder="Kas Pondok" /></div>
+        <div class="form-group" style="margin:0"><label>Keterangan</label><input id="pg-ket" class="form-control" /></div>
       </div>
-      <div class="form-group" style="margin:0">
-        <label>Nominal (Rp) *</label>
-        <input id="ts-nominal" type="number" class="form-control" placeholder="320000" />
-      </div>
-      <div class="form-group" style="margin:0">
-        <label>Kelas (opsional)</label>
-        <input id="ts-kelas" class="form-control" placeholder="Kosong = Semua" />
-      </div>
-      <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="kirimTagihanSerempak()">Buat Serempak</button>
+      <div style="margin-top:12px"><button class="btn btn-primary" onclick="kirimPengeluaran()">Simpan Pengeluaran</button></div>
     </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <div>
-        <h3>Daftar Tagihan</h3>
-        <div class="sub">${_antrianWA.length} tagihan belum lunas</div>
-      </div>
-      ${_antrianWA.length > 0
-        ? `<button class="btn btn-success" onclick="bukaModalWASerempak()">Tagih WA Serempak (${_antrianWA.length})</button>`
-        : ''}
+    <div class="card"><div class="card-head"><h3>Riwayat Pengeluaran</h3></div>
+      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Item</th><th>Qty</th><th>Nominal</th><th>Sumber</th><th>Ket</th></tr></thead>
+      <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
+    </div>`;
+  } else if (_keuTab === 'bukukas') {
+    const res = await api('ambilBukuKas', STATE.token, {});
+    const s = res.saldo || {};
+    body.innerHTML = `<div class="stat-grid-3">
+      <div class="stat-card navy"><div class="sc-title">Saldo Kas PONDOK</div><div class="sc-val" style="font-size:18px">${rp(s.PONDOK)}</div></div>
+      <div class="stat-card blue"><div class="sc-title">Saldo Kas MADRASAH</div><div class="sc-val" style="font-size:18px">${rp(s.MADRASAH)}</div></div>
+      <div class="stat-card green"><div class="sc-title">Saldo Kas MAKAN</div><div class="sc-val" style="font-size:18px">${rp(s.MAKAN)}</div></div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead>
-    <tbody>${(res.rows || []).map(r => `<tr>
-      <td>${esc(r.NIS)}</td>
-      <td><b>${esc(r.NAMA)}</b></td>
-      <td>${esc(r.JENIS)}</td>
-      <td>${esc(r.PERIODE)}</td>
-      <td>${rp(r.JUMLAH)}</td>
-      <td>${rp(r.SISA)}</td>
-      <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
-      <td>${r.SISA > 0
-        ? `<button class="btn btn-danger" style="padding:5px 10px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">Tagih WA</button>`
-        : `<button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
-      </td>
-    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center">Belum ada tagihan.</td></tr>'}</tbody></table></div>
-  </div>`;
+    <div class="card"><div class="card-head"><h3>Mutasi Buku Kas</h3></div>
+      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Jenis</th><th>Nominal</th><th>Keterangan</th></tr></thead>
+      <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.SUBPOS)}</td><td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td><td>${rp(r.NOMINAL)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada mutasi.</td></tr>'}</tbody></table></div>
+    </div>`;
+  } else if (_keuTab === 'tarif') {
+    const res = await api('ambilTarif', STATE.token, {});
+    body.innerHTML = `<div class="card"><div class="card-head"><h3>Master Tarif (${(res.rows||[]).length} item)</h3></div>
+      <div class="table-wrap"><table><thead><tr><th>Nama Biaya</th><th>Kas</th><th>Status</th><th>Kelas</th><th>Tahap</th><th>Nominal</th><th>Catatan</th></tr></thead>
+      <tbody>${(res.rows||[]).map(r=>`<tr><td><b>${esc(r.NAMA_BIAYA)}</b></td><td>${esc(r.KAS)}</td><td>${esc(r.STATUS_SANTRI)}</td><td>${esc(r.KELAS)}</td><td>${esc(r.TAHAP)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.CATATAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada tarif.</td></tr>'}</tbody></table></div>
+    </div>`;
+  }
 }
 
-async function kirimTagihanSerempak() {
-  const JENIS = document.getElementById('ts-jenis').value;
-  const PERIODE = document.getElementById('ts-periode').value.trim();
-  const NOMINAL = Number(document.getElementById('ts-nominal').value || 0);
-  const KELAS = document.getElementById('ts-kelas').value.trim();
-
-  if (!PERIODE || NOMINAL <= 0) {
-    return toast('Isi Periode dan Nominal tagihan terlebih dahulu.', true);
-  }
-  if (!confirm(`Buat tagihan ${JENIS} (${PERIODE}) sebesar ${rp(NOMINAL)} untuk ${KELAS ? 'Kelas ' + KELAS : 'SEMUA santri aktif'}?`)) return;
-
+async function prosesTagihanTahap() {
+  const TAHUN_AJARAN = document.getElementById('bm-ta').value.trim();
+  const TAHAP = document.getElementById('bm-tahap').value;
+  const KAS = document.getElementById('bm-kas').value;
+  if (!confirm(`Buat tagihan ${KAS} Tahap ${TAHAP} (${TAHUN_AJARAN}) otomatis dari sheet TARIF?`)) return;
   try {
-    const res = await api('buatTagihanSerempak', STATE.token, {
-      JENIS, PERIODE, NOMINAL, KELAS, TAHUN_AJARAN: STATE.tahunAjaran
-    });
-    toast(`Selesai! ${res.dibuat} tagihan dibuat, ${res.dilewati} dilewati (sudah ada).`);
+    const res = await api('buatTagihanTahapDariTarif', STATE.token, { TAHUN_AJARAN, TAHAP, KAS });
+    toast(`Selesai! ${res.dibuat} tagihan dibuat, ${res.dilewati} dilewati.`);
+    _keuTab = 'syahriyyah'; pageKeuangan(document.getElementById('page-content'));
+  } catch (e) { toast(e.message, true); }
+}
+
+async function prosesTagihanMakan() {
+  const TAHUN_AJARAN = document.getElementById('mm-ta').value.trim();
+  const BULAN_HIJRI = document.getElementById('mm-bln').value;
+  const NOMINAL = Number(document.getElementById('mm-nom').value || 320000);
+  if (!confirm(`Buat tagihan Uang Makan ${BULAN_HIJRI} (${TAHUN_AJARAN}) sebesar ${rp(NOMINAL)}?`)) return;
+  try {
+    const res = await api('buatTagihanMakanBulanan', STATE.token, { TAHUN_AJARAN, BULAN_HIJRI, NOMINAL });
+    toast(`Selesai! ${res.dibuat} tagihan makan dibuat, ${res.dilewati} dilewati.`);
+    _keuTab = 'makan'; pageKeuangan(document.getElementById('page-content'));
+  } catch (e) { toast(e.message, true); }
+}
+
+async function bayarTagihanPrompt(idTagihan, nama, sisa) {
+  const input = prompt(`Pembayaran untuk ${nama}\nSisa tagihan: ${rp(sisa)}\nMasukkan nominal bayar (angka saja):`, sisa);
+  if (!input) return;
+  const JUMLAH = Number(String(input).replace(/[^0-9]/g, ''));
+  if (!JUMLAH || JUMLAH <= 0) return toast('Nominal tidak valid.', true);
+  try {
+    const res = await api('simpanPembayaran', STATE.token, { ID_TAGIHAN: idTagihan, JUMLAH, METODE: 'TUNAI' });
+    toast(`Pembayaran ${rp(JUMLAH)} tersimpan (${res.status}).`);
     pageKeuangan(document.getElementById('page-content'));
-  } catch (e) {
-    toast(e.message, true);
-  }
+  } catch (e) { toast(e.message, true); }
+}
+
+async function kirimPengeluaran() {
+  const data = {
+    KAS: document.getElementById('pg-kas').value, SUBPOS: document.getElementById('pg-subpos').value.trim(),
+    KATEGORI: document.getElementById('pg-kat').value.trim(), NAMA_ITEM: document.getElementById('pg-item').value.trim(),
+    JUMLAH: Number(document.getElementById('pg-jml').value || 1), SATUAN: document.getElementById('pg-sat').value.trim(),
+    HARGA_SATUAN: Number(document.getElementById('pg-hrg').value || 0), BULAN_HIJRI: document.getElementById('pg-bln').value,
+    NO_BUKTI: document.getElementById('pg-bukti').value.trim(), SUMBER_DANA: document.getElementById('pg-sumber').value.trim(),
+    KETERANGAN: document.getElementById('pg-ket').value.trim()
+  };
+  if (!data.NAMA_ITEM || data.HARGA_SATUAN <= 0) return toast('Nama Item dan Harga Satuan wajib diisi.', true);
+  try {
+    await api('simpanPengeluaran', STATE.token, data);
+    toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+    pageKeuangan(document.getElementById('page-content'));
+  } catch (e) { toast(e.message, true); }
 }
 
 function kirimWA(tipe, telp, wali, nama, jenis, periode, jumlah, sisa) {
   let hp = String(telp || '').replace(/[^0-9]/g, '');
-  if (!hp) {
-    return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
-  }
+  if (!hp) return toast('Nomor HP wali santri belum diisi di Data Santri.', true);
   if (hp.startsWith('0')) hp = '62' + hp.slice(1);
   else if (hp.startsWith('8')) hp = '62' + hp;
 
@@ -1379,7 +1454,6 @@ function bukaModalWASerempak() {
 
   buatModal();
 }
-
     async function pagePelanggaran(box) {
       const res = await api('ambilPelanggaran', STATE.token);
       STATE.counts.pelanggaran = res.rows.length; renderSidebar();
