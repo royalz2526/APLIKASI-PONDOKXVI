@@ -561,6 +561,18 @@
       .stat-grid-3 .stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .stat-card .sc-val { font-size: 16px !important; }
     }
+  
+    /* latar lembut + kilau tombol masuk */
+    #login-screen{position:relative;overflow:hidden}
+    #login-screen::before,#login-screen::after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);opacity:.5;animation:apung 9s ease-in-out infinite alternate}
+    #login-screen::before{background:#4f83f1;top:-120px;left:-100px}
+    #login-screen::after{background:#e11d48;bottom:-140px;right:-100px;animation-delay:-4s}
+    .login-card{position:relative;z-index:1}
+    .btn-login{position:relative;overflow:hidden;background:linear-gradient(135deg,#b42335,#e63946);box-shadow:0 8px 20px rgba(225,29,72,.3)}
+    .btn-login::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:kilau 2.8s ease-in-out infinite}
+    @keyframes kilau{0%{left:-60%}55%,100%{left:130%}}
+    @keyframes apung{to{transform:translate(40px,30px) scale(1.12)}}
+    @media (prefers-reduced-motion:reduce){#login-screen::before,#login-screen::after,.btn-login::after{animation:none}.btn-login::after{display:none}}
   </style>
 </head>
 <body>
