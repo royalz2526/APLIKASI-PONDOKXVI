@@ -789,6 +789,22 @@
     const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+    // Mencocokkan bulan Hijriyyah hari ini (kalender Umm al-Qura) secara otomatis.
+    // Catatan: ini perhitungan astronomis perkiraan, bisa selisih 1 hari dari rukyat lokal
+    // terutama di awal/akhir bulan — tetap cek manual di tanggal-tanggal perbatasan bulan.
+    const URUTAN_HIJRI = ['Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan','Syawal','Dzulqodah','Dzulhijjah'];
+    function bulanHijriSekarang() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric' }).formatToParts(new Date());
+        const mNum = Number((parts.find(p => p.type === 'month') || {}).value);
+        return URUTAN_HIJRI[mNum - 1] || 'Syawal';
+      } catch (e) { return 'Syawal'; }
+    }
+    function optBulanHijri(selectedVal, idAttr) {
+      const def = selectedVal || bulanHijriSekarang();
+      return `<select id="${idAttr}" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option ${b===def?'selected':''}>${b}</option>`).join('')}</select>`;
+    }
+
     function getGreeting() {
       const h = new Date().getHours();
       if (h < 11) return 'Selamat pagi';
@@ -1342,13 +1358,15 @@
           <div class="card-head"><div><h3>Buat Tagihan Uang Makan Bulanan (Terpisah)</h3><div class="sub">Masuk ke tab Uang Makan Bulanan &amp; Kas MAKAN</div></div></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
             <div class="form-group" style="margin:0"><label>Tahun Ajaran</label><input id="mm-ta" class="form-control" value="${esc(STATE.tahunAjaran||'1447/1448')}" /></div>
-            <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="mm-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+            <div class="form-group" style="margin:0"><label>Bulan Hijri</label>${optBulanHijri(null,'mm-bln')}</div>
             <div class="form-group" style="margin:0"><label>Nominal (Rp)</label><input id="mm-nom" type="number" class="form-control" value="320000" /></div>
             <button class="btn btn-success" style="height:44px;justify-content:center" onclick="prosesTagihanMakan()">Buat Tagihan Makan</button>
           </div>
         </div>`;
       } else if (_keuTab === 'pengeluaran') {
         const res = await api('ambilPengeluaran', STATE.token, {});
+        window._pengRows = res.rows || [];
+        const bulanIni = bulanHijriSekarang();
         body.innerHTML = `<div class="card">
           <div class="card-head"><h3>Input Pengeluaran Baru</h3></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
@@ -1359,16 +1377,34 @@
             <div class="form-group" style="margin:0"><label>Jumlah</label><input id="pg-jml" type="number" class="form-control" value="1" /></div>
             <div class="form-group" style="margin:0"><label>Satuan</label><input id="pg-sat" class="form-control" value="pcs" /></div>
             <div class="form-group" style="margin:0"><label>Harga Satuan (Rp) *</label><input id="pg-hrg" type="number" class="form-control" placeholder="0" /></div>
-            <div class="form-group" style="margin:0"><label>Bulan Hijri</label><select id="pg-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+            <div class="form-group" style="margin:0"><label>Bulan Hijri</label>${optBulanHijri(bulanIni,'pg-bln')}<div class="sub" style="font-size:11px">Otomatis dicocokkan: ${esc(bulanIni)} (cek ulang manual jika dekat pergantian bulan)</div></div>
             <div class="form-group" style="margin:0"><label>No. Bukti</label><input id="pg-bukti" class="form-control" /></div>
             <div class="form-group" style="margin:0"><label>Sumber Dana</label><input id="pg-sumber" class="form-control" placeholder="Kas Pondok" /></div>
             <div class="form-group" style="margin:0"><label>Keterangan</label><input id="pg-ket" class="form-control" /></div>
           </div>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:normal;cursor:pointer;">
+              <input type="checkbox" id="pg-wa" checked /> Kirim otomatis ke grup WA (Ketua/Bendahara/Sekretaris) setelah disimpan
+            </label>
+          </div>
           <div style="margin-top:12px"><button class="btn btn-primary" onclick="kirimPengeluaran()">Simpan Pengeluaran</button></div>
         </div>
         <div class="card"><div class="card-head"><h3>Riwayat Pengeluaran</h3></div>
-          <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Item</th><th>Qty</th><th>Nominal</th><th>Sumber</th><th>Ket</th></tr></thead>
-          <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
+          <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px;">
+            <div class="form-group" style="margin:0"><label>Unduh Laporan Bulan Hijri</label>${optBulanHijri(bulanIni,'dl-bln')}</div>
+            <button class="btn btn-outline" onclick="downloadLaporanPengeluaran()">Download CSV Bulan Ini</button>
+          </div>
+          <div id="form-edit-peng-wrap" style="display:none;margin-bottom:14px;padding:14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"></div>
+          <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Bulan Hijri</th><th>Item</th><th>Qty</th><th>Nominal</th><th>Sumber</th><th>Ket</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>${(res.rows||[]).map(r=>{
+            const batal = String(r.STATUS||'')==='DIBATALKAN';
+            const aksi = batal
+              ? '<span class="sub" style="font-size:11px">—</span>'
+              : `<button class="btn btn-outline" style="padding:4px 8px;font-size:12px" onclick="kirimWAbaris('${esc(r.ID)}')">WA</button>
+                 <button class="btn btn-outline" style="padding:4px 8px;font-size:12px" onclick="bukaFormEditPengeluaran('${esc(r.ID)}')">Edit</button>
+                 <button class="btn btn-outline" style="padding:4px 8px;font-size:12px;color:#b91c1c" onclick="batalkanBarisPengeluaran('${esc(r.ID)}')">Batalkan</button>`;
+            return `<tr style="${batal?'opacity:.55;text-decoration:line-through':''}"><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.BULAN_HIJRI)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td><td>${batal?'<span class="badge warn">Dibatalkan</span>':'<span class="badge ok">Aktif</span>'}</td><td style="white-space:nowrap">${aksi}</td></tr>`;
+          }).join('') || '<tr><td colspan="10" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
         </div>`;
       } else if (_keuTab === 'bukukas') {
         const [res, resTB] = await Promise.all([
@@ -1387,7 +1423,7 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;">
             <div class="form-group" style="margin:0"><label>Jenis Tutup Buku</label><select id="tb-tipe" class="form-control"><option value="TAHAP">Syahriyyah Tahapan</option><option value="MAKAN">Uang Makan Bulanan</option></select></div>
             <div class="form-group" style="margin:0"><label>Tahap (jika Syahriyyah)</label><select id="tb-tahap" class="form-control"><option value="1">Tahap 1</option><option value="2">Tahap 2</option><option value="3">Tahap 3</option></select></div>
-            <div class="form-group" style="margin:0"><label>Bulan (jika Makan)</label><select id="tb-bln" class="form-control">${['Syawal','Dzulqodah','Dzulhijjah','Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan'].map(b=>`<option>${b}</option>`).join('')}</select></div>
+            <div class="form-group" style="margin:0"><label>Bulan (jika Makan)</label>${optBulanHijri(null,'tb-bln')}</div>
             <button class="btn btn-primary" style="height:44px;justify-content:center" onclick="prosesTutupBuku()">Tutup Buku Sekarang</button>
           </div>
         </div>
@@ -1467,14 +1503,102 @@ Masukkan nominal bayar (angka saja):`, sisa);
         JUMLAH: Number(document.getElementById('pg-jml').value || 1), SATUAN: document.getElementById('pg-sat').value.trim(),
         HARGA_SATUAN: Number(document.getElementById('pg-hrg').value || 0), BULAN_HIJRI: document.getElementById('pg-bln').value,
         NO_BUKTI: document.getElementById('pg-bukti').value.trim(), SUMBER_DANA: document.getElementById('pg-sumber').value.trim(),
-        KETERANGAN: document.getElementById('pg-ket').value.trim()
+        KETERANGAN: document.getElementById('pg-ket').value.trim(), KIRIM_WA: document.getElementById('pg-wa').checked
       };
       if (!data.NAMA_ITEM || data.HARGA_SATUAN <= 0) return toast('Nama Item dan Harga Satuan wajib diisi.', true);
       try {
-        await api('simpanPengeluaran', STATE.token, data);
-        toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+        const res = await api('simpanPengeluaran', STATE.token, data);
+        if (data.KIRIM_WA && res.wa && !res.wa.terkirim) {
+          toast('Pengeluaran tersimpan, tapi gagal kirim ke WA: ' + (res.wa.error || 'cek Token/Target di Pengaturan'), true);
+        } else if (data.KIRIM_WA && res.wa && res.wa.terkirim) {
+          toast('Pengeluaran tersimpan, masuk Buku Kas & terkirim ke grup WA!');
+        } else {
+          toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+        }
         pageKeuangan(document.getElementById('page-content'));
       } catch (e) { toast(e.message, true); }
+    }
+
+    function bukaFormEditPengeluaran(id) {
+      const r = (window._pengRows || []).find(x => String(x.ID) === String(id));
+      if (!r) return toast('Data tidak ditemukan.', true);
+      const wrap = document.getElementById('form-edit-peng-wrap');
+      wrap.style.display = 'block';
+      wrap.innerHTML = `<h4 style="margin-bottom:10px">Koreksi Pengeluaran: ${esc(r.NAMA_ITEM)}</h4>
+        <input type="hidden" id="ed-id" value="${esc(r.ID)}" />
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+          <div class="form-group" style="margin:0"><label>Subpos</label><input id="ed-subpos" class="form-control" value="${esc(r.SUBPOS||'')}" /></div>
+          <div class="form-group" style="margin:0"><label>Kategori</label><input id="ed-kat" class="form-control" value="${esc(r.KATEGORI||'')}" /></div>
+          <div class="form-group" style="margin:0"><label>Nama Item *</label><input id="ed-item" class="form-control" value="${esc(r.NAMA_ITEM||'')}" /></div>
+          <div class="form-group" style="margin:0"><label>Jumlah</label><input id="ed-jml" type="number" class="form-control" value="${esc(r.JUMLAH||1)}" /></div>
+          <div class="form-group" style="margin:0"><label>Satuan</label><input id="ed-sat" class="form-control" value="${esc(r.SATUAN||'pcs')}" /></div>
+          <div class="form-group" style="margin:0"><label>Harga Satuan (Rp) *</label><input id="ed-hrg" type="number" class="form-control" value="${esc(r.HARGA_SATUAN||0)}" /></div>
+          <div class="form-group" style="margin:0"><label>Bulan Hijri</label>${optBulanHijri(r.BULAN_HIJRI,'ed-bln')}</div>
+          <div class="form-group" style="margin:0"><label>Sumber Dana</label><input id="ed-sumber" class="form-control" value="${esc(r.SUMBER_DANA||'')}" /></div>
+          <div class="form-group" style="margin:0"><label>Keterangan</label><input id="ed-ket" class="form-control" value="${esc(r.KETERANGAN||'')}" /></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <button class="btn btn-primary" onclick="simpanEditPengeluaran()">Simpan Koreksi</button>
+          <button class="btn btn-outline" onclick="document.getElementById('form-edit-peng-wrap').style.display='none'">Batal</button>
+        </div>`;
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function simpanEditPengeluaran() {
+      const id = document.getElementById('ed-id').value;
+      const data = {
+        SUBPOS: document.getElementById('ed-subpos').value.trim(), KATEGORI: document.getElementById('ed-kat').value.trim(),
+        NAMA_ITEM: document.getElementById('ed-item').value.trim(), JUMLAH: Number(document.getElementById('ed-jml').value || 1),
+        SATUAN: document.getElementById('ed-sat').value.trim(), HARGA_SATUAN: Number(document.getElementById('ed-hrg').value || 0),
+        BULAN_HIJRI: document.getElementById('ed-bln').value, SUMBER_DANA: document.getElementById('ed-sumber').value.trim(),
+        KETERANGAN: document.getElementById('ed-ket').value.trim()
+      };
+      if (!data.NAMA_ITEM || data.HARGA_SATUAN <= 0) return toast('Nama Item dan Harga Satuan wajib diisi.', true);
+      try {
+        await api('editPengeluaran', STATE.token, id, data);
+        toast('Koreksi tersimpan, mutasi Buku Kas ikut disesuaikan.');
+        pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
+
+    async function batalkanBarisPengeluaran(id) {
+      const r = (window._pengRows || []).find(x => String(x.ID) === String(id));
+      const alasan = prompt(`Batalkan pengeluaran "${r ? r.NAMA_ITEM : id}"?\nTulis alasan pembatalan (akan tercatat di Buku Kas & log):`);
+      if (alasan === null) return;
+      if (!alasan.trim()) return toast('Alasan pembatalan wajib diisi.', true);
+      try {
+        await api('batalkanPengeluaran', STATE.token, id, alasan.trim());
+        toast('Pengeluaran dibatalkan; saldo Buku Kas otomatis disesuaikan.');
+        pageKeuangan(document.getElementById('page-content'));
+      } catch (e) { toast(e.message, true); }
+    }
+
+    async function kirimWAbaris(id) {
+      try {
+        await api('kirimPengeluaranWA', STATE.token, id);
+        toast('Catatan pengeluaran terkirim ke grup WA.');
+      } catch (e) { toast(e.message, true); }
+    }
+
+    function downloadLaporanPengeluaran() {
+      const bln = document.getElementById('dl-bln').value;
+      const rows = (window._pengRows || []).filter(r => String(r.BULAN_HIJRI) === bln);
+      if (!rows.length) return toast('Tidak ada data pengeluaran untuk bulan ' + bln + '.', true);
+      const head = ['Tanggal','Tahun Ajaran','Bulan Hijri','Kas','Subpos','Kategori','Item','Jumlah','Satuan','Harga Satuan','Nominal','No Bukti','Sumber Dana','Keterangan','Oleh'];
+      const csvEsc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = [head.map(csvEsc).join(',')];
+      let total = 0;
+      rows.forEach(r => {
+        total += Number(r.NOMINAL || 0);
+        lines.push([r.TANGGAL, r.TAHUN_AJARAN, r.BULAN_HIJRI, r.KAS, r.SUBPOS, r.KATEGORI, r.NAMA_ITEM, r.JUMLAH, r.SATUAN, r.HARGA_SATUAN, r.NOMINAL, r.NO_BUKTI, r.SUMBER_DANA, r.KETERANGAN, r.OLEH].map(csvEsc).join(','));
+      });
+      lines.push(['', '', '', '', '', '', '', '', '', 'TOTAL', total, '', '', '', ''].map(csvEsc).join(','));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Pengeluaran-${bln}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
     }
 
     function bukaFormTarif(idx) {
@@ -1760,6 +1884,10 @@ Wassalamu'alaikum Wr. Wb.`;
           <div class="form-group"><label>Tarif Makan Bulanan (Rp)</label><input id="cfg-makan" type="number" class="form-control" value="${esc(d.TARIF_MAKAN_BULANAN||'320000')}" /></div>
           <div class="form-group"><label>Catatan Kuitansi</label><input id="cfg-kuitansi" class="form-control" value="${esc(d.CATATAN_KUITANSI||'Jazakumullahu khairan.')}" /></div>
         </div>
+        <div class="card"><div class="card-head"><div><h3>Integrasi WhatsApp (Fonnte)</h3><div class="sub">Dipakai untuk kirim catatan pengeluaran ke grup WA Ketua/Bendahara/Sekretaris. Daftar &amp; ambil token di fonnte.com</div></div></div>
+          <div class="form-group"><label>Token Fonnte</label><input id="cfg-wa-token" class="form-control" value="${esc(d.WA_FONNTE_TOKEN||'')}" placeholder="token perangkat dari fonnte.com" /></div>
+          <div class="form-group"><label>Target Grup WA</label><input id="cfg-wa-target" class="form-control" value="${esc(d.WA_TARGET_GRUP||'')}" placeholder="ID grup, contoh: 120363xxxxxxxxx@g.us" /></div>
+        </div>
       </div>
       <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
         <button class="btn btn-outline" onclick="jalankanMigrasi()">Migrasi Data Lama</button>
@@ -1772,7 +1900,8 @@ Wassalamu'alaikum Wr. Wb.`;
           NAMA_LEMBAGA: document.getElementById('cfg-nama').value.trim(), LOGO_URL: document.getElementById('cfg-logo').value.trim(),
           ALAMAT_LEMBAGA: document.getElementById('cfg-alamat').value.trim(), TELEPON_LEMBAGA: document.getElementById('cfg-telp').value.trim(),
           TAHUN_AJARAN_AKTIF: document.getElementById('cfg-ta').value.trim(), TAHAP_AKTIF: document.getElementById('cfg-thp').value,
-          TARIF_MAKAN_BULANAN: document.getElementById('cfg-makan').value, CATATAN_KUITANSI: document.getElementById('cfg-kuitansi').value.trim()
+          TARIF_MAKAN_BULANAN: document.getElementById('cfg-makan').value, CATATAN_KUITANSI: document.getElementById('cfg-kuitansi').value.trim(),
+          WA_FONNTE_TOKEN: document.getElementById('cfg-wa-token').value.trim(), WA_TARGET_GRUP: document.getElementById('cfg-wa-target').value.trim()
         });
         toast('Pengaturan disimpan.');
       } catch (e) { toast(e.message, true); }
