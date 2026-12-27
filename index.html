@@ -1403,7 +1403,7 @@
               : `<button class="btn btn-outline" style="padding:4px 8px;font-size:12px" onclick="kirimWAbaris('${esc(r.ID)}')">WA</button>
                  <button class="btn btn-outline" style="padding:4px 8px;font-size:12px" onclick="bukaFormEditPengeluaran('${esc(r.ID)}')">Edit</button>
                  <button class="btn btn-outline" style="padding:4px 8px;font-size:12px;color:#b91c1c" onclick="batalkanBarisPengeluaran('${esc(r.ID)}')">Batalkan</button>`;
-            return `<tr style="${batal?'opacity:.55;text-decoration:line-through':''}"><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.BULAN_HIJRI)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td><td>${batal?'<span class="badge warn">Dibatalkan</span>':'<span class="badge ok">Aktif</span>'}</td><td style="white-space:nowrap">${aksi}</td></tr>`;
+            return `<tr style="${batal?'opacity:.55;text-decoration:line-through':''}"><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.BULAN_HIJRI)}</td><td><b>${esc(r.NAMA_ITEM)}</b></td><td>${esc(r.JUMLAH)} ${esc(r.SATUAN)}</td><td>${rp(r.NOMINAL)}</td><td>${esc(r.SUMBER_DANA)}</td><td>${esc(r.KETERANGAN)}</td><td>${batal?'<span class="badge bad">Dibatalkan</span>':'<span class="badge ok">Aktif</span>'}</td><td style="white-space:nowrap">${aksi}</td></tr>`;
           }).join('') || '<tr><td colspan="10" style="text-align:center">Belum ada pengeluaran.</td></tr>'}</tbody></table></div>
         </div>`;
       } else if (_keuTab === 'bukukas') {
