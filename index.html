@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PP Lirboyo XVI Cabang Mesuji</title>
-  <link rel="icon" href="./logo.jpg" />
+  <link rel="icon" href="./logo.png" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f2960" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -645,6 +645,7 @@
             </button>
           </div>
         </div>
+        <div id="greet-top"><div id="greet-salam" style="font-size:12px;color:#bfdbfe"></div><div style="font-size:16.5px;font-weight:800">PP Lirboyo XVI</div></div>
       </header>
 
       <main class="content" id="page-content"></main>
@@ -771,6 +772,8 @@
       search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
     };
 
+    const hariIni = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+    const q = s => esc(String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
     const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -913,6 +916,8 @@
         surat: 'Persuratan', pengguna: 'Pengguna', pengaturan: 'Pengaturan', log: 'Log Aktivitas'
       };
       document.getElementById('page-title').textContent = titles[page] || page;
+      document.getElementById('greet-top').style.display = page === 'dashboard' ? '' : 'none';
+      document.getElementById('greet-salam').textContent = getGreeting();
 
       try {
         if (page === 'dashboard') await pageDashboard(box);
@@ -960,13 +965,6 @@
       ];
 
       box.innerHTML = `
-        <div class="greet-row">
-          <img src="./logo.png" alt="Logo" onerror="this.style.display='none'" />
-          <div>
-            <div class="g-sub">${getGreeting()}</div>
-            <div class="g-name">PP Lirboyo XVI</div>
-          </div>
-        </div>
 
         <div class="search-action-row">
           <div class="search-pill">
@@ -1124,8 +1122,8 @@
           <div class="table-wrap"><table>
             <thead><tr><th>ID</th><th>Nama</th><th>Mapel</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>${res.rows.map(r => `<tr><td><b>${esc(r.ID_GURU)}</b></td><td>${esc(r.NAMA)}</td><td>${esc(r.MAPEL||'-')}</td><td>${esc(r.TELEPON||'-')}</td><td><span class="badge ${r.STATUS==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
-              <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormGuru('${esc(r.ID_GURU)}','${esc(r.NAMA)}','${esc(r.MAPEL||'')}','${esc(r.TELEPON||'')}','${esc(r.STATUS||'AKTIF')}')">Edit</button>
-              ${r.STATUS==='AKTIF'?`<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delGuru('${esc(r.ID_GURU)}')">Nonaktif</button>`:''}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada data guru.</td></tr>'}</tbody>
+              <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormGuru('${q(r.ID_GURU)}','${q(r.NAMA)}','${q(r.MAPEL||'')}','${q(r.TELEPON||'')}','${q(r.STATUS||'AKTIF')}')">Edit</button>
+              ${r.STATUS==='AKTIF'?`<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delGuru('${q(r.ID_GURU)}')">Nonaktif</button>`:''}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada data guru.</td></tr>'}</tbody>
           </table></div></div>`;
     }
     function isiFormGuru(id, nama, mapel, telp, status) {
@@ -1168,8 +1166,8 @@
             <tbody>${res.rows.map(r => {
               const kd = r.KODE || r.KODE_MAPEL || '', nm = r.NAMA || r.NAMA_MAPEL || '';
               return `<tr><td><b>${esc(kd)}</b></td><td>${esc(nm)}</td><td>${esc(r.KELAS||'-')}</td><td>${esc(r.KETERANGAN||'-')}</td>
-                <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormMapel('${esc(kd)}','${esc(nm)}','${esc(r.KELAS||'')}','${esc(r.KETERANGAN||'')}')">Edit</button>
-                <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delMapel('${esc(kd)}')">Hapus</button></td></tr>`;
+                <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormMapel('${q(kd)}','${q(nm)}','${q(r.KELAS||'')}','${q(r.KETERANGAN||'')}')">Edit</button>
+                <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="delMapel('${q(kd)}')">Hapus</button></td></tr>`;
             }).join('') || '<tr><td colspan="5" style="text-align:center">Belum ada data mapel.</td></tr>'}</tbody>
           </table></div></div>`;
     }
@@ -1189,11 +1187,11 @@
     }
 
     /* ================= ABSENSI SANTRI & GURU ================= */
-    async function pageAbsensi(box, tanggal = new Date().toISOString().slice(0,10), kelas = '') {
+    async function pageAbsensi(box, tanggal = hariIni(), kelas = '') {
       const [klsRes, absRes] = await Promise.all([api('ambilDaftarKelas', STATE.token), api('ambilAbsensiHarian', STATE.token, { tanggal, kelas })]);
       const kelasOpts = (klsRes.kelas || []).map(k => `<option value="${esc(k)}" ${String(kelas)===String(k)?'selected':''}>Kelas ${esc(k)}</option>`).join('');
       box.innerHTML = `<div class="card">
-        <div class="card-head"><div><h3>Absensi Santri</h3><div class="sub">${esc(absRes.tanggal)} (${absRes.rows.length} santri)</div></div><button class="btn btn-success" onclick="saveAbsensiSantri('${esc(absRes.tanggal)}')">Simpan</button></div>
+        <div class="card-head"><div><h3>Absensi Santri</h3><div class="sub">${esc(absRes.tanggal)} (${absRes.rows.length} santri)</div></div><button class="btn btn-success" onclick="saveAbsensiSantri('${q(absRes.tanggal)}')">Simpan</button></div>
         <div class="toolbar">
           <input type="date" id="abs-tgl" class="form-control" style="max-width:170px" value="${esc(absRes.tanggal)}" />
           <select id="abs-kelas" class="form-control" style="max-width:170px"><option value="">Semua Kelas</option>${kelasOpts}</select>
@@ -1215,10 +1213,10 @@
       try { const res = await api('simpanAbsensi', STATE.token, tanggal, records); toast(`Tersimpan (${res.tersimpan} santri).`); } catch (e) { toast(e.message, true); }
     }
 
-    async function pageAbsenGuru(box, tanggal = new Date().toISOString().slice(0,10)) {
+    async function pageAbsenGuru(box, tanggal = hariIni()) {
       const res = await api('ambilAbsensiGuru', STATE.token, { tanggal });
       box.innerHTML = `<div class="card">
-        <div class="card-head"><div><h3>Absensi Guru</h3><div class="sub">${esc(res.tanggal)} (${res.rows.length} guru)</div></div><button class="btn btn-success" onclick="saveAbsensiGuru('${esc(res.tanggal)}')">Simpan</button></div>
+        <div class="card-head"><div><h3>Absensi Guru</h3><div class="sub">${esc(res.tanggal)} (${res.rows.length} guru)</div></div><button class="btn btn-success" onclick="saveAbsensiGuru('${q(res.tanggal)}')">Simpan</button></div>
         <div class="toolbar">
           <input type="date" id="abg-tgl" class="form-control" style="max-width:170px" value="${esc(res.tanggal)}" />
           <button class="btn btn-primary" onclick="pageAbsenGuru(document.getElementById('page-content'), document.getElementById('abg-tgl').value)">Tampilkan</button>
@@ -1311,10 +1309,10 @@
               <td>${esc(r.PERIODE)}</td><td>${rp(r.JUMLAH)}</td><td>${rp(r.DIBAYAR)}</td><td>${rp(r.SISA)}</td>
               <td><span class="badge ${r.SISA<=0?'ok':'warn'}">${r.SISA<=0?'LUNAS':'BELUM'}</span></td>
               <td style="white-space:nowrap">
-                ${r.SISA>0 ? `<button class="btn btn-primary" style="padding:5px 9px;font-size:12px" onclick="bayarTagihanPrompt('${esc(r.ID_TAGIHAN)}','${esc(r.NAMA)}',${Number(r.SISA)})">Bayar</button> ` : ''}
+                ${r.SISA>0 ? `<button class="btn btn-primary" style="padding:5px 9px;font-size:12px" onclick="bayarTagihanPrompt('${q(r.ID_TAGIHAN)}','${q(r.NAMA)}',${Number(r.SISA)})">Bayar</button> ` : ''}
                 ${r.SISA>0
-                  ? `<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="kirimWA('TAGIH','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">WA</button>`
-                  : `<button class="btn btn-success" style="padding:5px 9px;font-size:12px" onclick="kirimWA('LUNAS','${esc(r.TELEPON||'')}','${esc(r.WALI||'')}','${esc(r.NAMA)}','${esc(r.JENIS)}','${esc(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
+                  ? `<button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="kirimWA('TAGIH','${q(r.TELEPON||'')}','${q(r.WALI||'')}','${q(r.NAMA)}','${q(r.JENIS)}','${q(r.PERIODE)}',${Number(r.JUMLAH||0)},${Number(r.SISA||0)})">WA</button>`
+                  : `<button class="btn btn-success" style="padding:5px 9px;font-size:12px" onclick="kirimWA('LUNAS','${q(r.TELEPON||'')}','${q(r.WALI||'')}','${q(r.NAMA)}','${q(r.JENIS)}','${q(r.PERIODE)}',${Number(r.JUMLAH||0)},0)">Bukti WA</button>`}
               </td></tr>`).join('') || `<tr><td colspan="9" style="text-align:center">Belum ada tagihan ${isMakan ? 'uang makan' : 'syahriyyah'}.</td></tr>`}</tbody>
           </table></div>
         </div>`;
@@ -1636,7 +1634,7 @@ Wassalamu'alaikum Wr. Wb.`;
       box.innerHTML = `<div class="card">
         <div class="card-head"><h3>Catat Pelanggaran</h3></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
-          <div class="form-group" style="margin:0"><label>Tanggal</label><input id="plg-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" /></div>
+          <div class="form-group" style="margin:0"><label>Tanggal</label><input id="plg-tgl" type="date" class="form-control" value="${hariIni()}" /></div>
           <div class="form-group" style="margin:0"><label>NIS *</label><input id="plg-nis" class="form-control" placeholder="L1626001" /></div>
           <div class="form-group" style="margin:0"><label>Nama</label><input id="plg-nama" class="form-control" placeholder="Nama santri" /></div>
           <div class="form-group" style="margin:0"><label>Pelanggaran *</label><input id="plg-jenis" class="form-control" placeholder="Terlambat" /></div>
@@ -1672,7 +1670,7 @@ Wassalamu'alaikum Wr. Wb.`;
         <div class="card-head"><h3>Catat Surat Baru</h3></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
           <div class="form-group" style="margin:0"><label>Jenis</label><select id="srt-jenis" class="form-control"><option value="MASUK">MASUK</option><option value="KELUAR">KELUAR</option></select></div>
-          <div class="form-group" style="margin:0"><label>Tanggal</label><input id="srt-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" /></div>
+          <div class="form-group" style="margin:0"><label>Tanggal</label><input id="srt-tgl" type="date" class="form-control" value="${hariIni()}" /></div>
           <div class="form-group" style="margin:0"><label>Nomor *</label><input id="srt-nomor" class="form-control" placeholder="001/PP-L16/..." /></div>
           <div class="form-group" style="margin:0"><label>Pihak *</label><input id="srt-pihak" class="form-control" placeholder="Pengirim/Tujuan" /></div>
           <div class="form-group" style="margin:0"><label>Perihal *</label><input id="srt-perihal" class="form-control" placeholder="Undangan" /></div>
@@ -1716,8 +1714,8 @@ Wassalamu'alaikum Wr. Wb.`;
       <div class="card"><div class="card-head"><h3>Daftar Akun</h3></div>
       <div class="table-wrap"><table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead>
       <tbody>${res.rows.map(r => `<tr><td><b>${esc(r.USERNAME)}</b></td><td>${esc(r.NAMA)}</td><td><span class="pill">${esc(r.PERAN)}</span></td><td><span class="badge ${r.STATUS==='AKTIF'?'ok':'bad'}">${esc(r.STATUS)}</span></td>
-        <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormUser('${esc(r.ID)}','${esc(r.USERNAME)}','${esc(r.NAMA)}','${esc(r.PERAN)}','${esc(r.STATUS)}','${esc(r.NIS_REF||'')}')">Edit</button>
-        <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="resetPassUser('${esc(r.ID)}','${esc(r.USERNAME)}')">Reset</button></td></tr>`).join('')}</tbody></table></div></div>`;
+        <td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px" onclick="isiFormUser('${q(r.ID)}','${q(r.USERNAME)}','${q(r.NAMA)}','${q(r.PERAN)}','${q(r.STATUS)}','${q(r.NIS_REF||'')}')">Edit</button>
+        <button class="btn btn-danger" style="padding:5px 9px;font-size:12px" onclick="resetPassUser('${q(r.ID)}','${q(r.USERNAME)}')">Reset</button></td></tr>`).join('')}</tbody></table></div></div>`;
     }
     function isiFormUser(id, user, nama, peran, status, nis) {
       document.getElementById('usr-id').value = id; document.getElementById('usr-user').value = user; document.getElementById('usr-user').disabled = true;
@@ -1817,7 +1815,7 @@ Wassalamu'alaikum Wr. Wb.`;
         }
       }
       if (autoPopup && dekat.length > 0) {
-        const todayKey = 'L16_REMIND_SHOWN_' + new Date().toISOString().slice(0, 10);
+        const todayKey = 'L16_REMIND_SHOWN_' + hariIni();
         if (!sessionStorage.getItem(todayKey)) {
           sessionStorage.setItem(todayKey, '1');
           openReminderModal();
@@ -1891,7 +1889,7 @@ Wassalamu'alaikum Wr. Wb.`;
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
             <div class="form-group" style="margin:0">
               <label>Tanggal Agenda *</label>
-              <input id="kal-tgl" type="date" class="form-control" value="${new Date().toISOString().slice(0,10)}" />
+              <input id="kal-tgl" type="date" class="form-control" value="${hariIni()}" />
             </div>
             <div class="form-group" style="margin:0">
               <label>Nama Agenda / Kegiatan *</label>
@@ -1956,5 +1954,126 @@ Wassalamu'alaikum Wr. Wb.`;
 
     if (STATE.token) enterApp();
   </script>
+<script>
+/* ===== Form santri + impor Excel santri & guru ===== */
+(() => {
+  const $ = id => document.getElementById(id);
+  const boleh = () => ['ADMIN', 'SEKRETARIS'].includes(STATE.peran);
+  const F = [['NIS', 'NIS (kosong = otomatis)'], ['NAMA', 'Nama lengkap'], ['JK', 'L/P', ['L', 'P']], ['KELAS', 'Kelas'], ['KAMAR', 'Kamar'],
+    ['WALI', 'Nama wali'], ['TELEPON', 'Telepon'], ['ALAMAT', 'Alamat'], ['TEMPAT_LAHIR', 'Tempat lahir'], ['TANGGAL_LAHIR', 'Tanggal lahir', 'date'],
+    ['TAHUN_MASUK', 'Tahun masuk'], ['STATUS', 'Status', ['AKTIF', 'NONAKTIF']]];
+  const KOLOM = { santri: F.map(f => f[0]), guru: ['ID_GURU', 'NAMA', 'MAPEL', 'TELEPON', 'STATUS'] };
+  const ALIAS = { HP: 'TELEPON', NO_HP: 'TELEPON', 'NO._HP': 'TELEPON', NO_TELEPON: 'TELEPON', NAMA_LENGKAP: 'NAMA', NAMA_GURU: 'NAMA', MATA_PELAJARAN: 'MAPEL' };
+  const hp = v => "'" + String(v).replace(/^'/, '').replace(/^8/, '08');
+  const dua = n => String(n).padStart(2, '0');
+  const tanggal = v => {
+    if (typeof v === 'number') { const d = XLSX.SSF.parse_date_code(v); return `${d.y}-${dua(d.m)}-${dua(d.d)}`; }
+    const m = String(v).trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+    return m ? `${m[3]}-${dua(m[2])}-${dua(m[1])}` : String(v).trim();
+  };
+  const olah = (jenis, baris) => baris.map(b => {
+    const d = {};
+    Object.entries(b).forEach(([k, v]) => {
+      k = k.trim().toUpperCase().replace(/\s+/g, '_'); k = ALIAS[k] || k;
+      if (!KOLOM[jenis].includes(k) || String(v).trim() === '') return;
+      d[k] = k === 'TANGGAL_LAHIR' ? tanggal(v) : String(v).trim();
+    });
+    if (d.STATUS) d.STATUS = d.STATUS.toUpperCase().replace(/[\s-]/g, '');
+    if (d.TELEPON) d.TELEPON = hp(d.TELEPON);
+    return d;
+  }).filter(d => d.NAMA);
+  const muat = () => window.XLSX ? Promise.resolve() : new Promise((ok, gagal) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = ok; s.onerror = () => { s.remove(); gagal(new Error('Gagal memuat pembaca Excel. Periksa internet.')); };
+    document.head.append(s);
+  });
+  async function template(jenis) {
+    await muat();
+    const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([KOLOM[jenis]]);
+    ws['!cols'] = KOLOM[jenis].map(() => ({ wch: 18 }));
+    XLSX.utils.book_append_sheet(wb, ws, jenis.toUpperCase());
+    XLSX.writeFile(wb, `template_${jenis}.xlsx`);
+  }
+  async function impor(jenis, file, info) {
+    await muat();
+    const wb = XLSX.read(await file.arrayBuffer());
+    const data = olah(jenis, XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
+    if (!data.length) throw new Error('Tidak ada baris dengan NAMA. Gunakan template.');
+    if (!confirm(`Impor ${data.length} data ${jenis}?`)) return 'Impor dibatalkan.';
+    let ok = 0, lewat = 0;
+    if (jenis === 'santri') {
+      for (let i = 0; i < data.length; i += 100) {
+        info.textContent = `Mengirim ${i} dari ${data.length}...`;
+        const r = await api('simpanSantriBatch', STATE.token, data.slice(i, i + 100));
+        ok += r.sukses; lewat += r.dilewati;
+      }
+    } else {
+      const lama = (await api('ambilGuru', STATE.token)).rows;
+      const nama = new Set(lama.map(g => String(g.NAMA).trim().toLowerCase()));
+      for (const d of data) {
+        const ada = d.ID_GURU && lama.find(g => String(g.ID_GURU) === d.ID_GURU);
+        if (!ada && nama.has(d.NAMA.toLowerCase())) { lewat++; continue; }
+        info.textContent = `Mengirim ${ok + lewat + 1} dari ${data.length}...`;
+        const isi = { ...ada, ...d };
+        if (isi.TELEPON) isi.TELEPON = hp(isi.TELEPON);
+        await api('simpanGuru', STATE.token, isi);
+        nama.add(d.NAMA.toLowerCase()); ok++;
+      }
+    }
+    return `Impor selesai: ${ok} tersimpan, ${lewat} dilewati.`;
+  }
+  function kartuImpor(box, jenis, muatUlang) {
+    box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Impor ${jenis} dari Excel</h3></div>
+      <div class="toolbar"><button class="btn btn-outline" id="x-tpl">Unduh template</button>
+      <label class="btn btn-success">Pilih file Excel<input type="file" id="x-file" accept=".xlsx,.xls,.csv" hidden></label></div><div id="x-info"></div></div>`);
+    $('x-tpl').onclick = () => template(jenis).catch(e => toast(e.message, true));
+    $('x-file').onchange = async e => {
+      const input = e.target, info = $('x-info');
+      if (!input.files[0]) return;
+      input.disabled = true; info.textContent = 'Membaca file... jangan tutup halaman.';
+      try { const pesan = await impor(jenis, input.files[0], info); await muatUlang($('page-content')); toast(pesan); }
+      catch (err) { info.textContent = err.message; }
+      finally { input.disabled = false; input.value = ''; }
+    };
+  }
+  const guruLama = pageGuru;
+  pageGuru = async box => { await guruLama(box); kartuImpor(box, 'guru', pageGuru); };
+
+  const santriLama = pageSantri;
+  pageSantri = async (box, q) => {
+    await santriLama(box, q);
+    if (!boleh()) return;
+    const rows = (await api('ambilSantri', STATE.token, { search: q || '', perPage: 30, page: 1 })).rows;
+    const t = box.querySelector('table');
+    t.tHead.rows[0].insertAdjacentHTML('beforeend', '<th>Aksi</th>');
+    box.insertAdjacentHTML('afterbegin', `<div class="card"><div class="card-head"><h3>Tambah atau edit santri</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${F.map(([k, label, tipe]) => `<div class="form-group"><label>${label}</label>${Array.isArray(tipe)
+        ? `<select id="s-${k}" class="form-control">${tipe.map(o => `<option>${o}</option>`).join('')}</select>`
+        : `<input id="s-${k}" type="${tipe || 'text'}" class="form-control">`}</div>`).join('')}</div>
+      <button class="btn btn-primary" id="s-simpan">Simpan santri</button></div>`);
+    rows.forEach((r, i) => {
+      const b = Object.assign(document.createElement('button'), { className: 'btn btn-outline', textContent: 'Edit' });
+      b.onclick = () => {
+        F.forEach(([k]) => { $('s-' + k).value = String(r[k] ?? ''); });
+        $('s-NIS').readOnly = true; scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      t.tBodies[0].rows[i].insertCell().append(b);
+    });
+    $('s-simpan').onclick = async e => {
+      const data = Object.fromEntries(F.map(([k]) => [k, $('s-' + k).value.trim()]));
+      if (!data.NAMA) return toast('Nama wajib diisi.', true);
+      if (data.TELEPON) data.TELEPON = hp(data.TELEPON);
+      e.target.disabled = true;
+      try {
+        const r = await api('simpanSantri', STATE.token, data);
+        toast(r.sukses ? 'Santri tersimpan.' : 'Dilewati: nama dan kelas ini sudah ada.', !r.sukses);
+        await pageSantri($('page-content'));
+      } catch (err) { toast(err.message, true); e.target.disabled = false; }
+    };
+    kartuImpor(box, 'santri', pageSantri);
+  };
+})();
+</script>
 </body>
 </html>
