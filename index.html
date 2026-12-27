@@ -1384,7 +1384,7 @@
           </div>
           <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:6px;font-weight:normal;cursor:pointer;">
-              <input type="checkbox" id="pg-wa" checked /> Kirim otomatis ke grup WA (Ketua/Bendahara/Sekretaris) setelah disimpan
+              <input type="checkbox" id="pg-wa" checked /> Buka WhatsApp untuk kirim ke grup (Ketua/Bendahara/Sekretaris) setelah disimpan
             </label>
           </div>
           <div style="margin-top:12px"><button class="btn btn-primary" onclick="kirimPengeluaran()">Simpan Pengeluaran</button></div>
@@ -1503,17 +1503,15 @@ Masukkan nominal bayar (angka saja):`, sisa);
         JUMLAH: Number(document.getElementById('pg-jml').value || 1), SATUAN: document.getElementById('pg-sat').value.trim(),
         HARGA_SATUAN: Number(document.getElementById('pg-hrg').value || 0), BULAN_HIJRI: document.getElementById('pg-bln').value,
         NO_BUKTI: document.getElementById('pg-bukti').value.trim(), SUMBER_DANA: document.getElementById('pg-sumber').value.trim(),
-        KETERANGAN: document.getElementById('pg-ket').value.trim(), KIRIM_WA: document.getElementById('pg-wa').checked
+        KETERANGAN: document.getElementById('pg-ket').value.trim()
       };
       if (!data.NAMA_ITEM || data.HARGA_SATUAN <= 0) return toast('Nama Item dan Harga Satuan wajib diisi.', true);
+      const kirimWaSetelahnya = document.getElementById('pg-wa').checked;
       try {
         const res = await api('simpanPengeluaran', STATE.token, data);
-        if (data.KIRIM_WA && res.wa && !res.wa.terkirim) {
-          toast('Pengeluaran tersimpan, tapi gagal kirim ke WA: ' + (res.wa.error || 'cek Token/Target di Pengaturan'), true);
-        } else if (data.KIRIM_WA && res.wa && res.wa.terkirim) {
-          toast('Pengeluaran tersimpan, masuk Buku Kas & terkirim ke grup WA!');
-        } else {
-          toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+        toast('Pengeluaran tersimpan & otomatis masuk Buku Kas!');
+        if (kirimWaSetelahnya) {
+          kirimPengeluaranWA(Object.assign({ ID: res.id, TANGGAL: new Date().toISOString().slice(0,10) }, data));
         }
         pageKeuangan(document.getElementById('page-content'));
       } catch (e) { toast(e.message, true); }
@@ -1573,11 +1571,31 @@ Masukkan nominal bayar (angka saja):`, sisa);
       } catch (e) { toast(e.message, true); }
     }
 
-    async function kirimWAbaris(id) {
-      try {
-        await api('kirimPengeluaranWA', STATE.token, id);
-        toast('Catatan pengeluaran terkirim ke grup WA.');
-      } catch (e) { toast(e.message, true); }
+    // Sama seperti kirimWA() untuk tagihan santri: dibuka lewat wa.me, tanpa API/token pihak ketiga.
+    // Bedanya, ini untuk grup (bukan nomor pribadi), dan WhatsApp tidak mengizinkan link langsung
+    // membuka grup tertentu — jadi jendela "Bagikan ke..." akan terbuka, lalu pilih sendiri
+    // grup Pengeluaran (Ketua/Bendahara/Sekretaris) dan tekan Kirim.
+    function kirimPengeluaranWA(r) {
+      const pesan =
+`*CATATAN PENGELUARAN*
+${STATE.namaLembaga || 'PP Lirboyo XVI Cabang Mesuji'}
+
+Tanggal : ${r.TANGGAL || '-'}
+Kas     : ${r.KAS || '-'}
+Bulan Hijri : ${r.BULAN_HIJRI || '-'}
+Item    : ${r.NAMA_ITEM || '-'}
+Jumlah  : ${r.JUMLAH || '-'} ${r.SATUAN || ''}
+Nominal : ${rp(r.NOMINAL || (Number(r.JUMLAH||0) * Number(r.HARGA_SATUAN||0)))}
+Sumber  : ${r.SUMBER_DANA || '-'}
+Ket     : ${r.KETERANGAN || '-'}
+Dicatat oleh: ${STATE.nama || '-'}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(pesan)}`, '_blank');
+    }
+
+    function kirimWAbaris(id) {
+      const r = (window._pengRows || []).find(x => String(x.ID) === String(id));
+      if (!r) return toast('Data tidak ditemukan.', true);
+      kirimPengeluaranWA(r);
     }
 
     function downloadLaporanPengeluaran() {
@@ -1884,10 +1902,6 @@ Wassalamu'alaikum Wr. Wb.`;
           <div class="form-group"><label>Tarif Makan Bulanan (Rp)</label><input id="cfg-makan" type="number" class="form-control" value="${esc(d.TARIF_MAKAN_BULANAN||'320000')}" /></div>
           <div class="form-group"><label>Catatan Kuitansi</label><input id="cfg-kuitansi" class="form-control" value="${esc(d.CATATAN_KUITANSI||'Jazakumullahu khairan.')}" /></div>
         </div>
-        <div class="card"><div class="card-head"><div><h3>Integrasi WhatsApp (Fonnte)</h3><div class="sub">Dipakai untuk kirim catatan pengeluaran ke grup WA Ketua/Bendahara/Sekretaris. Daftar &amp; ambil token di fonnte.com</div></div></div>
-          <div class="form-group"><label>Token Fonnte</label><input id="cfg-wa-token" class="form-control" value="${esc(d.WA_FONNTE_TOKEN||'')}" placeholder="token perangkat dari fonnte.com" /></div>
-          <div class="form-group"><label>Target Grup WA</label><input id="cfg-wa-target" class="form-control" value="${esc(d.WA_TARGET_GRUP||'')}" placeholder="ID grup, contoh: 120363xxxxxxxxx@g.us" /></div>
-        </div>
       </div>
       <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
         <button class="btn btn-outline" onclick="jalankanMigrasi()">Migrasi Data Lama</button>
@@ -1900,8 +1914,7 @@ Wassalamu'alaikum Wr. Wb.`;
           NAMA_LEMBAGA: document.getElementById('cfg-nama').value.trim(), LOGO_URL: document.getElementById('cfg-logo').value.trim(),
           ALAMAT_LEMBAGA: document.getElementById('cfg-alamat').value.trim(), TELEPON_LEMBAGA: document.getElementById('cfg-telp').value.trim(),
           TAHUN_AJARAN_AKTIF: document.getElementById('cfg-ta').value.trim(), TAHAP_AKTIF: document.getElementById('cfg-thp').value,
-          TARIF_MAKAN_BULANAN: document.getElementById('cfg-makan').value, CATATAN_KUITANSI: document.getElementById('cfg-kuitansi').value.trim(),
-          WA_FONNTE_TOKEN: document.getElementById('cfg-wa-token').value.trim(), WA_TARGET_GRUP: document.getElementById('cfg-wa-target').value.trim()
+          TARIF_MAKAN_BULANAN: document.getElementById('cfg-makan').value, CATATAN_KUITANSI: document.getElementById('cfg-kuitansi').value.trim()
         });
         toast('Pengaturan disimpan.');
       } catch (e) { toast(e.message, true); }
