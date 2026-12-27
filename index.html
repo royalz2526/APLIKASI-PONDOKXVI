@@ -2165,5 +2165,23 @@ Wassalamu'alaikum Wr. Wb.`;
   document.head.append(css);
 })();
 </script>
+<script>
+/* ===== tombol WhatsApp hijau ===== */
+(() => {
+  document.head.append(
+    Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css' }),
+    Object.assign(document.createElement('style'), { textContent: '.tombol-wa{background:#25d366!important;border-color:#25d366!important;color:#fff!important;gap:6px}.tombol-wa i{font-size:16px}' }));
+  const pasang = () => document.querySelectorAll('button:not(.tombol-wa), a.btn:not(.tombol-wa)').forEach(b => {
+    const teks = b.textContent.trim();
+    if (!/\bWA\b/.test(teks)) return;
+    b.classList.add('tombol-wa');
+    b.title = b.title || 'Kirim lewat WhatsApp';
+    const ikon = Object.assign(document.createElement('i'), { className: 'fa-brands fa-whatsapp' });
+    b.prepend(ikon);
+  });
+  new MutationObserver(pasang).observe(document.body, { childList: true, subtree: true });
+  pasang();
+})();
+</script>
 </body>
 </html>
