@@ -1312,7 +1312,7 @@ async function pageKeuangan(box) {
       <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kas</th><th>Subpos</th><th>Jenis</th><th>Nominal</th><th>Keterangan</th></tr></thead>
       <tbody>${(res.rows||[]).map(r=>`<tr><td>${esc(r.TANGGAL)}</td><td>${esc(r.KAS)}</td><td>${esc(r.SUBPOS)}</td><td><span class="badge ${r.JENIS==='MASUK'?'ok':'warn'}">${esc(r.JENIS)}</span></td><td>${rp(r.NOMINAL)}</td><td>${esc(r.KETERANGAN)}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center">Belum ada mutasi.</td></tr>'}</tbody></table></div>
     </div>`;
-  }
+  
   } else if (_keuTab === 'tarif') {
     const res = await api('ambilTarif', STATE.token, {});
     window._tarifRows = res.rows || [];
