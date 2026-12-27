@@ -2087,5 +2087,83 @@ Wassalamu'alaikum Wr. Wb.`;
   };
 })();
 </script>
+<script>
+/* ===== gaya dalam: sidebar biru, judul tabel berwarna, saring tabel ===== */
+(() => {
+  const css = document.createElement('style');
+  css.textContent = `
+    .sidebar{background:linear-gradient(180deg,#1531a8,#0d1f73)}
+    .nav-group-label{color:#9fb3ff}
+    .nav-btn.active{background:rgba(255,255,255,.18);box-shadow:inset 4px 0 0 #e11d48}
+    .topbar-right .clock-pill{border-radius:10px;border-left:4px solid #e11d48}
+    .main-wrap{--judul:#1531a8}
+    .main-wrap[data-page="santri"],.main-wrap[data-page="rekap_absen"],.main-wrap[data-page="keuangan"]{--judul:#047857}
+    .main-wrap[data-page="guru"],.main-wrap[data-page="nilai"],.main-wrap[data-page="rekap_nilai"]{--judul:#5b21b6}
+    .main-wrap[data-page="pelanggaran"]{--judul:#9f1239}
+    #page-content .table-wrap{max-height:65vh;overflow:auto;border-radius:12px;border:1px solid #e2e8f0}
+    #page-content th{position:sticky;top:0;z-index:1;background:var(--judul);color:#fff}
+    #page-content tbody tr:nth-child(even){background:rgba(100,116,139,.07)}
+    .saring{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+    .saring input{flex:1;min-width:160px;max-width:320px}`;
+  document.head.append(css);
+  const wrap = document.querySelector('.main-wrap');
+  const pasang = () => {
+    if (wrap.dataset.page !== STATE.page) wrap.dataset.page = STATE.page;
+    wrap.querySelectorAll('#page-content .table-wrap:not([data-saring])').forEach(w => {
+      w.dataset.saring = 1;
+      const body = w.querySelector('tbody');
+      if (!body) return;
+      const bar = document.createElement('div');
+      bar.className = 'saring';
+      bar.innerHTML = '<input class="form-control" placeholder="Cari di tabel ini..."><span class="pill"></span>';
+      const [cari, jumlah] = bar.children;
+      const saring = () => {
+        let n = 0;
+        [...body.rows].forEach(r => {
+          r.hidden = !r.textContent.toLowerCase().includes(cari.value.toLowerCase());
+          if (!r.hidden && r.cells.length > 1) n++;
+        });
+        jumlah.textContent = n + ' baris data';
+      };
+      cari.oninput = saring;
+      saring();
+      w.before(bar);
+    });
+  };
+  new MutationObserver(pasang).observe(wrap, { childList: true, subtree: true });
+  pasang();
+})();
+</script>
+<script>
+/* ===== efek tampilan ===== */
+(() => {
+  const css = document.createElement('style');
+  css.textContent = `
+    .topbar,.sidebar{background-size:200% 200%;animation:alir 12s ease infinite alternate}
+    #page-content>*{animation:naik .5s ease backwards}
+    #page-content>*:nth-child(2){animation-delay:.07s}
+    #page-content>*:nth-child(3){animation-delay:.14s}
+    #page-content>*:nth-child(4){animation-delay:.21s}
+    #page-content>*:nth-child(n+5){animation-delay:.28s}
+    .card,.stat-card,.quick-circle,.sheet-tile,.btn,.nav-btn,.hero-banner{transition:transform .2s,box-shadow .2s,background-color .2s}
+    @media (hover:hover){
+      .stat-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(15,23,42,.25)}
+      .card:hover{box-shadow:0 12px 30px rgba(21,49,168,.12)}
+      .quick-item:hover .quick-circle{transform:translateY(-5px) scale(1.08);box-shadow:0 10px 20px rgba(15,23,42,.18)}
+      .btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(15,23,42,.18)}
+      .nav-btn:hover{transform:translateX(4px)}
+    }
+    .btn:active,.nav-btn:active,.sheet-tile:active{transform:scale(.96)}
+    .stat-card::after,.hero-banner::after,.btn-white-pill::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:lewat 4.5s ease-in-out infinite;pointer-events:none}
+    .btn-white-pill{position:relative;overflow:hidden}
+    #page-content>.card:only-child>p:only-child{height:120px;border-radius:12px;color:transparent!important;background:linear-gradient(90deg,#e2e8f0 25%,#f8fafc 50%,#e2e8f0 75%);background-size:200% 100%;animation:muat 1.2s linear infinite}
+    @keyframes alir{to{background-position:100% 100%}}
+    @keyframes naik{from{opacity:0;transform:translateY(18px)}}
+    @keyframes lewat{0%{left:-60%}50%,100%{left:140%}}
+    @keyframes muat{from{background-position:200% 0}to{background-position:-200% 0}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}`;
+  document.head.append(css);
+})();
+</script>
 </body>
 </html>
